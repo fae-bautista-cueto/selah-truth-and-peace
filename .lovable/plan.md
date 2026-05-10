@@ -1,57 +1,70 @@
-## About page for Selah
+## About page upgrade
 
-Create a new route at `/about` that delivers a calm, text-driven origin story. Wire it into the existing navbar and footer. Match the landing page's design system (tokens in `src/styles.css`, Inter / Inter Tight, framer-motion, `fadeUp` + `stagger` from `src/lib/landing/animations.ts`).
+Rebuild `/about` as a premium, SEO-rich About page that matches the landing system. Keep it text-first but add visual rhythm through dividers, glass cards, and a 3-pillar feature row. About link stays in footer only — remove from navbar.
 
-### New file: `src/routes/about.tsx`
+### SEO
 
-- TanStack route with `head()` setting unique title/description/og tags ("About — Selah", "A quieter place to seek truth").
-- Renders `<Navbar />` + `<AboutPage />` + `<Footer />` to match `/`.
-- Single `<main>` with `max-w-3xl mx-auto px-6` and large vertical rhythm (`py-24 md:py-32`, `space-y-16`).
+Update `src/routes/about.tsx` head:
+- title: `About Selah – Biblical Truth & Prayer Support Platform`
+- description: `Selah helps people find biblical truth in context, understand scripture correctly, and receive prayer support during life's hardest moments.`
+- mirror to `og:title`, `og:description`, `twitter:title`, `twitter:description`
+- keep `og:type=website`, `twitter:card=summary_large_image`
 
-### New file: `src/components/about/about-page.tsx`
+Naturally weave keywords into copy: "biblical truth in context", "Christian prayer support platform", "understanding scripture correctly", "faith during difficult moments", "spiritual guidance and prayer".
 
-Sections, all using `motion` + `fadeUp` + `viewportOnce`:
+### Page structure (`src/components/about/about-page.tsx`)
 
-1. **Hero**
-   - Eyebrow label `About Selah` (uppercase, tracking-wider, `text-muted-foreground`).
-   - H1 `font-display`, ~text-5xl: "A quieter place to seek truth."
-   - Sub: "Selah was built for moments when faith feels fragile—and truth matters most."
-   - Centered, no CTA. Soft `var(--gradient-hero)` radial behind hero only.
+```text
+[Hero]            label · h1 · subhead · radial gradient · floating particles
+[Story]           5 parts, max-w-3xl, paragraphs + dividers + emphasis
+  Part 1  Moments of weakness — distance, struggle, seeking
+  Part 2  Prayer connection — short, two lines
+  Part 3  Pain point — verse-without-context vs verse-with-context cards
+  Part 4  The shift — emphasized line (larger, darker, generous spacing)
+  Part 5  Product connection — inline glass feature mini-cards
+[Pillars]         3-col cards: Truth · Context · Prayer (BookOpen, Compass, HandHeart)
+[Why Selah]       divider, soft tinted background, pause/reflect/breathe, italic close
+[Final close]     pull-quote w/ left border: "You don't need more noise..."
+[Signature]       "Built from prayer, across distance."
+```
 
-2. **Story** — single column, `prose`-like spacing, `text-lg leading-relaxed text-foreground/85`, paragraphs revealed with `stagger`. Five parts in the exact order from the brief:
-   - Origin in prayer (opens with "Selah didn't start as a product. It started in prayer.")
-   - Connection (one short paragraph, understated)
-   - The realization (shared problem: truth hard to find, scripture out of context, noisy advice → insight pull-quote)
-   - Product origin ("Selah was built from that realization." + 4-bullet list: search your struggle / find biblical truth / understand scripture in context / receive prayer support)
-   - What Selah is (contrast: not a social platform, not built for attention → quiet space for truth, prayer, reflection, community)
-   - One pull-quote styled with left border + italic for the key insight line.
+### Verse-context cards (Part 3)
 
-3. **Divider** — thin centered hairline (`w-16 h-px bg-border`).
+Two side-by-side glass cards (stack on mobile). Real verse: **Jeremiah 29:11**.
 
-4. **Why "Selah"**
-   - H2 "Why 'Selah'".
-   - Short paragraph on the Psalms meaning: pause, reflect, breathe.
-   - Closing line styled larger/italic: "Selah is a pause in the noise."
+- Card A — `Without context → confusion`
+  - Quote: "For I know the plans I have for you… plans to prosper you and not to harm you."
+  - Caption: Read alone, often used as a personal success promise.
+- Card B — `With context → clarity`
+  - Same verse with surrounding context noted: a letter to Israelites in Babylonian exile, a 70-year promise to a nation, not an individual prosperity guarantee.
+  - Caption: In context, it becomes a promise of God's faithfulness through long suffering.
 
-5. **Signature**
-   - Small centered muted line: "Built from prayer, across distance."
+Each card: glass utility, soft border, small label chip, subtle hover lift.
 
-### Edit: `src/components/landing/navbar.tsx`
+### Pillar cards
 
-- Add an "About" link using `<Link to="/about">` from `@tanstack/react-router` (place alongside existing nav items). Keep existing styles.
+Three glass cards with Lucide icons:
+- **Truth** — `BookOpen` — Scripture, sourced and contextualized.
+- **Context** — `Compass` — Understand each passage in its setting.
+- **Prayer** — `HandHeart` — Real prayer support from believers worldwide.
 
-### Edit: `src/components/landing/footer.tsx`
+Subtle hover glow using `--primary-glow`.
 
-- Add an About link in the footer nav for parity.
+### Animation
 
-### Design + accessibility
+Reuse `fadeUp`, `stagger`, `viewportOnce` from `@/lib/landing/animations`. Reuse the `FloatingParticles` pattern from `hero.tsx` (extract a tiny local copy or inline same logic). No new motion primitives.
 
-- All colors via existing tokens (`--foreground`, `--muted-foreground`, `--border`, `--gradient-hero`). No raw hex.
-- Semantic `<section aria-labelledby>` per block, single `<h1>`, `<h2>` for "Why Selah".
-- `prefers-reduced-motion` already handled globally in `styles.css`.
-- Line length capped by `max-w-3xl`; `leading-relaxed`; high-contrast body text.
+### Navbar / Footer
+
+- `src/components/landing/navbar.tsx` — remove the "About" entry from nav links (revert internal `route: true` handling for that item). Other Link/anchor changes stay.
+- `src/components/landing/footer.tsx` — keep `/about` link as is.
 
 ### Out of scope
 
-- No images, no new tokens, no DB changes, no new dependencies.
-- No changes to landing sections or waitlist flow.
+- No new design tokens, no new deps, no DB or backend changes.
+- Landing sections, waitlist flow, and existing routes unchanged.
+- No images generated; pure CSS/SVG visuals.
+
+### Accessibility
+
+`section aria-labelledby`, semantic h1/h2, `leading-relaxed`, `max-w-3xl` for readable measure, strong contrast via existing tokens, `prefers-reduced-motion` already handled globally in `styles.css`.
