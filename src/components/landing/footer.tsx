@@ -1,7 +1,7 @@
 import { Sparkles } from "lucide-react";
 
 const links = [
-  { href: "#", label: "About" },
+  { href: "/about", label: "About" },
   { href: "#", label: "Privacy" },
   { href: "#", label: "Terms" },
   { href: "#", label: "Contact" },
