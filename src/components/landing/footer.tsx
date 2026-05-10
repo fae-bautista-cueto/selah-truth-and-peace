@@ -2,9 +2,9 @@ import { Sparkles } from "lucide-react";
 
 const links = [
   { href: "/about", label: "About" },
-  { href: "#", label: "Privacy" },
-  { href: "#", label: "Terms" },
-  { href: "#", label: "Contact" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function Footer() {
