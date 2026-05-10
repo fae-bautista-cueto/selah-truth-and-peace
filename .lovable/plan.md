@@ -1,23 +1,57 @@
-The Selah landing page is already implemented end-to-end. Before doing more work, here's the current state and proposed next steps.
+## About page for Selah
 
-## Current state
+Create a new route at `/about` that delivers a calm, text-driven origin story. Wire it into the existing navbar and footer. Match the landing page's design system (tokens in `src/styles.css`, Inter / Inter Tight, framer-motion, `fadeUp` + `stagger` from `src/lib/landing/animations.ts`).
 
-- TanStack Start app with file-based routing (`src/routes/index.tsx`)
-- Sections built: Navbar, Hero (with photo + mockup), Truth Search demo, Context Layer, Circles, Prayer Map, Journal, Social Proof, CTA, Footer
-- Hero imagery: `hero-bible.jpg`, `journal-bible.jpg` (gradients elsewhere)
-- Animations via framer-motion + shared config in `src/lib/landing/animations.ts`
-- Mock data in `src/lib/landing/mock-data.ts`
-- Lovable Cloud enabled with `waitlist_emails` table + RLS, server function `waitlist.functions.ts` for signup
-- Design tokens in `src/styles.css` (oklch), responsive layouts, semantic HTML
-- Build is green; framer-motion dependency issue resolved
+### New file: `src/routes/about.tsx`
 
-## Proposed next step
+- TanStack route with `head()` setting unique title/description/og tags ("About — Selah", "A quieter place to seek truth").
+- Renders `<Navbar />` + `<AboutPage />` + `<Footer />` to match `/`.
+- Single `<main>` with `max-w-3xl mx-auto px-6` and large vertical rhythm (`py-24 md:py-32`, `space-y-16`).
 
-Since the app is already built and the preview is live at `/`, "Build the app now" likely means one of:
+### New file: `src/components/about/about-page.tsx`
 
-1. **Polish pass** — review each section in the live preview and fix any visual/responsive issues
-2. **Add missing pieces** — e.g. legal pages (privacy/terms), 404 route, SEO metadata per route
-3. **Wire waitlist UX** — connect the CTA forms to the existing server function with success/error states + toast
-4. **Something else** — a specific section to redesign or content to revise
+Sections, all using `motion` + `fadeUp` + `viewportOnce`:
 
-I'll ask which direction you want before changing code.
+1. **Hero**
+   - Eyebrow label `About Selah` (uppercase, tracking-wider, `text-muted-foreground`).
+   - H1 `font-display`, ~text-5xl: "A quieter place to seek truth."
+   - Sub: "Selah was built for moments when faith feels fragile—and truth matters most."
+   - Centered, no CTA. Soft `var(--gradient-hero)` radial behind hero only.
+
+2. **Story** — single column, `prose`-like spacing, `text-lg leading-relaxed text-foreground/85`, paragraphs revealed with `stagger`. Five parts in the exact order from the brief:
+   - Origin in prayer (opens with "Selah didn't start as a product. It started in prayer.")
+   - Connection (one short paragraph, understated)
+   - The realization (shared problem: truth hard to find, scripture out of context, noisy advice → insight pull-quote)
+   - Product origin ("Selah was built from that realization." + 4-bullet list: search your struggle / find biblical truth / understand scripture in context / receive prayer support)
+   - What Selah is (contrast: not a social platform, not built for attention → quiet space for truth, prayer, reflection, community)
+   - One pull-quote styled with left border + italic for the key insight line.
+
+3. **Divider** — thin centered hairline (`w-16 h-px bg-border`).
+
+4. **Why "Selah"**
+   - H2 "Why 'Selah'".
+   - Short paragraph on the Psalms meaning: pause, reflect, breathe.
+   - Closing line styled larger/italic: "Selah is a pause in the noise."
+
+5. **Signature**
+   - Small centered muted line: "Built from prayer, across distance."
+
+### Edit: `src/components/landing/navbar.tsx`
+
+- Add an "About" link using `<Link to="/about">` from `@tanstack/react-router` (place alongside existing nav items). Keep existing styles.
+
+### Edit: `src/components/landing/footer.tsx`
+
+- Add an About link in the footer nav for parity.
+
+### Design + accessibility
+
+- All colors via existing tokens (`--foreground`, `--muted-foreground`, `--border`, `--gradient-hero`). No raw hex.
+- Semantic `<section aria-labelledby>` per block, single `<h1>`, `<h2>` for "Why Selah".
+- `prefers-reduced-motion` already handled globally in `styles.css`.
+- Line length capped by `max-w-3xl`; `leading-relaxed`; high-contrast body text.
+
+### Out of scope
+
+- No images, no new tokens, no DB changes, no new dependencies.
+- No changes to landing sections or waitlist flow.
