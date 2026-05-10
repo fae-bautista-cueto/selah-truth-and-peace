@@ -1,0 +1,63 @@
+import { motion, useInView } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
+import { stats } from "@/lib/landing/mock-data";
+
+function CountUp({ to, suffix }: { to: number; suffix: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const [n, setN] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const start = performance.now();
+    const dur = 1600;
+    let raf = 0;
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setN(Math.round(to * eased));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, to]);
+
+  return (
+    <span ref={ref}>
+      {n.toLocaleString()}
+      {suffix}
+    </span>
+  );
+}
+
+export function SocialProof() {
+  return (
+    <section className="relative py-24 md:py-32" aria-labelledby="proof-title">
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
+        <h2 id="proof-title" className="sr-only">By the numbers</h2>
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="grid grid-cols-1 gap-5 md:grid-cols-3"
+        >
+          {stats.map((s) => (
+            <motion.div
+              key={s.label}
+              variants={fadeUp}
+              className="glass relative overflow-hidden rounded-3xl p-8 shadow-[var(--shadow-soft)]"
+            >
+              <div className="font-display text-5xl font-semibold tracking-tight md:text-6xl">
+                <CountUp to={s.value} suffix={s.suffix} />
+              </div>
+              <div className="mt-3 text-sm text-muted-foreground">{s.label}</div>
+              <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-primary/10 blur-2xl" />
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}

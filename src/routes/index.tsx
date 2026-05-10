@@ -1,26 +1,52 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Toaster } from "@/components/ui/sonner";
+import { Navbar } from "@/components/landing/navbar";
+import { Hero } from "@/components/landing/hero";
+import { TruthSearchDemo } from "@/components/landing/truth-search-demo";
+import { ContextLayer } from "@/components/landing/context-layer";
+import { PrayerMap } from "@/components/landing/prayer-map";
+import { CirclesSection } from "@/components/landing/circles-section";
+import { JournalSection } from "@/components/landing/journal-section";
+import { SocialProof } from "@/components/landing/social-proof";
+import { CtaSection } from "@/components/landing/cta-section";
+import { Footer } from "@/components/landing/footer";
+
+const TITLE = "Selah — Biblical truth and prayer support";
+const DESCRIPTION =
+  "Search your struggle, understand scripture in context, and receive prayer support from believers around the world.";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
-
 function Index() {
-  return <PlaceholderIndex />;
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <TruthSearchDemo />
+        <ContextLayer />
+        <PrayerMap />
+        <CirclesSection />
+        <JournalSection />
+        <SocialProof />
+        <CtaSection />
+      </main>
+      <Footer />
+      <Toaster position="top-center" />
+    </>
+  );
 }
