@@ -72,18 +72,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
+      { title: "Selah" },
       { name: "description", content: "Selah is a web app providing biblical truth, context, and prayer support for spiritual seekers." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
+      { property: "og:title", content: "Selah" },
       { property: "og:description", content: "Selah is a web app providing biblical truth, context, and prayer support for spiritual seekers." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "Lovable App" },
+      { name: "twitter:title", content: "Selah" },
       { name: "twitter:description", content: "Selah is a web app providing biblical truth, context, and prayer support for spiritual seekers." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b4185203-4d96-4f4e-8f3e-a1ef873cc7ac/id-preview-3868330e--2a3db6c7-1439-4d20-86d2-9f1ae240fe87.lovable.app-1778394856924.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b4185203-4d96-4f4e-8f3e-a1ef873cc7ac/id-preview-3868330e--2a3db6c7-1439-4d20-86d2-9f1ae240fe87.lovable.app-1778394856924.png" },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/070f06a5-a4e9-4903-b037-43bc1f8fe004/id-preview-dda1833e--2a3db6c7-1439-4d20-86d2-9f1ae240fe87.lovable.app-1778396157977.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/070f06a5-a4e9-4903-b037-43bc1f8fe004/id-preview-dda1833e--2a3db6c7-1439-4d20-86d2-9f1ae240fe87.lovable.app-1778396157977.png" },
     ],
     links: [
       {
