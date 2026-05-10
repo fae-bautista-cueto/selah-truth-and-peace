@@ -3,9 +3,9 @@ import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
 import { AboutPage } from "@/components/about/about-page";
 
-const TITLE = "About — Selah";
+const TITLE = "About Selah – Biblical Truth & Prayer Support Platform";
 const DESCRIPTION =
-  "Selah was built for moments when faith feels fragile—and truth matters most. A quiet space for biblical truth, prayer, and reflection.";
+  "Selah helps people find biblical truth in context, understand scripture correctly, and receive prayer support during life's hardest moments.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
