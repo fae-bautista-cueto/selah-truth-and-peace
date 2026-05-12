@@ -199,10 +199,11 @@ export const journalTimeline: {
 ];
 
 export const stats = [
-  { value: 10000, suffix: "+", label: "prayers shared" },
-  { value: 120, suffix: "+", label: "countries represented" },
-  { value: 5000, suffix: "+", label: "prayers answered" },
+  { value: 1200, suffix: "+", label: "believers on the waitlist" },
+  { value: 48, suffix: "", label: "countries represented" },
+  { value: 2026, suffix: "", label: "launching", literal: true },
 ];
+
 
 export const circleMessages: Record<string, { author: string; text: string; ring: string }[]> = {
   Family: [
