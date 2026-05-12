@@ -1,11 +1,11 @@
-export type Struggle = "lust" | "fear" | "anger" | "anxiety" | "grief";
+export type Struggle = "anxiety" | "fear" | "grief" | "anger" | "lust";
 
-export const struggles: { key: Struggle; label: string }[] = [
-  { key: "lust", label: "Lust" },
-  { key: "fear", label: "Fear" },
-  { key: "anger", label: "Anger" },
-  { key: "anxiety", label: "Anxiety" },
-  { key: "grief", label: "Grief" },
+export const struggles: { key: Struggle; label: string; keywords: string[] }[] = [
+  { key: "anxiety", label: "Anxiety", keywords: ["anxious", "anxiety", "worry", "worried", "overwhelmed", "future"] },
+  { key: "fear", label: "Fear", keywords: ["afraid", "fear", "scared", "unknown"] },
+  { key: "grief", label: "Grief", keywords: ["grief", "grieving", "loss", "broken", "lost"] },
+  { key: "anger", label: "Anger", keywords: ["angry", "anger", "frustrated", "rage"] },
+  { key: "lust", label: "Temptation", keywords: ["lust", "tempt", "temptation"] },
 ];
 
 export const truthEntries: Record<
