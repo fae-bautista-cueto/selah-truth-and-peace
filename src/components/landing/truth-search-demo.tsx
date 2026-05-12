@@ -1,12 +1,41 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { BookOpen, Sparkles, HandHeart } from "lucide-react";
+import { BookOpen, Sparkles, HandHeart, Search } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import { struggles, truthEntries, type Struggle } from "@/lib/landing/mock-data";
 
+const PLACEHOLDERS = [
+  "I'm anxious about the future…",
+  "I'm grieving someone I lost…",
+  "I feel afraid of what's next…",
+];
+
 export function TruthSearchDemo() {
   const [active, setActive] = useState<Struggle>("anxiety");
+  const [query, setQuery] = useState("");
+  const [placeholder, setPlaceholder] = useState(PLACEHOLDERS[0]);
+  const [hasInteracted, setHasInteracted] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
   const entry = truthEntries[active];
+
+  // Cycle placeholder until user types
+  useEffect(() => {
+    if (hasInteracted) return;
+    let i = 0;
+    const id = setInterval(() => {
+      i = (i + 1) % PLACEHOLDERS.length;
+      setPlaceholder(PLACEHOLDERS[i]);
+    }, 2600);
+    return () => clearInterval(id);
+  }, [hasInteracted]);
+
+  // Match query to struggle keywords
+  useEffect(() => {
+    if (!query.trim()) return;
+    const q = query.toLowerCase();
+    const match = struggles.find((s) => s.keywords.some((k) => q.includes(k)));
+    if (match) setActive(match.key);
+  }, [query]);
 
   return (
     <section id="truth" className="relative py-24 md:py-32" aria-labelledby="truth-title">
@@ -17,30 +46,50 @@ export function TruthSearchDemo() {
           whileInView="show"
           viewport={viewportOnce}
         >
-          <motion.span variants={fadeUp} className="text-xs font-medium uppercase tracking-wider text-truth">
-            The Truth Layer
+          <motion.span
+            variants={fadeUp}
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-truth)] px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-soft)]"
+          >
+            <Sparkles className="h-3 w-3" /> The Truth Layer
           </motion.span>
           <motion.h2
             id="truth-title"
             variants={fadeUp}
-            className="mt-3 text-balance font-display text-3xl font-semibold leading-tight md:text-[42px]"
+            className="mt-4 text-balance font-display text-3xl font-semibold leading-tight md:text-[42px]"
           >
             Truth before noise.
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            Find biblical truth for lust, fear, grief, anxiety, anger, and more — with context that keeps truth grounded.
+            Find biblical truth for anxiety, fear, grief, anger, and more — with context that keeps truth grounded.
           </motion.p>
 
-          <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-2">
+          <motion.div variants={fadeUp} className="mt-8">
+            <label htmlFor="truth-search" className="sr-only">Search your struggle</label>
+            <div className="group relative">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                id="truth-search"
+                ref={inputRef}
+                type="text"
+                value={query}
+                onChange={(e) => { setQuery(e.target.value); setHasInteracted(true); }}
+                onFocus={() => setHasInteracted(true)}
+                placeholder={placeholder}
+                className="h-12 w-full rounded-full border border-border bg-background/70 pl-11 pr-4 text-sm shadow-[var(--shadow-soft)] backdrop-blur transition-all focus:border-truth/40 focus:bg-background focus:outline-none focus:ring-4 focus:ring-truth/15"
+              />
+            </div>
+          </motion.div>
+
+          <motion.div variants={fadeUp} className="mt-5 flex flex-wrap gap-2">
             {struggles.map((s) => {
               const isActive = s.key === active;
               return (
                 <button
                   key={s.key}
-                  onClick={() => setActive(s.key)}
-                  className={`rounded-full border px-4 py-1.5 text-sm transition-all ${
+                  onClick={() => { setActive(s.key); setHasInteracted(true); }}
+                  className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-all ${
                     isActive
-                      ? "border-transparent bg-foreground text-background shadow-[var(--shadow-soft)]"
+                      ? "border-transparent bg-gradient-to-r from-truth to-primary text-primary-foreground shadow-[var(--shadow-soft)]"
                       : "border-border bg-background/60 text-muted-foreground hover:border-foreground/20 hover:text-foreground"
                   }`}
                   aria-pressed={isActive}
@@ -95,9 +144,9 @@ function Layer({
   children: React.ReactNode;
 }) {
   const toneClass =
-    tone === "truth" ? "text-truth" : tone === "prayer" ? "text-prayer" : "text-primary";
+    tone === "truth" ? "text-truth border-l-truth" : tone === "prayer" ? "text-prayer border-l-prayer" : "text-primary border-l-primary";
   return (
-    <div className="glass rounded-2xl p-5 shadow-[var(--shadow-soft)]">
+    <div className={`glass rounded-2xl border-l-[3px] p-5 shadow-[var(--shadow-soft)] ${toneClass}`}>
       <div className={`flex items-center gap-2 text-xs font-medium uppercase tracking-wider ${toneClass}`}>
         {icon}
         {label}
