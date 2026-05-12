@@ -58,18 +58,21 @@ export function CtaSection() {
           />
           <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl animate-glow-pulse" />
 
+          <motion.div variants={fadeUp} className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[var(--gradient-cta)] text-primary-foreground shadow-[var(--shadow-elegant)]">
+            <Globe2 className="h-6 w-6" />
+          </motion.div>
           <motion.h2
             id="cta-title"
             variants={fadeUp}
-            className="text-balance font-display text-3xl font-semibold leading-tight md:text-5xl"
+            className="mt-5 text-balance font-display text-3xl font-semibold leading-tight md:text-5xl"
           >
-            Be among the first to build a prayerful world.
+            Build a more prayerful world — together.
           </motion.h2>
           <motion.p
             variants={fadeUp}
             className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground"
           >
-            Join the waitlist for Selah. We'll let you know the moment it's ready.
+            Selah is being built right now. Join the waitlist to help shape it and get early access when we launch.
           </motion.p>
 
           <motion.form
