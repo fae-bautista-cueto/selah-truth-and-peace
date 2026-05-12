@@ -18,6 +18,17 @@ const colorFor = {
   reflection: "text-journal bg-journal/15",
 } as const;
 
+const bgFor = {
+  verse:
+    "radial-gradient(120% 80% at 100% 0%, oklch(0.55 0.21 263 / 0.10), transparent 60%), radial-gradient(80% 60% at 0% 100%, oklch(0.78 0.15 70 / 0.08), transparent 70%)",
+  prayer:
+    "radial-gradient(120% 80% at 0% 0%, oklch(0.55 0.24 295 / 0.10), transparent 60%), radial-gradient(80% 60% at 100% 100%, oklch(0.62 0.19 268 / 0.08), transparent 70%)",
+  answered:
+    "radial-gradient(120% 80% at 100% 0%, oklch(0.7 0.15 160 / 0.14), transparent 60%), radial-gradient(80% 60% at 0% 100%, oklch(0.78 0.15 70 / 0.08), transparent 70%)",
+  reflection:
+    "radial-gradient(120% 80% at 0% 0%, oklch(0.78 0.15 70 / 0.14), transparent 60%), radial-gradient(80% 60% at 100% 100%, oklch(0.7 0.15 160 / 0.08), transparent 70%)",
+} as const;
+
 type Kind = keyof typeof iconFor;
 
 const MOOD_FILTERS: ("all" | Mood)[] = ["all", "peaceful", "anxious", "grateful", "hopeful"];
