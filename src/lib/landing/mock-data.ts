@@ -122,3 +122,31 @@ export const stats = [
   { value: 120, suffix: "+", label: "countries represented" },
   { value: 5000, suffix: "+", label: "prayers answered" },
 ];
+
+export const circleMessages: Record<string, { author: string; text: string; ring: string }[]> = {
+  Family: [
+    { author: "Mom", text: "Praying for your interview tomorrow, sweetheart.", ring: "from-primary to-prayer" },
+    { author: "Daniel", text: "Just read Psalm 23 with the kids — thinking of you.", ring: "from-primary to-truth" },
+    { author: "You", text: "Thank you. Feeling held tonight.", ring: "from-truth to-prayer" },
+  ],
+  Church: [
+    { author: "Pastor James", text: "This morning's verse — 'Be still and know.' Psalm 46:10", ring: "from-prayer to-primary" },
+    { author: "Rachel", text: "Lifting up the Martinez family this week — they need it.", ring: "from-prayer to-journal" },
+  ],
+  "Bible Study": [
+    { author: "Sam", text: "Anyone else struck by Romans 8:28 tonight?", ring: "from-truth to-primary" },
+    { author: "Priya", text: "Yes — especially the 'all things' part. Hard but true.", ring: "from-truth to-prayer" },
+    { author: "Marcus", text: "Adding this to my journal. Thanks team.", ring: "from-primary to-truth" },
+  ],
+  Friends: [
+    { author: "Jess", text: "Coffee Saturday? Want to hear how you're really doing.", ring: "from-journal to-primary" },
+    { author: "You", text: "Yes please. I have a lot to share.", ring: "from-journal to-prayer" },
+  ],
+};
+
+export const circleTyping: Record<string, string> = {
+  Family: "Dad is typing…",
+  Church: "Rachel is typing…",
+  "Bible Study": "Priya is typing…",
+  Friends: "Jess is typing…",
+};
