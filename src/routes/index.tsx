@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
 import { Navbar } from "@/components/landing/navbar";
 import { Hero } from "@/components/landing/hero";
+import { VerseBand } from "@/components/landing/verse-band";
 import { TruthSearchDemo } from "@/components/landing/truth-search-demo";
 import { ContextLayer } from "@/components/landing/context-layer";
 import { PrayerMap } from "@/components/landing/prayer-map";
@@ -37,6 +38,7 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
+        <VerseBand />
         <TruthSearchDemo />
         <ContextLayer />
         <PrayerMap />
