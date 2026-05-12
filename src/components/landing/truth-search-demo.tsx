@@ -183,3 +183,30 @@ function Layer({
     </div>
   );
 }
+
+function ContextCard({
+  icon,
+  tone,
+  label,
+  body,
+}: {
+  icon: React.ReactNode;
+  tone: "truth" | "primary" | "prayer";
+  label: string;
+  body: string;
+}) {
+  const toneClass = {
+    truth: "text-truth bg-truth/10",
+    primary: "text-primary bg-primary/10",
+    prayer: "text-prayer bg-prayer/10",
+  }[tone];
+  return (
+    <div className="glass rounded-2xl p-4 shadow-[var(--shadow-soft)]">
+      <div className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider ${toneClass}`}>
+        {icon}
+        {label}
+      </div>
+      <p className="mt-2.5 text-xs leading-relaxed text-foreground/80">{body}</p>
+    </div>
+  );
+}
