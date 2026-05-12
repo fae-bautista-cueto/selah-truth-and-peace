@@ -3,13 +3,17 @@ import { useEffect, useRef, useState } from "react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import { stats } from "@/lib/landing/mock-data";
 
-function CountUp({ to, suffix }: { to: number; suffix: string }) {
+function CountUp({ to, suffix, literal }: { to: number; suffix: string; literal?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const [n, setN] = useState(0);
 
   useEffect(() => {
     if (!inView) return;
+    if (literal) {
+      setN(to);
+      return;
+    }
     const start = performance.now();
     const dur = 1600;
     let raf = 0;
@@ -21,11 +25,11 @@ function CountUp({ to, suffix }: { to: number; suffix: string }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, to]);
+  }, [inView, to, literal]);
 
   return (
     <span ref={ref}>
-      {n.toLocaleString()}
+      {literal ? n.toString() : n.toLocaleString()}
       {suffix}
     </span>
   );
