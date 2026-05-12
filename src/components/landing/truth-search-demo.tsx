@@ -204,10 +204,14 @@ function ContextCard({
     prayer: "text-prayer bg-prayer/10",
   }[tone];
   return (
-    <div className="glass rounded-2xl p-4 shadow-[var(--shadow-soft)]">
-      <div className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider ${toneClass}`}>
-        {icon}
-        {label}
+    <div className="glass flex h-full flex-col rounded-2xl p-4 shadow-[var(--shadow-soft)]">
+      <div className="flex items-center gap-2">
+        <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-md ${toneClass}`}>
+          {icon}
+        </span>
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-foreground/70 whitespace-nowrap">
+          {label}
+        </span>
       </div>
       <p className="mt-2.5 text-xs leading-relaxed text-foreground/80">{body}</p>
     </div>
