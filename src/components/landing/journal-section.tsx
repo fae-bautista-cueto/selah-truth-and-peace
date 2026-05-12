@@ -189,6 +189,8 @@ export function JournalSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.4 }}
+                      className="relative overflow-hidden rounded-2xl border border-border/40 p-4"
+                      style={{ backgroundImage: bgFor[active.kind as Kind] }}
                     >
                       <div className="flex items-center justify-between">
                         <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${colorFor[active.kind as Kind]}`}>
