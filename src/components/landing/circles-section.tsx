@@ -78,7 +78,7 @@ export function CirclesSection() {
                 whileHover={{ y: -6 }}
                 onClick={() => setActive(c.name)}
                 transition={{ type: "spring", stiffness: 120, damping: 16 }}
-                className={`glass group relative rounded-2xl border-t-[3px] p-6 text-left shadow-[var(--shadow-soft)] transition-all ${hueBorder[c.hue]} ${isActive ? "ring-2 ring-primary/40" : ""}`}
+                className={`glass group relative flex flex-col rounded-2xl border-t-[3px] p-6 text-left shadow-[var(--shadow-soft)] transition-all ${hueBorder[c.hue]} ${isActive ? "ring-2 ring-primary/40" : ""}`}
               >
                 <div
                   className={`grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br ${hueClass[c.hue]}`}
@@ -86,7 +86,7 @@ export function CirclesSection() {
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="mt-5 font-display text-lg font-semibold">{c.name}</h3>
-                <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
+                <dl className="mt-auto grid grid-cols-2 gap-2 pt-4 text-sm">
                   <div>
                     <dt className="text-xs uppercase tracking-wider text-muted-foreground">Members</dt>
                     <dd className="mt-1 font-medium">{c.members}</dd>
@@ -124,70 +124,77 @@ export function CirclesSection() {
                 )}
               </div>
 
-              <ul className="mt-5 space-y-3">
-                {messages.map((m, i) => (
-                  <motion.li
-                    key={i}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.08 }}
-                    className="flex items-start gap-3"
-                  >
-                    <span
-                      className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br ${m.ring} text-xs font-semibold text-primary-foreground ring-2 ring-background`}
-                    >
-                      {m.author.slice(0, 1)}
-                    </span>
-                    <div className="rounded-2xl rounded-tl-sm bg-background/60 px-4 py-2.5">
-                      <div className="text-xs font-medium text-foreground/70">{m.author}</div>
-                      <div className="mt-0.5 text-sm text-foreground/90">{m.text}</div>
-                    </div>
-                  </motion.li>
-                ))}
-                {typing && (
-                  <li className="flex items-center gap-3 pl-11 text-xs text-muted-foreground">
-                    <span className="flex gap-1">
-                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:0ms]" />
-                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:120ms]" />
-                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:240ms]" />
-                    </span>
-                    {typing}
-                  </li>
-                )}
-              </ul>
-
-              {/* Activity timeline */}
-              <div className="mt-6 border-t border-border pt-4">
-                <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  Recent activity
-                </div>
-                <ul className="mt-3 space-y-2.5">
-                  {(circleTimeline[active] ?? []).map((item, i) => {
-                    const meta = {
-                      share: { Icon: Share2, color: "text-journal bg-journal/15" },
-                      commit: { Icon: CalendarCheck, color: "text-success bg-success/15" },
-                      answered: { Icon: CheckCircle2, color: "text-primary bg-primary/10" },
-                      join: { Icon: UserPlus, color: "text-truth bg-truth/10" },
-                    }[item.kind];
-                    const Icon = meta.Icon;
-                    return (
-                      <li key={i} className="flex items-center gap-3 text-xs">
-                        <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full ${meta.color}`}>
-                          <Icon className="h-3 w-3" />
+              <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-[1.2fr_1fr]">
+                {/* Left: chat thread */}
+                <div className="md:border-r md:border-border md:pr-6">
+                  <ul className="space-y-3 md:max-h-[360px] md:overflow-y-auto md:pr-1">
+                    {messages.map((m, i) => (
+                      <motion.li
+                        key={i}
+                        initial={{ opacity: 0, x: -8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: i * 0.08 }}
+                        className="flex items-start gap-3"
+                      >
+                        <span
+                          className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br ${m.ring} text-xs font-semibold text-white ring-2 ring-background`}
+                        >
+                          {m.author.slice(0, 1)}
                         </span>
-                        <span className="flex-1 text-foreground/80">{item.text}</span>
-                        <span className="text-muted-foreground">{item.when}</span>
+                        <div className="rounded-2xl rounded-tl-sm bg-background/60 px-4 py-2.5">
+                          <div className="text-xs font-medium text-foreground/70">{m.author}</div>
+                          <div className="mt-0.5 text-sm text-foreground/90">{m.text}</div>
+                        </div>
+                      </motion.li>
+                    ))}
+                    {typing && (
+                      <li className="flex items-center gap-3 pl-11 text-xs text-muted-foreground">
+                        <span className="flex gap-1">
+                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:0ms]" />
+                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:120ms]" />
+                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:240ms]" />
+                        </span>
+                        {typing}
                       </li>
-                    );
-                  })}
-                </ul>
-              </div>
-
-              <div className="mt-5 border-t border-border pt-4">
-                <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  Pray together
+                    )}
+                  </ul>
                 </div>
-                <PrayerActions initialPraying={activeCircle?.active ?? 0} />
+
+                {/* Right: activity + pray together */}
+                <div className="flex flex-col gap-5">
+                  <div>
+                    <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                      Recent activity
+                    </div>
+                    <ul className="mt-3 space-y-2.5">
+                      {(circleTimeline[active] ?? []).map((item, i) => {
+                        const meta = {
+                          share: { Icon: Share2, color: "text-journal bg-journal/15" },
+                          commit: { Icon: CalendarCheck, color: "text-success bg-success/15" },
+                          answered: { Icon: CheckCircle2, color: "text-primary bg-primary/10" },
+                          join: { Icon: UserPlus, color: "text-truth bg-truth/10" },
+                        }[item.kind];
+                        const Icon = meta.Icon;
+                        return (
+                          <li key={i} className="flex items-center gap-3 text-xs">
+                            <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full ${meta.color}`}>
+                              <Icon className="h-3 w-3" />
+                            </span>
+                            <span className="flex-1 text-foreground/80">{item.text}</span>
+                            <span className="text-muted-foreground">{item.when}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+
+                  <div className="border-t border-border pt-4">
+                    <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                      Pray together
+                    </div>
+                    <PrayerActions initialPraying={activeCircle?.active ?? 0} />
+                  </div>
+                </div>
               </div>
             </motion.div>
           </AnimatePresence>

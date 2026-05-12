@@ -71,11 +71,12 @@ export function AssistantFab() {
     <>
       <button
         onClick={() => setOpen((o) => !o)}
-        className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 rounded-full bg-[var(--gradient-cta)] px-5 py-3 text-sm font-medium text-primary-foreground shadow-[var(--shadow-elegant)] transition-transform hover:scale-[1.03]"
+        style={{ backgroundImage: "var(--gradient-cta)" }}
+        className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_-6px_oklch(0.55_0.24_295/0.55)] ring-2 ring-background transition-transform hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
         aria-label="Open Selah assistant"
       >
-        {open ? <X className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
-        {open ? "Close" : "Ask Selah"}
+        {open ? <X className="h-[18px] w-[18px] drop-shadow" /> : <Sparkles className="h-[18px] w-[18px] drop-shadow" />}
+        <span className="drop-shadow-sm">{open ? "Close" : "Ask Selah"}</span>
       </button>
 
       <AnimatePresence>

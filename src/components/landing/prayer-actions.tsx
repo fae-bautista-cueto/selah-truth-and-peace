@@ -47,14 +47,37 @@ export function PrayerActions({ initialPraying = 0 }: { initialPraying?: number 
               setPrayed(true);
             }
           }}
-          className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+          className={`relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
             prayed
-              ? "bg-prayer text-primary-foreground"
+              ? "bg-prayer text-white"
               : "bg-foreground/5 text-foreground hover:bg-foreground/10"
           }`}
         >
           <Heart className={`h-3.5 w-3.5 ${prayed ? "fill-current" : ""}`} />
-          Pray · {count}
+          Pray ·{" "}
+          <motion.span
+            key={count}
+            initial={prayed ? { scale: 1.4 } : false}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 320, damping: 14 }}
+            className="inline-block tabular-nums"
+          >
+            {count}
+          </motion.span>
+          <AnimatePresence>
+            {prayed && (
+              <motion.span
+                key="plus-one"
+                initial={{ opacity: 1, y: 0, scale: 0.9 }}
+                animate={{ opacity: 0, y: -28, scale: 1.1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.9, ease: "easeOut" }}
+                className="pointer-events-none absolute -top-1 right-2 text-[11px] font-semibold text-prayer"
+              >
+                +1
+              </motion.span>
+            )}
+          </AnimatePresence>
         </button>
 
         <button
