@@ -1,89 +1,116 @@
+## Polish pass + chatbot + map upgrade
 
-# Landing page upgrades: real world map, journal mood/tags, richer circle actions, scripture context cards, prayer stats
+All client-only landing changes, plus one new Lovable AI–backed chat assistant.
 
-All client-only landing demos — no backend or auth changes.
+### 1. Readability & contrast pass
 
-## 1. Prayer Map — real world map + dashboard tally
+Audit + fix every place where text fails contrast in light mode:
 
-**Component:** `src/components/landing/prayer-map.tsx`
+- Hero/CTA buttons that currently render as white/light backgrounds with low-contrast text — switch to `bg-primary text-primary-foreground` or a clearly-toned variant. The "white button" on the hero gets a defined token instead of relying on translucency.
+- Verse band / gradient sections: ensure overlay text uses `text-primary-foreground` or `text-foreground` over a checked background.
+- Tooltips, mood chips, pills, and gradient eyebrows reviewed for foreground contrast on hover and active states.
+- Sweep for any `text-white`, raw `text-muted-foreground` on tinted-glass surfaces, etc.
 
-- Replace the abstract dot grid with a real world map SVG: add `src/components/landing/world-map.tsx` rendering a low-poly geographic outline of continents (inline SVG paths, single muted fill from `--muted-foreground`, no external map lib, ~10KB). All existing country markers (`prayerMarkers`) stay positioned over it via `%` coordinates that I'll re-tune to land on the right continents.
-- Marker hover shows a small tooltip with country + top struggle category.
-- Add a **prayer dashboard tally** below the map: 4 stat cards in a responsive grid showing:
-  - Prayers requested (animated counter, e.g. 10,482)
-  - Prayers answered (e.g. 3,217)
-  - Countries praying (e.g. 124)
-  - Currently praying now (live pulse dot, e.g. 87)
-- Stat cards use existing `glass` style + per-hue accents (`--prayer`, `--success`, `--truth`, `--primary`) and `CountUp`-style animation via `framer-motion` `useMotionValue` + `animate` (no new deps).
+### 2. Button/label layout fixes
 
-## 2. Truth Search — scripture context cards
+- Truth Search context cards ("About the book", "Written to", "In plain English"): make the label pill a single line (`whitespace-nowrap`, smaller text, looser padding, two-line stack — icon row above label, body below). Equalize card heights with `h-full` + flex column.
+- Verify all chip buttons (struggle pills, mood pills, prayer-actions chips) don't wrap awkwardly at the current viewport.
 
-**Component:** `src/components/landing/truth-search-demo.tsx` + `src/lib/landing/mock-data.ts`
+### 3. Truth Search — actual search bar affordance
 
-- Extend each entry in `truthEntries` with three context fields:
-  - `book` — one-line description of the book/author
-  - `audience` — who it was originally written to
-  - `plain` — plain-English explanation of what the verse actually says
-- Replace the single Context layer card with a **3-card context strip** below the Verse card:
-  - "About the book" (BookOpen icon, truth tone)
-  - "Who it was written to" (Users icon, primary tone)
-  - "In plain English" (Sparkles icon, prayer tone)
-- Each card links the struggle to the right passage with a small **"Read full passage →"** link (anchor only for demo, no navigation).
-- Prayer card stays at the bottom.
+- Already has a `Search` icon on the left but it's visually subtle. Strengthen: thicker border, slight shadow, `kbd` hint on the right (e.g. `⌘K`), and a subtle `bg-background` over the gradient so it reads as an input, not a label.
 
-## 3. Journal — mood + tags, saved entries you can revisit
+### 4. Prayer Map — real-looking globe + heatmap-style colors
 
-**Component:** `src/components/landing/journal-section.tsx` + `src/lib/landing/mock-data.ts`
+- Replace `world-map.tsx` low-poly continent paths with a higher-fidelity simplified vector world map. Use a public-domain world map SVG path data (TopoJSON-derived simplified outline embedded inline). Single muted fill, but with finer-grained continent silhouettes so it actually reads as Earth, not abstract polygons.
+- Color markers **by category** instead of all `bg-prayer`. Each category gets a distinct token (Anxiety → primary, Family → journal, Faith → truth, Healing → success, Provision → prayer, Direction → muted-foreground tint). The cluster of varied colors makes the map feel like a heatmap.
+- Marker size still scales with `count`; add a soft radial glow under each marker tinted by its category for the heatmap feel.
+- Add a small **category legend** under the map (color swatch + label, 6 chips, clickable to filter — reuses existing `active`/filter logic).
+- **Dropdown fix:** Replace native `<select>` in the submit form with shadcn `Select` (already installed) for a sleeker, more intuitive look matching the rest of the UI. Add a category icon inside the trigger.
 
-- Extend `journalTimeline` entries with `mood` (one of: peaceful, anxious, grateful, hopeful, weary, joyful) and `tags` (string[], e.g. ["family", "work", "scripture"]).
-- Inside the phone-frame mockup:
-  - Add a **mood chip** at the top of each entry with a small emoji + label (peaceful 🕊, anxious 😟, grateful 🙏, hopeful ✨, weary 😔, joyful 🌿) and tinted background per mood.
-  - Add a **tags row** under the body (small rounded pill tags).
-  - Add a **"Continue reflection →"** button at the bottom (purely visual — sets a `continued: true` local state that morphs the button to "Continued ✓ · saved to your journal").
-- Above the phone frame, add a **filter bar**: "All · Peaceful · Anxious · Grateful · Hopeful" mood pills. Selecting one filters which entries the auto-advance rotates through. "All" cycles through everything.
-- The timeline column on the left also surfaces the mood emoji next to each entry's label.
+### 5. Prayer Map — left/right layout balance
 
-## 4. Prayer Circles — share, comment, timeline updates
+- Current grid is `lg:grid-cols-[1.4fr_1fr]`. The map column is much taller (map + form) than the right card column, so right side feels cramped. Change to `lg:grid-cols-[1fr_1fr]` (or `1.2fr_1fr`) and right column gets a `max-h` + scroll OR rendered count limited to 3 + a "View more" pill that reveals the rest. Right column header gets a small filter chip showing active country.
 
-**Component:** `src/components/landing/circles-section.tsx` + `src/components/landing/prayer-actions.tsx` + `src/lib/landing/mock-data.ts`
+### 6. "Your faith journey, in numbers" → personal stats
 
-- Extend `PrayerActions` with two new chips:
-  - **Share** (`Share2` icon) — opens a small popover with 3 share targets ("Copy link", "Share to a circle", "Share verse with note"). Selecting any one toggles the chip to filled state with "Shared ✓".
-  - **Comment** (`MessageSquare` icon) — opens an inline expanding comment composer (textarea + Post button). On Post, the comment appends below as a small reply bubble; multiple comments stack. Purely client state.
-- In the Circles preview panel, add a **timeline update strip** below the messages list: chronological activity items like:
-  - "Sarah shared a verse · 2m ago"
-  - "Daniel committed to pray for 7 days · 15m ago"
-  - "Rachel's prayer was marked Answered 🎉 · 1h ago"
-  - "New member: Priya joined · 3h ago"
-  Each item gets a small colored dot + relative timestamp, styled like a feed. Data lives in `circleTimeline: Record<string, TimelineItem[]>` in `mock-data.ts`.
-- The 3 existing action chips (Pray · Encourage · Commit) stay; Share + Comment slot in after them, wrapping on small screens.
+Rewrite the tally to be **the user's own**, not global aggregates:
 
-## 5. Mock data additions (single file edit)
+- Prayers requested → "My prayers requested"
+- Prayers answered → "My prayers answered"
+- Countries praying → "People praying for me" (with `Users` icon)
+- Praying right now → "My current streak" (days, with `Flame` icon, no "Live" pulse)
 
-`src/lib/landing/mock-data.ts`:
-- Extend `truthEntries[*]` with `book`, `audience`, `plain`.
-- Extend `journalTimeline[*]` with `mood`, `tags`, and richer body text.
-- Add `prayerStats` (requested, answered, countries, prayingNow).
-- Add `circleTimeline` per circle name.
+Update `prayerStats` mock values to feel personal (e.g. 47 requested, 18 answered, 134 praying for me, 12-day streak). Rename the section heading to "Your faith journey, in numbers" (kept) with a sub-line clarifying these are the user's own stats.
 
-## 6. SEO / consistency
+### 7. Circles — header casing + 2-column layout
 
-- No new routes. No metadata changes. No new dependencies.
-- All animations respect `prefers-reduced-motion`.
-- All new colors come from existing tokens (`--prayer`, `--truth`, `--success`, `--journal`, `--primary`).
+- Fix `"{active} circle"` → `"{active} Circle"` (always capitalize the type label).
+- Restructure the inline preview panel from a single column to a 2-column layout on `md+`:
+  - **Left:** chat messages list + typing indicator (the conversation).
+  - **Right:** "Recent activity" feed (compact log) + "Pray together" buttons grouped under a clearly-labeled "Quick actions" subheading. The activity feed reads as a side panel, not a confused log below chat.
+- On mobile, stack with chat first, then activity, then actions.
 
-## Out of scope
+### 8. Prayer actions visual feedback
 
-- Persisting journal entries, comments, shares, or stats to the database — landing demos remain client-only. (Real persistence will be wired with auth in a later pass.)
-- Real interactive globe / pan + zoom map — we ship a static styled world map SVG only.
-- Mood analytics or charts beyond the 4-card dashboard tally.
+Make the Pray/Encourage/Commit/Share/Comment buttons feel like they affect something:
 
-## Files touched
+- Each chip already toggles state — add a subtle count badge appearance shift (scale + color pulse) when toggled.
+- "Pray · N" count increments visibly tied to the chat panel: show a small `+1` flying-up animation when Pray is hit, and append a tiny "You prayed" entry to the right-side activity feed in real time so the user sees the action register in the demo.
 
-- new: `src/components/landing/world-map.tsx`
-- edit: `src/components/landing/prayer-map.tsx`
-- edit: `src/components/landing/truth-search-demo.tsx`
-- edit: `src/components/landing/journal-section.tsx`
-- edit: `src/components/landing/circles-section.tsx`
-- edit: `src/components/landing/prayer-actions.tsx`
-- edit: `src/lib/landing/mock-data.ts`
+### 9. Journal — background imagery + timeline alignment
+
+- Add a subtle, relevant background to each saved entry card in the right-side phone mockup, tinted by kind:
+  - verse → soft parchment/scripture wash
+  - prayer → soft cloud / sunrise tint
+  - answered → soft sunbeam
+  - reflection → soft botanical green
+  Implemented as a `radial-gradient` per-kind in CSS (no images needed) so it stays light + on-token.
+- **Timeline line vs icon overlap (left column):** the vertical line currently runs through the icon centers. Fix by moving the line to `left-5` while keeping icons at `left-0` with `w-10`. Currently the icon bullet sits at left-0 but the line is at left-5 = same as icon right edge, causing overlap. Move line to `left-[19px]` (icon center) AND add a `ring-4 ring-background` already present — verify the ring covers the line cleanly. Also lift icons above line with `z-10`.
+
+### 10. Spacing/section consistency
+
+- Audit all section paddings: currently `py-24 md:py-32` everywhere. Reduce hero→verse-band→truth and circles→journal→social-proof transitions to `py-20 md:py-24` to lessen perceived gaps without breaking rhythm.
+- Standardize the eyebrow chip pattern across sections (same height, font-size, icon-size).
+
+### 11. CTA — globe icon + less salesy waitlist copy
+
+- Add a `Globe` (or `Network`) icon inside the heading area (above the H2 in a circular gradient badge) so the section reads as connection, not sales.
+- Rewrite copy:
+  - H2: "Build a more prayerful world — together."
+  - Sub: "Selah is being built right now. Join the waitlist to help shape it and get early access when we launch."
+
+### 12. Social proof — reframe waitlist stats
+
+Current section claims "10,000+ prayers shared, 120+ countries, 5,000+ prayers answered" — misleading on a waitlist. Reframe to waitlist-appropriate counters:
+
+- "1,200+ believers on the waitlist"
+- "48 countries represented"
+- "Launching 2026"
+
+Or, replace the numbers entirely with three **vision/promise cards** ("Anchored in Scripture", "Private by default", "Global prayer community") — small icon + heading + 1-line body. Decision: ship the reframed counters because they keep the animated CountUp effect, but use waitlist-honest values.
+
+### 13. Chatbot assistant (new)
+
+Add a floating chat assistant ("Ask Selah") so visitors can interact with the app's spirit immediately, even pre-launch.
+
+- New floating button bottom-right on every page (`src/components/landing/assistant-fab.tsx`): gradient circular button with a `MessageCircle` icon and small "Ask Selah" label.
+- Click opens a slide-in panel (`assistant-panel.tsx`) with an AI Elements–style chat UI:
+  - Conversation: stream assistant replies using `useChat` from `@ai-sdk/react`.
+  - Composer: textarea + send button.
+  - Empty state with 3 suggestion chips: "I'm anxious about the future", "Pray with me", "What does the Bible say about grief?"
+- Conversation is **one conversation, localStorage-persisted** (per the chat-agent-ui-contract default for landing demos). No threads, no DB. Clears on "New conversation" button.
+- Server route `src/routes/api/chat.ts` using TanStack `createFileRoute` server handlers + AI SDK `streamText` against Lovable AI Gateway (`google/gemini-3-flash-preview`). System prompt frames Selah as a gentle, scripture-grounded companion — never moralizing, always pointing to Christ.
+- Render `message.parts`, markdown via `react-markdown`, focus management on the textarea.
+- Errors (402/429) surfaced as toasts.
+
+### Files touched
+
+- new: `src/components/landing/assistant-fab.tsx`, `src/components/landing/assistant-panel.tsx`, `src/routes/api/chat.ts`, `src/lib/ai-gateway.ts`
+- edit: `src/components/landing/prayer-map.tsx`, `src/components/landing/world-map.tsx`, `src/components/landing/truth-search-demo.tsx`, `src/components/landing/journal-section.tsx`, `src/components/landing/circles-section.tsx`, `src/components/landing/prayer-actions.tsx`, `src/components/landing/social-proof.tsx`, `src/components/landing/cta-section.tsx`, `src/components/landing/hero.tsx` (button contrast), `src/lib/landing/mock-data.ts` (personal stats, social-proof reframing), `src/routes/index.tsx` (mount assistant), `src/styles.css` (journal entry background tokens)
+
+### Out of scope
+
+- Real persistence of prayers/journal/circles to the database (still client demos).
+- Full interactive globe with pan/zoom (still static SVG, just more realistic).
+- Threaded chat history or DB-backed assistant memory (single-session, localStorage).
