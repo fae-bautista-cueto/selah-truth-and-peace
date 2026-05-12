@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { BookOpen, Sparkles, HandHeart, Search } from "lucide-react";
+import { BookOpen, Sparkles, HandHeart, Search, Users, ArrowRight } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import { struggles, truthEntries, type Struggle } from "@/lib/landing/mock-data";
 
@@ -113,14 +113,42 @@ export function TruthSearchDemo() {
               className="space-y-3"
             >
               <Layer icon={<BookOpen className="h-3.5 w-3.5" />} tone="truth" label="Verse">
-                <div className="text-xs font-medium text-truth">{entry.reference}</div>
+                <div className="flex items-center justify-between">
+                  <div className="text-xs font-medium text-truth">{entry.reference}</div>
+                  <a
+                    href="#"
+                    onClick={(e) => e.preventDefault()}
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-truth/80 hover:text-truth"
+                  >
+                    Read full passage <ArrowRight className="h-3 w-3" />
+                  </a>
+                </div>
                 <p className="mt-2 text-pretty text-base leading-relaxed text-foreground">
                   "{entry.verse}"
                 </p>
               </Layer>
-              <Layer icon={<Sparkles className="h-3.5 w-3.5" />} tone="primary" label="Context">
-                <p className="text-sm leading-relaxed text-foreground/80">{entry.context}</p>
-              </Layer>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <ContextCard
+                  icon={<BookOpen className="h-3.5 w-3.5" />}
+                  tone="truth"
+                  label="About the book"
+                  body={entry.book}
+                />
+                <ContextCard
+                  icon={<Users className="h-3.5 w-3.5" />}
+                  tone="primary"
+                  label="Written to"
+                  body={entry.audience}
+                />
+                <ContextCard
+                  icon={<Sparkles className="h-3.5 w-3.5" />}
+                  tone="prayer"
+                  label="In plain English"
+                  body={entry.plain}
+                />
+              </div>
+
               <Layer icon={<HandHeart className="h-3.5 w-3.5" />} tone="prayer" label="Prayer">
                 <p className="text-sm italic leading-relaxed text-foreground/80">"{entry.prayer}"</p>
               </Layer>
@@ -152,6 +180,33 @@ function Layer({
         {label}
       </div>
       <div className="mt-3">{children}</div>
+    </div>
+  );
+}
+
+function ContextCard({
+  icon,
+  tone,
+  label,
+  body,
+}: {
+  icon: React.ReactNode;
+  tone: "truth" | "primary" | "prayer";
+  label: string;
+  body: string;
+}) {
+  const toneClass = {
+    truth: "text-truth bg-truth/10",
+    primary: "text-primary bg-primary/10",
+    prayer: "text-prayer bg-prayer/10",
+  }[tone];
+  return (
+    <div className="glass rounded-2xl p-4 shadow-[var(--shadow-soft)]">
+      <div className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider ${toneClass}`}>
+        {icon}
+        {label}
+      </div>
+      <p className="mt-2.5 text-xs leading-relaxed text-foreground/80">{body}</p>
     </div>
   );
 }
