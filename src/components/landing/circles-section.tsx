@@ -78,7 +78,7 @@ export function CirclesSection() {
                 whileHover={{ y: -6 }}
                 onClick={() => setActive(c.name)}
                 transition={{ type: "spring", stiffness: 120, damping: 16 }}
-                className={`glass group relative rounded-2xl border-t-[3px] p-6 text-left shadow-[var(--shadow-soft)] transition-all ${hueBorder[c.hue]} ${isActive ? "ring-2 ring-primary/40" : ""}`}
+                className={`glass group relative flex flex-col rounded-2xl border-t-[3px] p-6 text-left shadow-[var(--shadow-soft)] transition-all ${hueBorder[c.hue]} ${isActive ? "ring-2 ring-primary/40" : ""}`}
               >
                 <div
                   className={`grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br ${hueClass[c.hue]}`}
@@ -86,7 +86,7 @@ export function CirclesSection() {
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="mt-5 font-display text-lg font-semibold">{c.name}</h3>
-                <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
+                <dl className="mt-auto grid grid-cols-2 gap-2 pt-4 text-sm">
                   <div>
                     <dt className="text-xs uppercase tracking-wider text-muted-foreground">Members</dt>
                     <dd className="mt-1 font-medium">{c.members}</dd>
