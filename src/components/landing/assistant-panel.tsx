@@ -1,0 +1,206 @@
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useChat } from "@ai-sdk/react";
+import { DefaultChatTransport, type UIMessage } from "ai";
+import { MessageCircle, Send, X, Sparkles, RotateCcw } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import { toast } from "sonner";
+
+const STORAGE_KEY = "selah-assistant-messages-v1";
+
+const SUGGESTIONS = [
+  "I'm anxious about the future",
+  "Pray with me",
+  "What does the Bible say about grief?",
+];
+
+function loadMessages(): UIMessage[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function AssistantFab() {
+  const [open, setOpen] = useState(false);
+  const [initial] = useState<UIMessage[]>(() => loadMessages());
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [input, setInput] = useState("");
+
+  const transport = useRef(new DefaultChatTransport({ api: "/api/chat" })).current;
+  const { messages, sendMessage, status, setMessages } = useChat({
+    id: "selah-assistant",
+    messages: initial,
+    transport,
+    onError: (err) => toast.error(err?.message ?? "The assistant couldn't respond."),
+  });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+    } catch {
+      /* ignore */
+    }
+  }, [messages]);
+
+  useEffect(() => {
+    if (open) setTimeout(() => inputRef.current?.focus(), 150);
+  }, [open, messages.length]);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+  }, [messages, status]);
+
+  const busy = status === "submitted" || status === "streaming";
+
+  async function send(text: string) {
+    const t = text.trim();
+    if (!t || busy) return;
+    setInput("");
+    await sendMessage({ text: t });
+  }
+
+  return (
+    <>
+      <button
+        onClick={() => setOpen((o) => !o)}
+        className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 rounded-full bg-[var(--gradient-cta)] px-5 py-3 text-sm font-medium text-primary-foreground shadow-[var(--shadow-elegant)] transition-transform hover:scale-[1.03]"
+        aria-label="Open Selah assistant"
+      >
+        {open ? <X className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
+        {open ? "Close" : "Ask Selah"}
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: 0.25 }}
+            className="fixed bottom-24 right-4 z-50 flex h-[560px] w-[calc(100%-2rem)] max-w-[400px] flex-col overflow-hidden rounded-3xl border border-border bg-background shadow-[var(--shadow-elegant)]"
+          >
+            <div className="flex items-center justify-between border-b border-border bg-[var(--gradient-cta)] px-4 py-3">
+              <div className="flex items-center gap-2 text-primary-foreground">
+                <MessageCircle className="h-4 w-4" />
+                <div>
+                  <div className="text-sm font-semibold">Ask Selah</div>
+                  <div className="text-[10px] opacity-80">A gentle, scripture-grounded companion</div>
+                </div>
+              </div>
+              <button
+                onClick={() => setMessages([])}
+                className="rounded-full p-1.5 text-primary-foreground/80 hover:bg-white/10 hover:text-primary-foreground"
+                aria-label="New conversation"
+                title="New conversation"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+              {messages.length === 0 && (
+                <div className="space-y-3">
+                  <p className="text-sm text-muted-foreground">
+                    Hi — I'm here to sit with you, point you to scripture, and pray with you. What's on your heart?
+                  </p>
+                  <div className="space-y-1.5">
+                    {SUGGESTIONS.map((s) => (
+                      <button
+                        key={s}
+                        onClick={() => send(s)}
+                        className="block w-full rounded-2xl border border-border bg-muted/40 px-3 py-2 text-left text-xs text-foreground/80 transition-colors hover:bg-muted"
+                      >
+                        {s}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {messages.map((m) => {
+                const text = m.parts
+                  .map((p) => (p.type === "text" ? p.text : ""))
+                  .join("");
+                const isUser = m.role === "user";
+                return (
+                  <div
+                    key={m.id}
+                    className={`flex ${isUser ? "justify-end" : "justify-start"}`}
+                  >
+                    <div
+                      className={
+                        isUser
+                          ? "max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-sm text-primary-foreground"
+                          : "max-w-[90%] text-sm leading-relaxed text-foreground"
+                      }
+                    >
+                      {isUser ? (
+                        text
+                      ) : (
+                        <div className="prose prose-sm max-w-none [&_p]:my-1.5 [&_strong]:text-foreground">
+                          <ReactMarkdown>{text}</ReactMarkdown>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+
+              {status === "submitted" && (
+                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <span className="flex gap-1">
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:0ms]" />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:120ms]" />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:240ms]" />
+                  </span>
+                  Thinking…
+                </div>
+              )}
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                send(input);
+              }}
+              className="border-t border-border bg-background p-3"
+            >
+              <div className="flex items-end gap-2">
+                <textarea
+                  ref={inputRef}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      send(input);
+                    }
+                  }}
+                  rows={1}
+                  placeholder="Type what's on your heart…"
+                  className="max-h-24 min-h-[40px] flex-1 resize-none rounded-2xl border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                />
+                <button
+                  type="submit"
+                  disabled={busy || !input.trim()}
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-opacity disabled:opacity-40"
+                  aria-label="Send"
+                >
+                  <Send className="h-4 w-4" />
+                </button>
+              </div>
+            </form>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
