@@ -9,9 +9,10 @@ import { toast } from "sonner";
 const STORAGE_KEY = "selah-assistant-messages-v1";
 
 const SUGGESTIONS = [
-  "I'm anxious about the future",
-  "Pray with me",
-  "What does the Bible say about grief?",
+  "When does Selah launch?",
+  "What's a Prayer Circle?",
+  "How does the Prayer Map work?",
+  "Is my journal private?",
 ];
 
 function loadMessages(): UIMessage[] {
@@ -93,7 +94,7 @@ export function AssistantFab() {
                 <MessageCircle className="h-4 w-4" />
                 <div>
                   <div className="text-sm font-semibold">Ask Selah</div>
-                  <div className="text-[10px] opacity-80">A gentle, scripture-grounded companion</div>
+                  <div className="text-[10px] opacity-90">Your waitlist guide — ask about Selah, the launch, or features.</div>
                 </div>
               </div>
               <button
@@ -109,8 +110,8 @@ export function AssistantFab() {
             <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
               {messages.length === 0 && (
                 <div className="space-y-3">
-                  <p className="text-sm text-muted-foreground">
-                    Hi — I'm here to sit with you, point you to scripture, and pray with you. What's on your heart?
+                  <p className="text-sm text-foreground/75">
+                    Hi — I'm Selah's waitlist guide. Ask me anything about the app, the launch, or the features being built. I'll keep it short and honest.
                   </p>
                   <div className="space-y-1.5">
                     {SUGGESTIONS.map((s) => (

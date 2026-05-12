@@ -19,6 +19,7 @@ export const Route = createFileRoute("/contact")({
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
     ],
+    links: [{ rel: "canonical", href: "https://selah-truth-and-peace.lovable.app/contact" }],
   }),
   component: ContactRoute,
 });
