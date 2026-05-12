@@ -18,6 +18,17 @@ const colorFor = {
   reflection: "text-journal bg-journal/15",
 } as const;
 
+const bgFor = {
+  verse:
+    "radial-gradient(120% 80% at 100% 0%, oklch(0.55 0.21 263 / 0.10), transparent 60%), radial-gradient(80% 60% at 0% 100%, oklch(0.78 0.15 70 / 0.08), transparent 70%)",
+  prayer:
+    "radial-gradient(120% 80% at 0% 0%, oklch(0.55 0.24 295 / 0.10), transparent 60%), radial-gradient(80% 60% at 100% 100%, oklch(0.62 0.19 268 / 0.08), transparent 70%)",
+  answered:
+    "radial-gradient(120% 80% at 100% 0%, oklch(0.7 0.15 160 / 0.14), transparent 60%), radial-gradient(80% 60% at 0% 100%, oklch(0.78 0.15 70 / 0.08), transparent 70%)",
+  reflection:
+    "radial-gradient(120% 80% at 0% 0%, oklch(0.78 0.15 70 / 0.14), transparent 60%), radial-gradient(80% 60% at 100% 100%, oklch(0.7 0.15 160 / 0.08), transparent 70%)",
+} as const;
+
 type Kind = keyof typeof iconFor;
 
 const MOOD_FILTERS: ("all" | Mood)[] = ["all", "peaceful", "anxious", "grateful", "hopeful"];
@@ -59,13 +70,13 @@ export function JournalSection() {
   const Icon = iconFor[active.kind as Kind];
 
   return (
-    <section id="journal" className="relative py-24 md:py-32" aria-labelledby="journal-title">
+    <section id="journal" className="relative py-20 md:py-24" aria-labelledby="journal-title">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 md:px-10 lg:grid-cols-2 lg:items-center">
         <div ref={ref} className="relative">
-          <div className="absolute left-5 top-0 h-full w-px bg-border" aria-hidden />
+          <div className="absolute left-[19px] top-0 h-full w-px bg-border" aria-hidden />
           <motion.div
             style={{ height: lineHeight }}
-            className="absolute left-5 top-0 w-px bg-gradient-to-b from-primary via-prayer to-journal"
+            className="absolute left-[19px] top-0 w-px bg-gradient-to-b from-primary via-prayer to-journal"
             aria-hidden
           />
           <ul className="space-y-6">
@@ -81,9 +92,8 @@ export function JournalSection() {
                   transition={{ duration: 0.6, delay: i * 0.08 }}
                   className="relative pl-14"
                 >
-                  <span aria-hidden className={`absolute left-1 top-1 h-8 w-8 rounded-full opacity-30 blur ${colorFor[entry.kind].split(" ")[1]}`} />
                   <span
-                    className={`absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full ring-4 ring-background ${colorFor[entry.kind]}`}
+                    className={`absolute left-0 top-0 z-10 grid h-10 w-10 place-items-center rounded-full ring-[6px] ring-background ${colorFor[entry.kind]}`}
                   >
                     <EIcon className="h-4 w-4" />
                   </span>
@@ -179,6 +189,8 @@ export function JournalSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.4 }}
+                      className="relative overflow-hidden rounded-2xl border border-border/40 p-4"
+                      style={{ backgroundImage: bgFor[active.kind as Kind] }}
                     >
                       <div className="flex items-center justify-between">
                         <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${colorFor[active.kind as Kind]}`}>

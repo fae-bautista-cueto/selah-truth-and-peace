@@ -66,7 +66,7 @@ export function TruthSearchDemo() {
           <motion.div variants={fadeUp} className="mt-8">
             <label htmlFor="truth-search" className="sr-only">Search your struggle</label>
             <div className="group relative">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-truth" />
               <input
                 id="truth-search"
                 ref={inputRef}
@@ -75,8 +75,11 @@ export function TruthSearchDemo() {
                 onChange={(e) => { setQuery(e.target.value); setHasInteracted(true); }}
                 onFocus={() => setHasInteracted(true)}
                 placeholder={placeholder}
-                className="h-12 w-full rounded-full border border-border bg-background/70 pl-11 pr-4 text-sm shadow-[var(--shadow-soft)] backdrop-blur transition-all focus:border-truth/40 focus:bg-background focus:outline-none focus:ring-4 focus:ring-truth/15"
+                className="h-12 w-full rounded-full border-2 border-border bg-background pl-11 pr-20 text-sm shadow-[var(--shadow-soft)] transition-all focus:border-truth/50 focus:outline-none focus:ring-4 focus:ring-truth/15"
               />
+              <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded-md border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline-flex">
+                ⌘ K
+              </kbd>
             </div>
           </motion.div>
 
@@ -201,10 +204,14 @@ function ContextCard({
     prayer: "text-prayer bg-prayer/10",
   }[tone];
   return (
-    <div className="glass rounded-2xl p-4 shadow-[var(--shadow-soft)]">
-      <div className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider ${toneClass}`}>
-        {icon}
-        {label}
+    <div className="glass flex h-full flex-col rounded-2xl p-4 shadow-[var(--shadow-soft)]">
+      <div className="flex items-center gap-2">
+        <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-md ${toneClass}`}>
+          {icon}
+        </span>
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-foreground/70 whitespace-nowrap">
+          {label}
+        </span>
       </div>
       <p className="mt-2.5 text-xs leading-relaxed text-foreground/80">{body}</p>
     </div>

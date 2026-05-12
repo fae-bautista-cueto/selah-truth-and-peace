@@ -3,13 +3,17 @@ import { useEffect, useRef, useState } from "react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import { stats } from "@/lib/landing/mock-data";
 
-function CountUp({ to, suffix }: { to: number; suffix: string }) {
+function CountUp({ to, suffix, literal }: { to: number; suffix: string; literal?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const [n, setN] = useState(0);
 
   useEffect(() => {
     if (!inView) return;
+    if (literal) {
+      setN(to);
+      return;
+    }
     const start = performance.now();
     const dur = 1600;
     let raf = 0;
@@ -21,11 +25,11 @@ function CountUp({ to, suffix }: { to: number; suffix: string }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, to]);
+  }, [inView, to, literal]);
 
   return (
     <span ref={ref}>
-      {n.toLocaleString()}
+      {literal ? n.toString() : n.toLocaleString()}
       {suffix}
     </span>
   );
@@ -50,7 +54,7 @@ export function SocialProof() {
               className="glass relative overflow-hidden rounded-3xl p-8 shadow-[var(--shadow-soft)]"
             >
               <div className="font-display text-5xl font-semibold tracking-tight md:text-6xl">
-                <CountUp to={s.value} suffix={s.suffix} />
+                <CountUp to={s.value} suffix={s.suffix} literal={"literal" in s ? (s as { literal?: boolean }).literal : false} />
               </div>
               <div className="mt-3 text-sm text-muted-foreground">{s.label}</div>
               <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-primary/10 blur-2xl" />

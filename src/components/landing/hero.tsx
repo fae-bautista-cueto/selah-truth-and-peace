@@ -87,7 +87,7 @@ export function Hero() {
             </div>
             <span className="flex items-center gap-1.5">
               <Users className="h-3.5 w-3.5" />
-              <span className="font-medium text-foreground">10,000+</span> prayers shared
+              <span className="font-medium text-foreground">1,200+</span> believers on the waitlist
             </span>
           </motion.div>
         </motion.div>

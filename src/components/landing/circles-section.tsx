@@ -115,7 +115,7 @@ export function CirclesSection() {
               <div className="flex items-center justify-between">
                 <div>
                   <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Inside</div>
-                  <div className="mt-1 font-display text-xl font-semibold">{active} circle</div>
+                  <div className="mt-1 font-display text-xl font-semibold">{active} Circle</div>
                 </div>
                 {activeCircle && (
                   <span className="text-xs text-muted-foreground">

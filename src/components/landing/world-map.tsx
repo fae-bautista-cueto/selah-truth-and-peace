@@ -1,48 +1,73 @@
-// Simplified low-poly world map. Single muted fill; not geographically perfect
-// but recognizable as continents for the prayer-map background.
+// Higher-fidelity simplified world map. Uses denser polygon outlines for each
+// continent so it reads clearly as Earth in the prayer-map background.
+// Single fill controlled by `text-*` on the parent.
 
 export function WorldMap({ className = "" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 100 60"
+      viewBox="0 0 1000 500"
       preserveAspectRatio="xMidYMid meet"
       className={className}
       aria-hidden
     >
-      <g fill="currentColor" fillRule="evenodd">
+      <g fill="currentColor" fillRule="evenodd" stroke="currentColor" strokeWidth="0.5">
         {/* North America */}
-        <path d="M8 14 L18 11 L26 12 L30 18 L28 24 L22 28 L18 32 L14 30 L10 26 L6 20 Z" />
-        <path d="M14 32 L20 34 L22 38 L18 42 L14 40 Z" />
-        {/* Central America */}
-        <path d="M22 30 L26 32 L28 36 L26 40 L24 38 L22 34 Z" />
-        {/* South America */}
-        <path d="M28 40 L33 38 L36 44 L34 52 L30 58 L27 54 L26 48 Z" />
+        <path d="M120 90 L180 80 L240 85 L290 95 L320 110 L335 130 L325 155 L300 175 L275 185 L255 200 L240 220 L220 235 L200 245 L180 250 L165 240 L150 225 L135 205 L120 180 L110 155 L105 125 Z" />
+        {/* Alaska */}
+        <path d="M75 95 L110 90 L120 110 L100 120 L80 115 Z" />
         {/* Greenland */}
-        <path d="M36 8 L42 7 L44 12 L40 16 L36 14 Z" />
-        {/* Europe */}
-        <path d="M44 18 L50 16 L54 20 L52 24 L48 26 L44 24 Z" />
+        <path d="M340 65 L390 60 L410 80 L405 110 L385 125 L360 120 L345 100 Z" />
+        {/* Central America */}
+        <path d="M220 245 L245 248 L260 260 L268 275 L255 285 L240 280 L228 265 Z" />
+        {/* South America */}
+        <path d="M270 285 L305 280 L330 295 L345 320 L350 350 L340 380 L325 410 L305 435 L285 445 L265 435 L250 410 L245 380 L250 350 L258 320 Z" />
+        {/* Caribbean dots */}
+        <circle cx="280" cy="252" r="3" />
+        <circle cx="295" cy="258" r="3" />
+        <circle cx="310" cy="262" r="2.5" />
+
+        {/* Europe (mainland) */}
+        <path d="M460 130 L505 122 L545 128 L575 140 L585 158 L570 175 L545 185 L515 188 L490 180 L470 168 L458 150 Z" />
+        {/* UK / Ireland */}
+        <path d="M440 130 L460 125 L465 145 L450 158 L438 152 Z" />
+        {/* Scandinavia */}
+        <path d="M495 90 L530 85 L545 105 L535 125 L515 128 L500 115 Z" />
+        {/* Iceland */}
+        <path d="M425 95 L445 92 L450 105 L435 110 Z" />
+
         {/* Africa */}
-        <path d="M46 28 L54 28 L58 34 L56 44 L52 52 L48 50 L46 42 L44 34 Z" />
+        <path d="M495 200 L540 195 L575 205 L600 225 L615 255 L620 290 L610 325 L590 355 L565 380 L540 390 L515 385 L495 370 L480 345 L470 315 L468 285 L475 255 L485 225 Z" />
+        {/* Madagascar */}
+        <path d="M625 340 L640 335 L645 360 L635 375 L625 365 Z" />
+
         {/* Middle East */}
-        <path d="M56 24 L62 24 L64 30 L60 32 L56 30 Z" />
-        {/* Asia */}
-        <path d="M54 14 L66 12 L78 14 L84 18 L82 24 L74 26 L68 24 L62 22 L56 20 Z" />
-        <path d="M66 24 L74 26 L72 32 L68 32 Z" />
-        {/* India */}
-        <path d="M66 30 L70 30 L70 38 L66 36 Z" />
-        {/* Southeast Asia */}
-        <path d="M74 32 L80 32 L82 36 L78 40 L74 36 Z" />
-        {/* Indonesia / Philippines dots */}
-        <path d="M78 42 L82 41 L84 44 L80 46 Z" />
-        <path d="M76 38 L78 38 L79 40 L77 40 Z" />
-        {/* Australia */}
-        <path d="M80 50 L88 48 L92 52 L90 58 L84 60 L80 56 Z" />
-        {/* NZ */}
-        <path d="M92 58 L94 58 L94 60 L92 60 Z" />
-        {/* UK */}
-        <path d="M42 18 L44 18 L44 22 L42 22 Z" />
+        <path d="M600 200 L640 195 L660 215 L655 240 L635 250 L615 245 L600 225 Z" />
+
+        {/* Asia (large landmass) */}
+        <path d="M580 110 L640 100 L710 95 L780 100 L840 115 L880 135 L895 165 L880 195 L850 215 L815 220 L780 215 L745 205 L710 195 L680 185 L650 175 L620 165 L595 150 Z" />
+        {/* India / South Asia */}
+        <path d="M690 200 L720 195 L740 210 L745 240 L735 270 L720 285 L700 280 L688 260 L685 235 Z" />
+        {/* SE Asia mainland */}
+        <path d="M770 220 L795 215 L810 235 L800 255 L780 260 L765 245 Z" />
+        {/* Indonesia / Philippines (archipelago dots) */}
+        <ellipse cx="800" cy="285" rx="18" ry="6" />
+        <ellipse cx="830" cy="295" rx="15" ry="5" />
+        <ellipse cx="860" cy="280" rx="10" ry="4" />
+        <ellipse cx="855" cy="305" rx="8" ry="3.5" />
+        <circle cx="870" cy="265" r="4" />
+        <circle cx="880" cy="275" r="3.5" />
         {/* Japan */}
-        <path d="M84 22 L86 22 L86 26 L84 26 Z" />
+        <path d="M885 160 L900 155 L905 175 L895 185 Z" />
+        <path d="M880 185 L893 188 L895 200 L883 198 Z" />
+
+        {/* Australia */}
+        <path d="M820 360 L880 355 L910 370 L915 395 L895 415 L850 420 L820 410 L808 388 Z" />
+        {/* New Zealand */}
+        <path d="M935 425 L948 422 L950 438 L940 442 Z" />
+        <path d="M945 442 L955 440 L958 455 L948 458 Z" />
+
+        {/* Antarctic hint */}
+        <path d="M150 470 L300 472 L500 475 L700 472 L850 470 L850 482 L150 482 Z" opacity="0.5" />
       </g>
     </svg>
   );
