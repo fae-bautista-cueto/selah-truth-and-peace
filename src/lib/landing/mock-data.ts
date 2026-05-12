@@ -88,18 +88,33 @@ export const prayerMarkers = [
 export const samplePrayers = [
   {
     category: "Anxiety",
+    country: "United States",
     body: "Praying for peace before a hospital visit tomorrow. I keep imagining the worst.",
     praying: 41,
   },
   {
     category: "Family",
+    country: "Brazil",
     body: "My son hasn't spoken to me in months. Asking for softening on both sides.",
     praying: 67,
   },
   {
     category: "Faith",
+    country: "United Kingdom",
     body: "Walking through a season of doubt. Pray I'd be honest with God instead of hiding.",
     praying: 124,
+  },
+  {
+    category: "Healing",
+    country: "Nigeria",
+    body: "My mother's surgery is in 6 days. Trusting, but please pray with us.",
+    praying: 88,
+  },
+  {
+    category: "Provision",
+    country: "India",
+    body: "Job ended last week. Praying for the next door to open.",
+    praying: 53,
   },
 ];
 
