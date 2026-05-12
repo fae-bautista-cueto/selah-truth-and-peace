@@ -156,6 +156,33 @@ export function CirclesSection() {
                 )}
               </ul>
 
+              {/* Activity timeline */}
+              <div className="mt-6 border-t border-border pt-4">
+                <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Recent activity
+                </div>
+                <ul className="mt-3 space-y-2.5">
+                  {(circleTimeline[active] ?? []).map((item, i) => {
+                    const meta = {
+                      share: { Icon: Share2, color: "text-journal bg-journal/15" },
+                      commit: { Icon: CalendarCheck, color: "text-success bg-success/15" },
+                      answered: { Icon: CheckCircle2, color: "text-primary bg-primary/10" },
+                      join: { Icon: UserPlus, color: "text-truth bg-truth/10" },
+                    }[item.kind];
+                    const Icon = meta.Icon;
+                    return (
+                      <li key={i} className="flex items-center gap-3 text-xs">
+                        <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full ${meta.color}`}>
+                          <Icon className="h-3 w-3" />
+                        </span>
+                        <span className="flex-1 text-foreground/80">{item.text}</span>
+                        <span className="text-muted-foreground">{item.when}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
               <div className="mt-5 border-t border-border pt-4">
                 <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                   Pray together
