@@ -113,14 +113,42 @@ export function TruthSearchDemo() {
               className="space-y-3"
             >
               <Layer icon={<BookOpen className="h-3.5 w-3.5" />} tone="truth" label="Verse">
-                <div className="text-xs font-medium text-truth">{entry.reference}</div>
+                <div className="flex items-center justify-between">
+                  <div className="text-xs font-medium text-truth">{entry.reference}</div>
+                  <a
+                    href="#"
+                    onClick={(e) => e.preventDefault()}
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-truth/80 hover:text-truth"
+                  >
+                    Read full passage <ArrowRight className="h-3 w-3" />
+                  </a>
+                </div>
                 <p className="mt-2 text-pretty text-base leading-relaxed text-foreground">
                   "{entry.verse}"
                 </p>
               </Layer>
-              <Layer icon={<Sparkles className="h-3.5 w-3.5" />} tone="primary" label="Context">
-                <p className="text-sm leading-relaxed text-foreground/80">{entry.context}</p>
-              </Layer>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <ContextCard
+                  icon={<BookOpen className="h-3.5 w-3.5" />}
+                  tone="truth"
+                  label="About the book"
+                  body={entry.book}
+                />
+                <ContextCard
+                  icon={<Users className="h-3.5 w-3.5" />}
+                  tone="primary"
+                  label="Written to"
+                  body={entry.audience}
+                />
+                <ContextCard
+                  icon={<Sparkles className="h-3.5 w-3.5" />}
+                  tone="prayer"
+                  label="In plain English"
+                  body={entry.plain}
+                />
+              </div>
+
               <Layer icon={<HandHeart className="h-3.5 w-3.5" />} tone="prayer" label="Prayer">
                 <p className="text-sm italic leading-relaxed text-foreground/80">"{entry.prayer}"</p>
               </Layer>
