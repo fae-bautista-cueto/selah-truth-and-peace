@@ -124,11 +124,12 @@ export const samplePrayers = [
 ];
 
 export const prayerStats = {
-  requested: 10482,
-  answered: 3217,
-  countries: 124,
-  prayingNow: 87,
+  requested: 47,
+  answered: 18,
+  prayingForMe: 134,
+  streak: 12,
 };
+
 
 export const circles = [
   { name: "Family", members: 6, active: 3, hue: "primary" as const },
