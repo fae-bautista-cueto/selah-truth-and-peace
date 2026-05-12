@@ -49,6 +49,7 @@ function Index() {
         <CtaSection />
       </main>
       <Footer />
+      <AssistantFab />
       <Toaster position="top-center" />
     </>
   );
