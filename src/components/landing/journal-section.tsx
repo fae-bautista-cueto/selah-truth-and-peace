@@ -70,13 +70,13 @@ export function JournalSection() {
   const Icon = iconFor[active.kind as Kind];
 
   return (
-    <section id="journal" className="relative py-24 md:py-32" aria-labelledby="journal-title">
+    <section id="journal" className="relative py-20 md:py-24" aria-labelledby="journal-title">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 md:px-10 lg:grid-cols-2 lg:items-center">
         <div ref={ref} className="relative">
-          <div className="absolute left-5 top-0 h-full w-px bg-border" aria-hidden />
+          <div className="absolute left-[19px] top-0 h-full w-px bg-border" aria-hidden />
           <motion.div
             style={{ height: lineHeight }}
-            className="absolute left-5 top-0 w-px bg-gradient-to-b from-primary via-prayer to-journal"
+            className="absolute left-[19px] top-0 w-px bg-gradient-to-b from-primary via-prayer to-journal"
             aria-hidden
           />
           <ul className="space-y-6">
@@ -92,9 +92,8 @@ export function JournalSection() {
                   transition={{ duration: 0.6, delay: i * 0.08 }}
                   className="relative pl-14"
                 >
-                  <span aria-hidden className={`absolute left-1 top-1 h-8 w-8 rounded-full opacity-30 blur ${colorFor[entry.kind].split(" ")[1]}`} />
                   <span
-                    className={`absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full ring-4 ring-background ${colorFor[entry.kind]}`}
+                    className={`absolute left-0 top-0 z-10 grid h-10 w-10 place-items-center rounded-full ring-[6px] ring-background ${colorFor[entry.kind]}`}
                   >
                     <EIcon className="h-4 w-4" />
                   </span>
