@@ -46,19 +46,25 @@ export function CtaSection() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="relative overflow-hidden rounded-[2rem] border border-border bg-background/80 p-10 text-center shadow-[var(--shadow-elegant)] backdrop-blur md:p-16"
+          className="relative overflow-hidden rounded-[2rem] border border-primary/25 bg-background/85 p-10 text-center shadow-[var(--shadow-elegant)] backdrop-blur md:p-16"
         >
+          {/* top gradient stripe */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 h-1.5"
+            style={{ backgroundImage: "var(--gradient-cta)" }}
+          />
           <div
             aria-hidden
             className="pointer-events-none absolute -inset-px -z-10 rounded-[2rem]"
             style={{
               background:
-                "radial-gradient(60% 60% at 50% 0%, oklch(0.62 0.19 268 / 0.25), transparent 70%), radial-gradient(50% 50% at 100% 100%, oklch(0.55 0.24 295 / 0.18), transparent 70%)",
+                "radial-gradient(60% 60% at 50% 0%, oklch(0.62 0.19 268 / 0.38), transparent 70%), radial-gradient(50% 50% at 100% 100%, oklch(0.55 0.24 295 / 0.28), transparent 70%), radial-gradient(45% 45% at 0% 100%, oklch(0.78 0.15 70 / 0.18), transparent 70%)",
             }}
           />
           <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl animate-glow-pulse" />
 
-          <motion.div variants={fadeUp} className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[var(--gradient-cta)] text-primary-foreground shadow-[var(--shadow-elegant)]">
+          <motion.div variants={fadeUp} className="mx-auto grid h-14 w-14 place-items-center rounded-full text-white shadow-[var(--shadow-elegant)]" style={{ backgroundImage: "var(--gradient-cta)" }}>
             <Globe2 className="h-6 w-6" />
           </motion.div>
           <motion.h2
@@ -66,11 +72,18 @@ export function CtaSection() {
             variants={fadeUp}
             className="mt-5 text-balance font-display text-3xl font-semibold leading-tight md:text-5xl"
           >
-            Build a more prayerful world — together.
+            Build a more{" "}
+            <span
+              className="bg-clip-text text-transparent"
+              style={{ backgroundImage: "var(--gradient-cta)" }}
+            >
+              prayerful world
+            </span>{" "}
+            — together.
           </motion.h2>
           <motion.p
             variants={fadeUp}
-            className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground"
+            className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-foreground/75"
           >
             Selah is being built right now. Join the waitlist to help shape it and get early access when we launch.
           </motion.p>
