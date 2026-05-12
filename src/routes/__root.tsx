@@ -72,18 +72,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Selah" },
-      { name: "description", content: "Selah is a web app providing biblical truth, context, and prayer support for spiritual seekers." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Selah" },
-      { property: "og:description", content: "Selah is a web app providing biblical truth, context, and prayer support for spiritual seekers." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "Selah" },
-      { name: "twitter:description", content: "Selah is a web app providing biblical truth, context, and prayer support for spiritual seekers." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/070f06a5-a4e9-4903-b037-43bc1f8fe004/id-preview-dda1833e--2a3db6c7-1439-4d20-86d2-9f1ae240fe87.lovable.app-1778396157977.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/070f06a5-a4e9-4903-b037-43bc1f8fe004/id-preview-dda1833e--2a3db6c7-1439-4d20-86d2-9f1ae240fe87.lovable.app-1778396157977.png" },
+      { name: "theme-color", content: "#0f0a1f" },
+      { name: "apple-mobile-web-app-title", content: "Selah" },
+      { name: "application-name", content: "Selah" },
+      { name: "robots", content: "index, follow" },
+      { name: "twitter:site", content: "@selahapp" },
     ],
     links: [
       {
