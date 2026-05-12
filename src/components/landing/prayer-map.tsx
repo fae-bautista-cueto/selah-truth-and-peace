@@ -1,10 +1,11 @@
-import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Send, MapPin } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { motion, AnimatePresence, useMotionValue, animate } from "framer-motion";
+import { Send, MapPin, HandHeart, CheckCircle2, Globe2, Flame } from "lucide-react";
 import { toast } from "sonner";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
-import { prayerMarkers, samplePrayers } from "@/lib/landing/mock-data";
+import { prayerMarkers, prayerStats, samplePrayers } from "@/lib/landing/mock-data";
 import { PrayerActions } from "./prayer-actions";
+import { WorldMap } from "./world-map";
 
 type Card = {
   id: string;
@@ -19,8 +20,9 @@ const CATEGORIES = ["Anxiety", "Family", "Faith", "Healing", "Provision", "Direc
 
 export function PrayerMap() {
   const [active, setActive] = useState<string | null>(null);
+  const [hover, setHover] = useState<string | null>(null);
   const [cards, setCards] = useState<Card[]>(
-    samplePrayers.map((p, i) => ({ id: `seed-${i}`, ...p }))
+    samplePrayers.map((p, i) => ({ id: `seed-${i}`, ...p })),
   );
   const [category, setCategory] = useState(CATEGORIES[0]);
   const [body, setBody] = useState("");
@@ -73,7 +75,7 @@ export function PrayerMap() {
             Prayer around the world.
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Tap a country to see prayers from there. Share your own request — we'll lift it with you.
+            See what people across the globe are carrying. Tap a country to read prayers from there.
           </motion.p>
         </motion.div>
 
@@ -95,34 +97,40 @@ export function PrayerMap() {
                     "radial-gradient(50% 50% at 30% 30%, oklch(0.55 0.24 295 / 0.18), transparent 70%), radial-gradient(40% 40% at 80% 70%, oklch(0.62 0.19 268 / 0.18), transparent 70%)",
                 }}
               />
-              {/* abstract continents */}
-              <svg viewBox="0 0 100 60" className="absolute inset-0 h-full w-full opacity-30" aria-hidden>
-                {dotMap.map(([cx, cy], i) => (
-                  <circle key={i} cx={cx} cy={cy} r="0.45" fill="oklch(0.27 0.025 256)" opacity="0.45" />
-                ))}
-              </svg>
+              {/* World map */}
+              <WorldMap className="absolute inset-0 h-full w-full text-foreground/25" />
 
               {prayerMarkers.map((m) => {
                 const isActive = active === m.id;
-                const size = 8 + Math.min(20, m.count / 30);
+                const isHover = hover === m.id;
+                const size = 10 + Math.min(20, m.count / 30);
                 return (
                   <button
                     key={m.id}
                     onClick={() => setActive(active === m.id ? null : m.id)}
+                    onMouseEnter={() => setHover(m.id)}
+                    onMouseLeave={() => setHover(null)}
                     className="absolute -translate-x-1/2 -translate-y-1/2"
                     style={{ left: `${m.x}%`, top: `${m.y}%` }}
                     aria-label={`${m.country} — ${m.count} prayers`}
                   >
                     <span
-                      className="absolute inset-0 rounded-full bg-prayer/40 animate-selah-pulse"
-                      style={{ width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2 }}
+                      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-prayer/40 animate-selah-pulse"
+                      style={{ width: size, height: size }}
                     />
                     <span
                       className={`block rounded-full ring-2 ring-background transition-all ${
-                        isActive ? "scale-125 bg-gradient-to-br from-primary to-prayer shadow-[0_0_0_4px_oklch(0.62_0.19_268/0.25)]" : "bg-prayer"
+                        isActive
+                          ? "scale-125 bg-gradient-to-br from-primary to-prayer shadow-[0_0_0_4px_oklch(0.62_0.19_268/0.25)]"
+                          : "bg-prayer"
                       }`}
                       style={{ width: size, height: size }}
                     />
+                    {(isHover || isActive) && (
+                      <span className="pointer-events-none absolute left-1/2 top-full z-10 mt-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-foreground/90 px-2.5 py-1 text-[10px] font-medium text-background shadow-md">
+                        {m.country} · {m.category} · {m.count}
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -132,7 +140,7 @@ export function PrayerMap() {
                   className="absolute -translate-x-1/2 -translate-y-1/2"
                   style={{ left: `${extraMarker.x}%`, top: `${extraMarker.y}%` }}
                 >
-                  <span className="absolute inset-0 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-success/50 animate-selah-pulse" />
+                  <span className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-success/50 animate-selah-pulse" />
                   <span className="block h-3 w-3 rounded-full bg-success ring-2 ring-background" />
                 </span>
               )}
@@ -183,9 +191,121 @@ export function PrayerMap() {
             </AnimatePresence>
           </div>
         </div>
+
+        {/* Dashboard tally */}
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="mt-12"
+        >
+          <motion.div variants={fadeUp} className="mb-5 text-center">
+            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              Your faith journey, in numbers
+            </span>
+          </motion.div>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+            <StatCard
+              icon={<HandHeart className="h-4 w-4" />}
+              tone="prayer"
+              label="Prayers requested"
+              value={prayerStats.requested}
+            />
+            <StatCard
+              icon={<CheckCircle2 className="h-4 w-4" />}
+              tone="success"
+              label="Prayers answered"
+              value={prayerStats.answered}
+            />
+            <StatCard
+              icon={<Globe2 className="h-4 w-4" />}
+              tone="truth"
+              label="Countries praying"
+              value={prayerStats.countries}
+            />
+            <StatCard
+              icon={<Flame className="h-4 w-4" />}
+              tone="primary"
+              label="Praying right now"
+              value={prayerStats.prayingNow}
+              live
+            />
+          </div>
+        </motion.div>
       </div>
     </section>
   );
+}
+
+function StatCard({
+  icon,
+  tone,
+  label,
+  value,
+  live,
+}: {
+  icon: React.ReactNode;
+  tone: "prayer" | "success" | "truth" | "primary";
+  label: string;
+  value: number;
+  live?: boolean;
+}) {
+  const toneClass = {
+    prayer: "bg-prayer/10 text-prayer",
+    success: "bg-success/15 text-success",
+    truth: "bg-truth/10 text-truth",
+    primary: "bg-primary/10 text-primary",
+  }[tone];
+
+  return (
+    <motion.div
+      variants={fadeUp}
+      className="glass rounded-2xl p-5 shadow-[var(--shadow-soft)]"
+    >
+      <div className="flex items-center justify-between">
+        <span className={`grid h-9 w-9 place-items-center rounded-xl ${toneClass}`}>{icon}</span>
+        {live && (
+          <span className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-success">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inset-0 animate-ping rounded-full bg-success/60" />
+              <span className="relative rounded-full bg-success" style={{ width: 8, height: 8 }} />
+            </span>
+            Live
+          </span>
+        )}
+      </div>
+      <div className="mt-4 font-display text-2xl font-semibold md:text-3xl">
+        <CountUp value={value} />
+      </div>
+      <div className="mt-1 text-xs text-muted-foreground">{label}</div>
+    </motion.div>
+  );
+}
+
+function CountUp({ value }: { value: number }) {
+  const mv = useMotionValue(0);
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      node.textContent = value.toLocaleString();
+      return;
+    }
+    const controls = animate(mv, value, {
+      duration: 1.6,
+      ease: "easeOut",
+      onUpdate: (v) => {
+        node.textContent = Math.round(v).toLocaleString();
+      },
+    });
+    return () => controls.stop();
+  }, [value, mv]);
+
+  return <span ref={ref}>0</span>;
 }
 
 function PrayerCard({
@@ -209,22 +329,10 @@ function PrayerCard({
         <span className="inline-block rounded-full bg-prayer/10 px-2.5 py-0.5 text-xs font-medium text-prayer">
           {category}
         </span>
-        {country && (
-          <span className="text-xs text-muted-foreground">· {country}</span>
-        )}
+        {country && <span className="text-xs text-muted-foreground">· {country}</span>}
       </div>
       <p className="mt-3 text-sm leading-relaxed text-foreground/85">"{body}"</p>
       <PrayerActions initialPraying={praying} />
     </motion.div>
   );
 }
-
-const dotMap: Array<[number, number]> = [
-  [18, 25], [20, 28], [22, 26], [24, 30], [26, 28], [21, 32], [19, 34], [23, 36],
-  [28, 38], [26, 42], [29, 46], [31, 50], [33, 54],
-  [46, 22], [48, 25], [50, 27], [52, 30], [54, 32], [56, 34],
-  [49, 38], [51, 42], [53, 46], [55, 50],
-  [62, 30], [65, 33], [68, 36], [70, 40], [66, 44], [70, 48],
-  [76, 28], [78, 32], [80, 36], [78, 40],
-  [82, 50], [85, 54], [80, 56], [78, 60],
-];
