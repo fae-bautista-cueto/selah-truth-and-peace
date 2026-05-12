@@ -2,7 +2,8 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Home, Church, BookHeart, Users, Sparkles } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
-import { circles, circleMessages, circleTyping } from "@/lib/landing/mock-data";
+import { circles, circleMessages, circleTyping, circleTimeline } from "@/lib/landing/mock-data";
+import { Share2, CalendarCheck, CheckCircle2, UserPlus } from "lucide-react";
 import { PrayerActions } from "./prayer-actions";
 
 const iconMap = {
