@@ -11,6 +11,7 @@ import { JournalSection } from "@/components/landing/journal-section";
 import { SocialProof } from "@/components/landing/social-proof";
 import { CtaSection } from "@/components/landing/cta-section";
 import { Footer } from "@/components/landing/footer";
+import { AssistantFab } from "@/components/landing/assistant-panel";
 
 const TITLE = "Selah — Biblical truth and prayer support";
 const DESCRIPTION =
