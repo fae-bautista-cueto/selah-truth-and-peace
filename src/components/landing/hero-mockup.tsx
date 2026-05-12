@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, BookOpen, Sparkles, HandHeart } from "lucide-react";
 
-const TYPED = "I'm struggling with lust.";
+const TYPED = "I'm anxious about the future.";
 
 export function HeroMockup() {
   const [typed, setTyped] = useState("");
@@ -62,11 +62,11 @@ export function HeroMockup() {
             <ul className="mt-3 space-y-2.5 text-sm">
               <li className="flex items-start gap-2">
                 <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-truth" />
-                <span><span className="font-medium">1 Corinthians 10:13</span> — way of escape</span>
+                <span><span className="font-medium">Philippians 4:6–7</span> — peace that guards your heart</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-truth" />
-                <span><span className="font-medium">Psalm 119:9</span> — keeping the way pure</span>
+                <span><span className="font-medium">Matthew 6:34</span> — do not worry about tomorrow</span>
               </li>
             </ul>
           </motion.div>
@@ -87,7 +87,7 @@ export function HeroMockup() {
               <Sparkles className="h-3.5 w-3.5" /> Context
             </div>
             <p className="mt-3 text-sm text-foreground/80">
-              Paul writes to a Corinthian church surrounded by sexual culture — temptation isn't unique, and a way through is already prepared.
+              Paul writes from a Roman prison to the Philippian church — anxiety meets a rhythm of prayer and thanksgiving, and a peace beyond understanding stands guard.
             </p>
           </motion.div>
         )}
