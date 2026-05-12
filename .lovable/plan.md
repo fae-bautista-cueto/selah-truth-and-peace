@@ -1,70 +1,111 @@
-## About page upgrade
 
-Rebuild `/about` as a premium, SEO-rich About page that matches the landing system. Keep it text-first but add visual rhythm through dividers, glass cards, and a 3-pillar feature row. About link stays in footer only — remove from navbar.
+# Make Selah more colorful, interactive, and unmistakably Christian
 
-### SEO
+A focused pass on the landing page to bring more life, clearer Christian identity, and real interaction in place of static mocks.
 
-Update `src/routes/about.tsx` head:
-- title: `About Selah – Biblical Truth & Prayer Support Platform`
-- description: `Selah helps people find biblical truth in context, understand scripture correctly, and receive prayer support during life's hardest moments.`
-- mirror to `og:title`, `og:description`, `twitter:title`, `twitter:description`
-- keep `og:type=website`, `twitter:card=summary_large_image`
+---
 
-Naturally weave keywords into copy: "biblical truth in context", "Christian prayer support platform", "understanding scripture correctly", "faith during difficult moments", "spiritual guidance and prayer".
+## 1. Hero — swap the example struggle
 
-### Page structure (`src/components/about/about-page.tsx`)
+In `hero-mockup.tsx`:
+- Change `TYPED` from `"I'm struggling with lust."` to **`"I'm anxious about the future."`**
+- Update the two verses shown to match anxiety:
+  - **Philippians 4:6–7** — peace that guards your heart
+  - **Matthew 6:34** — do not worry about tomorrow
+- Update the Context blurb to reference Paul writing from prison to the Philippians about peace beyond understanding.
+- Prayer count bubble stays.
 
-```text
-[Hero]            label · h1 · subhead · radial gradient · floating particles
-[Story]           5 parts, max-w-3xl, paragraphs + dividers + emphasis
-  Part 1  Moments of weakness — distance, struggle, seeking
-  Part 2  Prayer connection — short, two lines
-  Part 3  Pain point — verse-without-context vs verse-with-context cards
-  Part 4  The shift — emphasized line (larger, darker, generous spacing)
-  Part 5  Product connection — inline glass feature mini-cards
-[Pillars]         3-col cards: Truth · Context · Prayer (BookOpen, Compass, HandHeart)
-[Why Selah]       divider, soft tinted background, pause/reflect/breathe, italic close
-[Final close]     pull-quote w/ left border: "You don't need more noise..."
-[Signature]       "Built from prayer, across distance."
-```
+## 2. New "John 3:16" verse band
 
-### Verse-context cards (Part 3)
+New component `src/components/landing/verse-band.tsx`, inserted between `<Hero />` and `<TruthSearchDemo />` in `src/routes/index.tsx`.
 
-Two side-by-side glass cards (stack on mobile). Real verse: **Jeremiah 29:11**.
+Design:
+- Full-width quiet band, warm off-white base with a soft animated radial wash using `--primary` and `--prayer` (low opacity).
+- Centered, max-w-3xl, generous vertical padding (`py-20 md:py-28`).
+- Small uppercase eyebrow: `The verse this is built on`.
+- Large display verse:
+  > "For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life."
+- Reference line styled with `text-truth`: **John 3:16 · ESV**.
+- Subtle scripture-icon flourish on either side; respects `prefers-reduced-motion`.
 
-- Card A — `Without context → confusion`
-  - Quote: "For I know the plans I have for you… plans to prosper you and not to harm you."
-  - Caption: Read alone, often used as a personal success promise.
-- Card B — `With context → clarity`
-  - Same verse with surrounding context noted: a letter to Israelites in Babylonian exile, a 70-year promise to a nation, not an individual prosperity guarantee.
-  - Caption: In context, it becomes a promise of God's faithfulness through long suffering.
+This makes the gospel anchor explicit without turning the hero religious.
 
-Each card: glass utility, soft border, small label chip, subtle hover lift.
+## 3. More color across the page (richer accents, same palette)
 
-### Pillar cards
+Goal: keep warm off-white base, push existing tokens (`--primary`, `--prayer`, `--truth`, `--journal`, `--success`) harder. No new base colors.
 
-Three glass cards with Lucide icons:
-- **Truth** — `BookOpen` — Scripture, sourced and contextualized.
-- **Context** — `Compass` — Understand each passage in its setting.
-- **Prayer** — `HandHeart` — Real prayer support from believers worldwide.
+Changes:
+- **`src/styles.css`**: add two new gradient tokens
+  - `--gradient-prayer`: prayer → primary
+  - `--gradient-journal`: journal → primary-glow
+  - Strengthen `--gradient-hero` slightly (raise the two stops from 0.18/0.12 to ~0.26/0.18).
+- **Section eyebrows** become small gradient pills (bg-gradient + white text) instead of flat colored uppercase text, per section hue.
+- **Truth Search Demo**: active struggle pill switches from black to `bg-gradient-to-r from-truth to-primary text-primary-foreground`. Each Layer card gets a thin left accent border in its tone color.
+- **Prayer Map**: tint the map's background panel with a faint `--gradient-prayer` glow; markers get a soft outer halo.
+- **Circles**: keep current per-circle hue chips, but add a faint tinted top border per card (`border-t-2` in the card's hue).
+- **Journal**: timeline gradient line already uses primary→prayer→journal — extend it; add small colored dots behind each timeline icon.
+- **CTA section**: ensure it uses `--gradient-cta` background prominently.
 
-Subtle hover glow using `--primary-glow`.
+This is "richer accents only" — no saturated washes, no neon.
 
-### Animation
+## 4. Make four sections interactive (replace static visuals)
 
-Reuse `fadeUp`, `stagger`, `viewportOnce` from `@/lib/landing/animations`. Reuse the `FloatingParticles` pattern from `hero.tsx` (extract a tiny local copy or inline same logic). No new motion primitives.
+### 4a. Truth Search Demo → live typed search
+Already partially interactive (chips). Upgrade:
+- Add a search input at the top with a typing animation cycling through 3 placeholders: *"I'm anxious…"*, *"I'm grieving…"*, *"I feel far from God…"* until the user types or clicks a chip.
+- Typing into the input fuzzy-matches against the struggle keys and animates the matching Verse/Context/Prayer cards in.
+- Keep the chips below as quick selects.
 
-### Navbar / Footer
+### 4b. Prayer Map → interactive prayer requests
+Currently markers + 3 static cards. Upgrade:
+- Clicking a marker filters the request feed to that country (data already keyed by `id`).
+- Add a small "Submit a request" affordance: an inline form with a category dropdown + 1-line textarea + Post button. On submit it prepends a new card with a randomized country marker that pulses on the map for ~3 seconds. (Client-only mock, no DB — purely to demo the experience.)
+- Each card already has Pray + Encourage; see §5.
 
-- `src/components/landing/navbar.tsx` — remove the "About" entry from nav links (revert internal `route: true` handling for that item). Other Link/anchor changes stay.
-- `src/components/landing/footer.tsx` — keep `/about` link as is.
+### 4c. Prayer Circles → live circle preview
+Replace static stat dl with a switchable preview:
+- Cards stay as the row of 4 (Family / Church / Bible Study / Friends), but clicking one expands an inline preview panel below the grid showing:
+  - 2–3 mock messages with avatars (different colored gradient rings per circle hue)
+  - A typing indicator ("Sarah is typing…")
+  - The 3 action chips from §5 (Pray · Encourage · Commit)
+- Smooth height/opacity transition between selections via Framer Motion `layout`.
 
-### Out of scope
+### 4d. Journal → interactive timeline
+Replace the static `journal-bible.jpg` on the right with a phone-frame mockup that:
+- Auto-advances through 4 entry types (verse → prayer → answered → reflection), each animating in like a real entry being added.
+- Pauses on hover.
+- Small tab row above the frame lets the user jump to a specific entry kind.
+- The scroll-driven timeline on the left stays.
 
-- No new design tokens, no new deps, no DB or backend changes.
-- Landing sections, waitlist flow, and existing routes unchanged.
-- No images generated; pure CSS/SVG visuals.
+Image asset `journal-bible.jpg` can be removed from this section (still used elsewhere if referenced; if not, leave the file).
 
-### Accessibility
+## 5. Prayer Circles — third action: "Commit to pray"
 
-`section aria-labelledby`, semantic h1/h2, `leading-relaxed`, `max-w-3xl` for readable measure, strong contrast via existing tokens, `prefers-reduced-motion` already handled globally in `styles.css`.
+Across Prayer Map cards and the new Circles preview:
+- Add a third chip next to **Pray** and **Encourage**: **Commit** (icon: `CalendarCheck`).
+- Clicking opens a tiny popover: "Pray for this for ___ days" with quick options (1, 3, 7) and a confirm button.
+- On confirm, the chip becomes filled (`bg-success/15 text-success`) with text **"Committed · 7d"**.
+- Purely client state for the landing demo.
+
+## 6. SEO / consistency
+
+- No route changes. Index page metadata stays.
+- New verse band uses a semantic `<section aria-labelledby>` with a visually-hidden h2 so the document outline stays clean.
+
+---
+
+## Technical notes
+
+- New file: `src/components/landing/verse-band.tsx`.
+- Edits: `hero-mockup.tsx`, `truth-search-demo.tsx`, `prayer-map.tsx`, `circles-section.tsx`, `journal-section.tsx`, `src/routes/index.tsx`, `src/styles.css`, `src/lib/landing/mock-data.ts` (add mock circle messages + commit state types).
+- All animations gated by `prefers-reduced-motion` via existing utility in `styles.css`.
+- No new dependencies. Reuse `framer-motion`, `lucide-react`, shadcn `Popover`, `Input`, `Textarea`, `Select`.
+- No backend changes. Submitting on the prayer map is a local prepend only — explicit toast: *"Demo only — your real requests stay private."*
+
+---
+
+## Out of scope
+
+- Real prayer-request persistence (deferred until auth + DB are wired for the app proper).
+- Editing the Privacy / Terms / Contact / About pages.
+- Color-scheme overhaul to a new palette (per your choice: richer accents only).
