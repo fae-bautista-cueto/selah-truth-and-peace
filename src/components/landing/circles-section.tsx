@@ -45,9 +45,9 @@ export function CirclesSection() {
         >
           <motion.span
             variants={fadeUp}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-cta)] px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-soft)]"
+            className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-foreground shadow-[var(--shadow-soft)]"
           >
-            <Sparkles className="h-3 w-3" /> Private Circles
+            <Sparkles className="h-3 w-3 text-primary" /> Private Circles
           </motion.span>
           <motion.h2
             id="circles-title"
