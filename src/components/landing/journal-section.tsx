@@ -130,9 +130,9 @@ export function JournalSection() {
         >
           <motion.span
             variants={fadeUp}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-journal)] px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-soft)]"
+            className="inline-flex items-center gap-2 rounded-full border border-journal/30 bg-journal/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-foreground shadow-[var(--shadow-soft)]"
           >
-            <NotebookPen className="h-3 w-3" /> The Journal
+            <NotebookPen className="h-3 w-3 text-journal" /> The Journal
           </motion.span>
           <motion.h2
             id="journal-title"
