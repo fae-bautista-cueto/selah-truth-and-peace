@@ -1,34 +1,55 @@
-# Fix unreadable section buttons/pills
+## Goal
 
-## Problem
+Send an email to **faemariam90@gmail.com** whenever:
+1. Someone joins the waitlist
+2. Someone sends a message to the "Ask Selah" chatbot
 
-The landing page has a few small "section" pills and buttons that render **white text on a light background**, failing WCAG contrast:
+## Heads up about "default sender"
 
-1. **Journal section label pill** ("The Journal") — `src/components/landing/journal-section.tsx:131-136`
-   - Uses `bg-[var(--gradient-journal)]` which goes amber `#F59E0B` → indigo. The amber half is bright/light, so the white `text-primary-foreground` is unreadable on the left side. This is the worst offender.
+Lovable Emails always sends from your own verified subdomain (e.g. `notify.yourdomain.com`) — there isn't a shared default sender. So the very first step is a quick one-time email-domain setup dialog where you pick a domain and add 2 NS records at your registrar. Until DNS verifies (can take minutes to a few hours), I'll still scaffold everything; emails will start flowing automatically once verification completes.
 
-2. **Audit-flagged but currently OK (will reverify)** — pills in `truth-search-demo`, `circles-section`, `prayer-map` use `gradient-truth / gradient-cta / gradient-prayer` (all deep blue/purple), so white text passes. No change needed unless audit shows otherwise.
+If you don't have a domain handy, an alternative is to **skip email entirely** and instead show new signups + chat messages inside an in-app admin page you log into. Tell me if you'd prefer that route — otherwise I'll proceed with email.
 
-3. **Other small chips** in `prayer-actions`, `journal-section` mood filter, `prayer-map` legend, `truth-search-demo` filter chips — already use `text-foreground` / `text-muted-foreground` on light bg, or `text-primary-foreground` on saturated bg. They pass; will spot-check.
+## Plan (assuming email path)
 
-## Fix
+### 1. Email infrastructure
+- Open the email setup dialog so you can configure a sender subdomain.
+- Set up the email queue + tables (suppression, send log, unsubscribe tokens).
+- Scaffold the transactional email server route + unsubscribe page.
 
-**A. Journal section label pill**
-Switch from the amber gradient to a contrast-safe treatment. Two options, will use option 1:
-- Replace `bg-[var(--gradient-journal)] text-primary-foreground` with a soft amber tint pill: `border border-journal/30 bg-journal/12 text-journal-foreground` style (using `text-foreground` with amber accent dot) so the label reads as a tinted chip, matching the visual rhythm of other sections without sacrificing readability.
+### 2. Two notification email templates
+Create two React Email templates in `src/lib/email-templates/`:
+- `waitlist-signup-notification.tsx` — "New waitlist signup: <email>" with timestamp.
+- `chat-message-notification.tsx` — "New question on Ask Selah" showing the visitor's message (truncated if long) and timestamp.
 
-**B. Tighten `--gradient-journal`** so any future use stays readable
-- Update token in `src/styles.css` from `linear-gradient(135deg, oklch(0.78 0.15 70), oklch(0.62 0.19 268))` to start from a darker amber/orange (`oklch(0.58 0.17 55)`) to indigo. This keeps the warm identity but ensures white text passes on the lightest stop. The `text-journal` token (used in icons/numbers on light bg) stays unchanged.
+Register both in `registry.ts`.
 
-**C. Quick audit pass** for any remaining white-on-light:
-- Re-check the journal phone-mockup chips (line ~196 `colorFor[active.kind]`) — those icons sit on tinted backgrounds; verify each tint is dark enough for the icon color it uses, adjust if needed.
-- Confirm hero "Explore Truth" ghost button still reads on cream bg (already `text-foreground`, fine).
-- Spot-check `assistant-panel` floating button (purple bg, white text — fine).
+### 3. Wire the waitlist trigger
+In `src/lib/landing/waitlist.functions.ts`, after a successful insert, send the waitlist notification to `faemariam90@gmail.com` (idempotency key: `waitlist-notify-<signup-id>` so retries don't double-send). Failures to send are logged but do not break signup.
 
-## Files to edit
+### 4. Wire the chatbot trigger
+In `src/routes/api/chat.ts`, before streaming the AI response, fire-and-forget a notification email containing the latest user message. Idempotency key based on a hash of message + timestamp. Done server-side so the user's chat experience isn't blocked.
 
-- `src/components/landing/journal-section.tsx` — recolor "The Journal" pill (A)
-- `src/styles.css` — darken `--gradient-journal` start stop (B)
-- `src/components/landing/journal-section.tsx` — tweak any in-mockup chip whose icon/text fails (C)
+> Note: you chose **every user message** — this can get noisy if traffic picks up. I'll add a tiny safety cap (skip notification if the same visitor sends >10 messages in 5 min) to protect your inbox from runaway loops. Say the word if you'd rather have zero throttling.
 
-No new dependencies, no backend changes, presentation-only.
+### 5. Admin recipient
+Hardcode `faemariam90@gmail.com` as the notify address (single constant in a shared config file) so it's easy to change later.
+
+## Files touched
+
+- New: `src/lib/email-templates/waitlist-signup-notification.tsx`
+- New: `src/lib/email-templates/chat-message-notification.tsx`
+- New: `src/lib/email/send.ts` (helper)
+- New: `src/lib/email/admin.ts` (admin email constant + tiny rate-limiter)
+- New: `src/routes/unsubscribe.tsx` (required by the email system)
+- Edit: `src/lib/email-templates/registry.ts`
+- Edit: `src/lib/landing/waitlist.functions.ts`
+- Edit: `src/routes/api/chat.ts`
+- Plus auto-generated infra (queue tables, server routes for send/unsubscribe/suppression).
+
+## What you'll need to do
+
+1. When the setup dialog appears, enter a domain you own and add 2 NS records at your registrar.
+2. That's it — once DNS verifies, both notifications go live automatically.
+
+Ready to build, or want the in-app admin page alternative instead?
