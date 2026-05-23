@@ -198,10 +198,16 @@ export const journalTimeline: {
   },
 ];
 
-export const stats = [
-  { value: 1200, suffix: "+", label: "believers on the waitlist" },
-  { value: 48, suffix: "", label: "countries represented" },
-  { value: 2026, suffix: "", label: "launching", literal: true },
+export const stats: {
+  value: number;
+  suffix: string;
+  label: string;
+  literal?: boolean;
+  text?: string;
+}[] = [
+  { value: 66, suffix: "", label: "books of the Bible, in context", literal: true },
+  { value: 5, suffix: "", label: "struggles you can search today", literal: true },
+  { value: 0, suffix: "", label: "ads, noise, or hidden agendas", literal: true, text: "Zero" },
 ];
 
 
