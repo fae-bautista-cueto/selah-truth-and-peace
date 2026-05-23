@@ -177,7 +177,7 @@ function Layer({
   const toneClass =
     tone === "truth" ? "text-truth border-l-truth" : tone === "prayer" ? "text-prayer border-l-prayer" : "text-primary border-l-primary";
   return (
-    <div className={`glass rounded-2xl border-l-[3px] p-5 shadow-[var(--shadow-soft)] ${toneClass}`}>
+    <div className={`rounded-2xl border-l-[3px] border border-border/60 bg-background/95 p-5 shadow-[var(--shadow-soft)] backdrop-blur ${toneClass}`}>
       <div className={`flex items-center gap-2 text-xs font-medium uppercase tracking-wider ${toneClass}`}>
         {icon}
         {label}
