@@ -204,7 +204,7 @@ function ContextCard({
     prayer: "text-prayer bg-prayer/10",
   }[tone];
   return (
-    <div className="glass flex h-full flex-col rounded-2xl p-4 shadow-[var(--shadow-soft)]">
+    <div className="flex h-full flex-col rounded-2xl border border-border/60 bg-background/95 p-4 shadow-[var(--shadow-soft)] backdrop-blur">
       <div className="flex items-center gap-2">
         <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-md ${toneClass}`}>
           {icon}
