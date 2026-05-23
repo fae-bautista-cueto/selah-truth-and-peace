@@ -1,25 +1,25 @@
-## Got the Supabase URL — here's what's next
+## Fix: Replace fabricated stats + Truth Layer contrast
 
-Thanks! I've noted your project URL: `https://bxepxgmijozzstqmnxgc.supabase.co`
+### Problem
+The Social Proof section shows fabricated numbers (1,200+ waitlist, 48 countries, 2026 launch) on a pre-launch page. The Truth Layer section also has unreadable white/light text against a light gradient background.
 
-Before I can wire up the mirror, I still need two things from you:
+### Changes
 
-### 1. Confirm the mirror tables exist
-Did you run the SQL block from Step 2 of the plan in your new Supabase project's **SQL Editor**? It creates `waitlist_signups_mirror` and `contact_messages_mirror` with RLS enabled. If not, please run it now and reply "tables done".
+**1. Social Proof stats (mock-data.ts + social-proof.tsx)**
+Replace the three fabricated stats with honest feature counts:
+- "66 books covered" (the Bible has 66 books)
+- "5 struggles searchable" (anxiety, fear, grief, anger, temptation)
+- "1 mission: truth in context" (brand promise, rendered as text not number)
 
-### 2. The service_role key
-The URL alone isn't enough — I also need the **service_role key** (the secret one, not the anon key). You'll find it in your Supabase project at:
-**Project Settings → API → Project API keys → `service_role` (click "Reveal")**
+The third card will switch from a count-up number to a text-based value card so it doesn't look like a fake metric.
 
-⚠️ Treat it like a password. Once you have it ready, I'll pop the secrets dialog so you can paste both values securely (`MIRROR_SUPABASE_URL` and `MIRROR_SUPABASE_SERVICE_ROLE_KEY`). The URL never gets hardcoded — both go into encrypted server-only env vars.
+**2. Truth Layer contrast fix (truth-search-demo.tsx)**
+The right-side content cards sit on a light gradient background (`bg-[var(--gradient-hero)] blur-2xl`) which washes out the white text inside the cards. Fix:
+- Add a subtle dark scrim/overlay or increase card background opacity
+- Ensure all text inside cards meets WCAG contrast against the card surface
+- The `glass` class may need a stronger background when positioned over the hero gradient
 
-### Then I'll ship Steps 4–5
-- Create `src/lib/mirror/mirror-client.server.ts` (separate admin client for your project)
-- Edit `waitlist.functions.ts` and `contact.functions.ts` to fire-and-forget upsert into the mirror tables, keyed on `source_id` (idempotent, won't duplicate on retry)
-- You submit a test signup + contact message → confirm rows land in your Supabase Table Editor
-
----
-
-**Reply with:**
-- "tables done" (if you've run the SQL), or "need the SQL again" and I'll repaste it
-- Then I'll trigger the secrets dialog for the service_role key
+### Files to edit
+- `src/lib/landing/mock-data.ts` — update `stats` array
+- `src/components/landing/social-proof.tsx` — handle text-based third stat
+- `src/components/landing/truth-search-demo.tsx` — fix contrast on right-side cards
