@@ -143,12 +143,6 @@ export const prayerStats = {
 };
 
 
-export const circles = [
-  { name: "Family", members: 6, active: 3, hue: "primary" as const },
-  { name: "Church", members: 142, active: 18, hue: "prayer" as const },
-  { name: "Bible Study", members: 12, active: 5, hue: "truth" as const },
-  { name: "Friends", members: 8, active: 2, hue: "journal" as const },
-];
 
 export type Mood = "peaceful" | "anxious" | "grateful" | "hopeful" | "weary" | "joyful";
 
