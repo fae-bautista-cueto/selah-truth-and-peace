@@ -121,6 +121,18 @@ export const samplePrayers = [
   { category: "Faith", country: "United Kingdom", body: "Walking through a season of doubt. Pray I'd be honest with God instead of hiding.", praying: 124 },
   { category: "Healing", country: "Nigeria", body: "My mother's surgery is in 6 days. Trusting, but please pray with us.", praying: 88 },
   { category: "Provision", country: "India", body: "Job ended last week. Praying for the next door to open.", praying: 53 },
+  { category: "Grief", country: "Philippines", body: "First Christmas without my dad. Asking for one moment of real peace.", praying: 96 },
+  { category: "Direction", country: "South Korea", body: "Two job offers, one move. I don't want to choose with fear.", praying: 34 },
+  { category: "Healing", country: "Australia", body: "Sober 41 days. Praying for day 42, and the next honest conversation.", praying: 112 },
+];
+
+export const livePrayerTicker: { who: string; action: string }[] = [
+  { who: "Someone in São Paulo", action: "just prayed for a request from Nigeria" },
+  { who: "A reader in Seoul", action: "added a prayer about direction" },
+  { who: "Someone in Toronto", action: "committed to pray for 7 days" },
+  { who: "A reader in Cape Town", action: "marked a prayer as answered" },
+  { who: "Someone in Lagos", action: "encouraged a request from the UK" },
+  { who: "A reader in Manila", action: "just prayed for someone grieving" },
 ];
 
 export const prayerStats = {
@@ -131,12 +143,6 @@ export const prayerStats = {
 };
 
 
-export const circles = [
-  { name: "Family", members: 6, active: 3, hue: "primary" as const },
-  { name: "Church", members: 142, active: 18, hue: "prayer" as const },
-  { name: "Bible Study", members: 12, active: 5, hue: "truth" as const },
-  { name: "Friends", members: 8, active: 2, hue: "journal" as const },
-];
 
 export type Mood = "peaceful" | "anxious" | "grateful" | "hopeful" | "weary" | "joyful";
 
@@ -211,59 +217,3 @@ export const stats: {
 ];
 
 
-export const circleMessages: Record<string, { author: string; text: string; ring: string }[]> = {
-  Family: [
-    { author: "Mom", text: "Praying for your interview tomorrow, sweetheart.", ring: "from-primary to-prayer" },
-    { author: "Daniel", text: "Just read Psalm 23 with the kids — thinking of you.", ring: "from-primary to-truth" },
-    { author: "You", text: "Thank you. Feeling held tonight.", ring: "from-truth to-prayer" },
-  ],
-  Church: [
-    { author: "Pastor James", text: "This morning's verse — 'Be still and know.' Psalm 46:10", ring: "from-prayer to-primary" },
-    { author: "Rachel", text: "Lifting up the Martinez family this week — they need it.", ring: "from-prayer to-journal" },
-  ],
-  "Bible Study": [
-    { author: "Sam", text: "Anyone else struck by Romans 8:28 tonight?", ring: "from-truth to-primary" },
-    { author: "Priya", text: "Yes — especially the 'all things' part. Hard but true.", ring: "from-truth to-prayer" },
-    { author: "Marcus", text: "Adding this to my journal. Thanks team.", ring: "from-primary to-truth" },
-  ],
-  Friends: [
-    { author: "Jess", text: "Coffee Saturday? Want to hear how you're really doing.", ring: "from-journal to-primary" },
-    { author: "You", text: "Yes please. I have a lot to share.", ring: "from-journal to-prayer" },
-  ],
-};
-
-export const circleTyping: Record<string, string> = {
-  Family: "Dad is typing…",
-  Church: "Rachel is typing…",
-  "Bible Study": "Priya is typing…",
-  Friends: "Jess is typing…",
-};
-
-export type TimelineItem = { kind: "share" | "commit" | "answered" | "join"; text: string; when: string };
-
-export const circleTimeline: Record<string, TimelineItem[]> = {
-  Family: [
-    { kind: "share", text: "Mom shared Psalm 23", when: "2m ago" },
-    { kind: "commit", text: "Daniel committed to pray for 7 days", when: "15m ago" },
-    { kind: "answered", text: "Your prayer was marked Answered 🎉", when: "1h ago" },
-    { kind: "join", text: "New member: Grandma joined", when: "2d ago" },
-  ],
-  Church: [
-    { kind: "share", text: "Pastor James shared Psalm 46:10", when: "8m ago" },
-    { kind: "commit", text: "12 members committed to pray for the Martinez family", when: "1h ago" },
-    { kind: "answered", text: "Sarah's surgery prayer was answered 🎉", when: "3h ago" },
-    { kind: "join", text: "New member: Andre joined", when: "1d ago" },
-  ],
-  "Bible Study": [
-    { kind: "share", text: "Sam shared Romans 8:28", when: "5m ago" },
-    { kind: "commit", text: "Priya committed to pray for 3 days", when: "30m ago" },
-    { kind: "answered", text: "Marcus's job prayer was answered 🎉", when: "4h ago" },
-    { kind: "join", text: "New member: Hannah joined", when: "3d ago" },
-  ],
-  Friends: [
-    { kind: "share", text: "Jess shared a reflection", when: "12m ago" },
-    { kind: "commit", text: "You committed to pray for 7 days", when: "2h ago" },
-    { kind: "answered", text: "Jess's interview prayer was answered 🎉", when: "1d ago" },
-    { kind: "join", text: "New member: Tomás joined", when: "5d ago" },
-  ],
-};

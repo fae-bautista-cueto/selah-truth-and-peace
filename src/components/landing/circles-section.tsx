@@ -1,205 +1,287 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Home, Church, BookHeart, Users, Sparkles } from "lucide-react";
+import { ArrowRight, Eye, Sparkles } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
-import { circles, circleMessages, circleTyping, circleTimeline } from "@/lib/landing/mock-data";
-import { Share2, CalendarCheck, CheckCircle2, UserPlus } from "lucide-react";
+import {
+  samplePrayers,
+  livePrayerTicker,
+  categoryTone,
+  type PrayerCategory,
+} from "@/lib/landing/mock-data";
 import { PrayerActions } from "./prayer-actions";
 
-const iconMap = {
-  Family: Home,
-  Church: Church,
-  "Bible Study": BookHeart,
-  Friends: Users,
-} as const;
+const FILTERS: ("All" | PrayerCategory)[] = [
+  "All",
+  "Anxiety",
+  "Grief",
+  "Healing",
+  "Provision",
+  "Faith",
+  "Family",
+  "Direction",
+];
 
-const hueClass = {
-  primary: "from-primary/20 to-primary/5 text-primary",
-  prayer: "from-prayer/20 to-prayer/5 text-prayer",
-  truth: "from-truth/20 to-truth/5 text-truth",
-  journal: "from-journal/25 to-journal/5 text-journal",
-} as const;
+export function OpenWall() {
+  const [filter, setFilter] = useState<"All" | PrayerCategory>("All");
+  const [tick, setTick] = useState(0);
 
-const hueBorder = {
-  primary: "border-t-primary",
-  prayer: "border-t-prayer",
-  truth: "border-t-truth",
-  journal: "border-t-journal",
-} as const;
+  useEffect(() => {
+    const id = setInterval(() => setTick((t) => (t + 1) % livePrayerTicker.length), 3200);
+    return () => clearInterval(id);
+  }, []);
 
-export function CirclesSection() {
-  const [active, setActive] = useState<string>(circles[0].name);
-  const messages = circleMessages[active] ?? [];
-  const typing = circleTyping[active];
-  const activeCircle = circles.find((c) => c.name === active);
+  const cards = useMemo(
+    () => (filter === "All" ? samplePrayers : samplePrayers.filter((p) => p.category === filter)),
+    [filter],
+  );
+
+  const ticker = livePrayerTicker[tick];
 
   return (
-    <section id="circles" className="relative py-24 md:py-32" aria-labelledby="circles-title">
-      <div className="mx-auto max-w-6xl px-6 md:px-10">
+    <section id="wall" className="relative overflow-hidden py-24 md:py-32" aria-labelledby="wall-title">
+      {/* Rainbow / dawn-sky backdrop — Noah's covenant motif */}
+      <RainbowBackdrop />
+
+      <div className="relative mx-auto max-w-6xl px-6 md:px-10">
         <motion.div
           variants={stagger}
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="max-w-2xl"
+          className="mx-auto max-w-2xl text-center"
         >
           <motion.span
             variants={fadeUp}
-            className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-foreground shadow-[var(--shadow-soft)]"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-medium uppercase tracking-wider text-foreground/80 shadow-[var(--shadow-soft)] backdrop-blur"
           >
-            <Sparkles className="h-3 w-3 text-primary" /> Private Circles
+            <RainbowDot />
+            The Open Wall
           </motion.span>
           <motion.h2
-            id="circles-title"
+            id="wall-title"
             variants={fadeUp}
             className="mt-4 font-display text-3xl font-semibold leading-tight md:text-[42px]"
           >
-            You are not alone.
+            Nothing hidden. Nothing gated.
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Create private prayer circles for trusted community — family, church, friends, the people who already know your story. Tap a circle to peek inside.
+            See what people are actually praying about — and pray with them. No account needed to
+            witness. No agendas hiding in the background.
+          </motion.p>
+          <motion.p
+            variants={fadeUp}
+            className="mt-4 text-sm italic text-muted-foreground/80"
+          >
+            &ldquo;I have set my rainbow in the clouds.&rdquo; — Genesis 9:13
           </motion.p>
         </motion.div>
 
+        {/* Live ticker */}
         <motion.div
-          variants={stagger}
+          variants={fadeUp}
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="mx-auto mt-10 flex max-w-2xl items-center justify-center gap-2 rounded-full border border-border bg-background/70 px-4 py-2 text-xs text-muted-foreground shadow-[var(--shadow-soft)] backdrop-blur"
         >
-          {circles.map((c) => {
-            const Icon = iconMap[c.name as keyof typeof iconMap];
-            const isActive = c.name === active;
+          <span className="relative flex h-2 w-2 shrink-0">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success/60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+          </span>
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={tick}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.35 }}
+              className="truncate"
+            >
+              <span className="font-medium text-foreground/80">{ticker.who}</span> {ticker.action}
+            </motion.span>
+          </AnimatePresence>
+        </motion.div>
+
+        {/* Filters */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="mt-8 flex flex-wrap justify-center gap-2"
+        >
+          {FILTERS.map((f) => {
+            const isActive = f === filter;
+            const tone = f !== "All" ? categoryTone[f] : null;
             return (
-              <motion.button
-                key={c.name}
-                variants={fadeUp}
-                whileHover={{ y: -6 }}
-                onClick={() => setActive(c.name)}
-                transition={{ type: "spring", stiffness: 120, damping: 16 }}
-                className={`glass group relative flex flex-col rounded-2xl border-t-[3px] p-6 text-left shadow-[var(--shadow-soft)] transition-all ${hueBorder[c.hue]} ${isActive ? "ring-2 ring-primary/40" : ""}`}
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all ${
+                  isActive
+                    ? "border-transparent bg-foreground text-background shadow-[var(--shadow-soft)]"
+                    : "border-border bg-background/60 text-muted-foreground hover:text-foreground"
+                }`}
               >
-                <div
-                  className={`grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br ${hueClass[c.hue]}`}
-                >
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-5 font-display text-lg font-semibold">{c.name}</h3>
-                <dl className="mt-auto grid grid-cols-2 gap-2 pt-4 text-sm">
-                  <div>
-                    <dt className="text-xs uppercase tracking-wider text-muted-foreground">Members</dt>
-                    <dd className="mt-1 font-medium">{c.members}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs uppercase tracking-wider text-muted-foreground">Active</dt>
-                    <dd className="mt-1 font-medium">{c.active}</dd>
-                  </div>
-                </dl>
-              </motion.button>
+                {tone && (
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: tone.hex }}
+                  />
+                )}
+                {f}
+              </button>
             );
           })}
         </motion.div>
 
-        {/* Inline live preview */}
-        <div className="mt-8">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.4 }}
-              className="glass rounded-3xl p-6 shadow-[var(--shadow-soft)] md:p-8"
-            >
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Inside</div>
-                  <div className="mt-1 font-display text-xl font-semibold">{active} Circle</div>
-                </div>
-                {activeCircle && (
-                  <span className="text-xs text-muted-foreground">
-                    {activeCircle.active} active now
-                  </span>
-                )}
-              </div>
-
-              <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-[1.2fr_1fr]">
-                {/* Left: chat thread */}
-                <div className="md:border-r md:border-border md:pr-6">
-                  <ul className="space-y-3 md:max-h-[360px] md:overflow-y-auto md:pr-1">
-                    {messages.map((m, i) => (
-                      <motion.li
-                        key={i}
-                        initial={{ opacity: 0, x: -8 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: i * 0.08 }}
-                        className="flex items-start gap-3"
-                      >
-                        <span
-                          className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br ${m.ring} text-xs font-semibold text-white ring-2 ring-background`}
-                        >
-                          {m.author.slice(0, 1)}
-                        </span>
-                        <div className="rounded-2xl rounded-tl-sm bg-background/60 px-4 py-2.5">
-                          <div className="text-xs font-medium text-foreground/70">{m.author}</div>
-                          <div className="mt-0.5 text-sm text-foreground/90">{m.text}</div>
-                        </div>
-                      </motion.li>
-                    ))}
-                    {typing && (
-                      <li className="flex items-center gap-3 pl-11 text-xs text-muted-foreground">
-                        <span className="flex gap-1">
-                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:0ms]" />
-                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:120ms]" />
-                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:240ms]" />
-                        </span>
-                        {typing}
-                      </li>
-                    )}
-                  </ul>
-                </div>
-
-                {/* Right: activity + pray together */}
-                <div className="flex flex-col gap-5">
-                  <div>
-                    <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                      Recent activity
-                    </div>
-                    <ul className="mt-3 space-y-2.5">
-                      {(circleTimeline[active] ?? []).map((item, i) => {
-                        const meta = {
-                          share: { Icon: Share2, color: "text-journal bg-journal/15" },
-                          commit: { Icon: CalendarCheck, color: "text-success bg-success/15" },
-                          answered: { Icon: CheckCircle2, color: "text-primary bg-primary/10" },
-                          join: { Icon: UserPlus, color: "text-truth bg-truth/10" },
-                        }[item.kind];
-                        const Icon = meta.Icon;
-                        return (
-                          <li key={i} className="flex items-center gap-3 text-xs">
-                            <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full ${meta.color}`}>
-                              <Icon className="h-3 w-3" />
-                            </span>
-                            <span className="flex-1 text-foreground/80">{item.text}</span>
-                            <span className="text-muted-foreground">{item.when}</span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-
-                  <div className="border-t border-border pt-4">
-                    <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                      Pray together
-                    </div>
-                    <PrayerActions initialPraying={activeCircle?.active ?? 0} />
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+        {/* Wall grid */}
+        <motion.div
+          layout
+          className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          <AnimatePresence mode="popLayout">
+            {cards.map((p, i) => (
+              <WallCard key={`${p.country}-${p.body}`} index={i} {...p} />
+            ))}
           </AnimatePresence>
-        </div>
+        </motion.div>
+
+        {/* CTA */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="mt-12 flex flex-col items-center gap-3 text-center"
+        >
+          <p className="text-sm text-muted-foreground">
+            <Eye className="mr-1.5 inline h-3.5 w-3.5 -translate-y-0.5" />
+            Anyone can see the wall. Only you decide what to share.
+          </p>
+          <a
+            href="#waitlist"
+            className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background shadow-[var(--shadow-elegant)] transition-transform hover:scale-[1.02]"
+          >
+            Add yours when we launch <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+        </motion.div>
       </div>
     </section>
+  );
+}
+
+function WallCard({
+  category,
+  body,
+  country,
+  praying,
+  index,
+}: {
+  category: string;
+  body: string;
+  country?: string;
+  praying: number;
+  index: number;
+}) {
+  const tone = categoryTone[category as PrayerCategory];
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.32) }}
+      className="glass relative flex flex-col rounded-2xl p-5 shadow-[var(--shadow-soft)]"
+    >
+      <div className="flex items-center gap-2">
+        <span
+          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium"
+          style={{
+            backgroundColor: tone ? `color-mix(in oklab, ${tone.hex} 12%, transparent)` : undefined,
+            color: tone?.hex,
+          }}
+        >
+          <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: tone?.hex }} />
+          {category}
+        </span>
+        {country && <span className="text-xs text-muted-foreground">· {country}</span>}
+      </div>
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-foreground/85">&ldquo;{body}&rdquo;</p>
+      <PrayerActions initialPraying={praying} />
+    </motion.article>
+  );
+}
+
+function RainbowDot() {
+  return (
+    <span className="relative inline-flex h-3 w-3 items-center justify-center">
+      <span
+        className="absolute inset-0 rounded-full"
+        style={{
+          background:
+            "conic-gradient(from 180deg, oklch(0.55 0.21 263), oklch(0.62 0.19 268), oklch(0.55 0.24 295), oklch(0.7 0.15 160), oklch(0.78 0.15 70), oklch(0.55 0.21 263))",
+        }}
+      />
+      <Sparkles className="relative h-2 w-2 text-background mix-blend-overlay" />
+    </span>
+  );
+}
+
+function RainbowBackdrop() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      {/* Dawn sky wash */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, oklch(0.98 0.02 80 / 0.8) 0%, oklch(0.96 0.03 280 / 0.55) 45%, transparent 100%)",
+        }}
+      />
+      {/* Soft watercolor rainbow arc */}
+      <svg
+        className="absolute left-1/2 top-0 -translate-x-1/2"
+        width="1400"
+        height="700"
+        viewBox="0 0 1400 700"
+        fill="none"
+      >
+        <defs>
+          <linearGradient id="arc-truth" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="oklch(0.55 0.21 263)" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="oklch(0.55 0.21 263)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="arc-prayer" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="oklch(0.55 0.24 295)" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="oklch(0.55 0.24 295)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="arc-primary" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="oklch(0.62 0.19 268)" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="oklch(0.62 0.19 268)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="arc-success" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="oklch(0.7 0.15 160)" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="oklch(0.7 0.15 160)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="arc-journal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="oklch(0.78 0.15 70)" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="oklch(0.78 0.15 70)" stopOpacity="0" />
+          </linearGradient>
+          <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="14" />
+          </filter>
+        </defs>
+        <g filter="url(#soft)">
+          <path d="M 100 700 A 600 600 0 0 1 1300 700" stroke="url(#arc-truth)" strokeWidth="36" fill="none" />
+          <path d="M 140 700 A 560 560 0 0 1 1260 700" stroke="url(#arc-prayer)" strokeWidth="34" fill="none" />
+          <path d="M 180 700 A 520 520 0 0 1 1220 700" stroke="url(#arc-primary)" strokeWidth="32" fill="none" />
+          <path d="M 220 700 A 480 480 0 0 1 1180 700" stroke="url(#arc-success)" strokeWidth="30" fill="none" />
+          <path d="M 260 700 A 440 440 0 0 1 1140 700" stroke="url(#arc-journal)" strokeWidth="28" fill="none" />
+        </g>
+      </svg>
+      {/* bottom fade into page */}
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
+    </div>
   );
 }
