@@ -121,6 +121,18 @@ export const samplePrayers = [
   { category: "Faith", country: "United Kingdom", body: "Walking through a season of doubt. Pray I'd be honest with God instead of hiding.", praying: 124 },
   { category: "Healing", country: "Nigeria", body: "My mother's surgery is in 6 days. Trusting, but please pray with us.", praying: 88 },
   { category: "Provision", country: "India", body: "Job ended last week. Praying for the next door to open.", praying: 53 },
+  { category: "Grief", country: "Philippines", body: "First Christmas without my dad. Asking for one moment of real peace.", praying: 96 },
+  { category: "Direction", country: "South Korea", body: "Two job offers, one move. I don't want to choose with fear.", praying: 34 },
+  { category: "Healing", country: "Australia", body: "Sober 41 days. Praying for day 42, and the next honest conversation.", praying: 112 },
+];
+
+export const livePrayerTicker: { who: string; action: string }[] = [
+  { who: "Someone in São Paulo", action: "just prayed for a request from Nigeria" },
+  { who: "A reader in Seoul", action: "added a prayer about direction" },
+  { who: "Someone in Toronto", action: "committed to pray for 7 days" },
+  { who: "A reader in Cape Town", action: "marked a prayer as answered" },
+  { who: "Someone in Lagos", action: "encouraged a request from the UK" },
+  { who: "A reader in Manila", action: "just prayed for someone grieving" },
 ];
 
 export const prayerStats = {
