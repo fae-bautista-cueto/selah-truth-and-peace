@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 const links = [
   { href: "/#truth", label: "Truth" },
   { href: "/#prayer-map", label: "Prayer Map" },
-  { href: "/#circles", label: "Circles" },
+  { href: "/#wall", label: "Shared Prayers" },
   { href: "/#journal", label: "Journal" },
 ];
 

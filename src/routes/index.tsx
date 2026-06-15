@@ -6,7 +6,7 @@ import { VerseBand } from "@/components/landing/verse-band";
 import { TruthSearchDemo } from "@/components/landing/truth-search-demo";
 import { ContextLayer } from "@/components/landing/context-layer";
 import { PrayerMap } from "@/components/landing/prayer-map";
-import { CirclesSection } from "@/components/landing/circles-section";
+import { OpenWall } from "@/components/landing/circles-section";
 import { JournalSection } from "@/components/landing/journal-section";
 import { SocialProof } from "@/components/landing/social-proof";
 import { CtaSection } from "@/components/landing/cta-section";
@@ -80,7 +80,7 @@ function Index() {
         <TruthSearchDemo />
         <ContextLayer />
         <PrayerMap />
-        <CirclesSection />
+        <OpenWall />
         <JournalSection />
         <SocialProof />
         <CtaSection />
