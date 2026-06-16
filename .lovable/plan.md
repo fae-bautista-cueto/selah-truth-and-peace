@@ -1,48 +1,41 @@
-## Replace "Private Circles" with "The Open Wall" (Shared Prayers)
+## Goal
+Make the Prayer Map section feel like one strong landing-page visual: a detailed world map, glowing prayer markers, and the personal stats teaser. Remove everything the Open Wall already covers.
 
-### Why
-Private circles imply gated religious groups and risk attracting agenda-pushing. Selah's posture is openness + truth in context. The replacement section makes that visible: anyone visiting Selah can *see* what others are carrying and pray with them — no logins to peek, no closed rooms.
+## What gets removed from `src/components/landing/prayer-map.tsx`
+- Right column with `PrayerCard` list, "Recent prayers" header, clear button, "View N more" toggle — duplicates Open Wall.
+- Submit form (category select + input + Post button) — duplicates Open Wall's "Add yours" flow.
+- `PrayerCard` component, `CountUp` is kept (used by stats), `Card` type, `cards`/`filtered`/`visible`/`showAll`/`body`/`category`/`pulseId`/`extraMarker` state, the `submit` handler — all deleted.
+- Unused imports: `Send`, `samplePrayers`, `PrayerActions`, the `Select*` components, `toast`, `AnimatePresence`, `useMemo`.
 
-The Prayer Map already shows the *geography* of prayer. This new section shows the *content* of prayer — real requests, browsable by theme, with one-tap "pray with them."
+## What stays / changes
+- Section header unchanged.
+- Map container becomes full-width (no more `lg:grid-cols-[1.15fr_1fr]`), wider aspect ratio (`aspect-[2/1]`) so the new map breathes.
+- Marker click still toggles `active` for hover/tooltip + dimming, but no longer filters a card list. Keep tooltips and the heatmap glow — that's the storytelling.
+- Category legend below the map stays as a visual key (color → category). It still toggles `categoryFilter` to dim non-matching markers on the map.
+- Personal stats grid (4 cards) stays exactly as-is.
 
-### The new section: "The Open Wall"
+## New world map
+Replace the hand-drawn polygons in `src/components/landing/world-map.tsx` with a real geographic map using `react-simple-maps` + a topojson world atlas.
 
-Replaces `src/components/landing/circles-section.tsx` (kept as same file, rewritten).
+- `bun add react-simple-maps d3-geo` and `@types/react-simple-maps` (dev).
+- Add `world-atlas` (npm package, public-domain Natural Earth data) for the topojson — use the 110m countries file for crisp landing-page performance.
+- New `WorldMap` renders a `ComposableMap` with `projection="geoEqualEarth"` (better than Mercator for a "whole world" feel), a `Geographies` loop drawing each country as a `Geography` with `fill="currentColor"`, `stroke="currentColor"`, low opacity fill (~0.18) and slightly darker stroke (~0.35) so borders read.
+- Keep the `text-foreground/30` parent control by using `currentColor` everywhere — no API change for the parent.
+- Recalibrate `prayerMarkers` in `src/lib/landing/mock-data.ts`: current markers use raw `x%/y%` over the old SVG's bounding box. Convert each to `[longitude, latitude]` and project through the same `geoEqualEarth` projection inside the map, then render markers as absolutely-positioned glow buttons in a wrapper div using the projected pixel coords. Wrapper uses `ResizeObserver` (or fixed viewBox + percentage math) so markers stay aligned on resize.
 
-**Header**
-- Eyebrow: "The Open Wall" (with a small rainbow arc icon)
-- Headline: "Nothing hidden. Nothing gated."
-- Subhead: "See what people are actually praying about — and pray with them. No accounts needed to witness. No agendas hiding in the background."
-- A subtle quote line beneath, tying to Noah: *"I have set my rainbow in the clouds." — Genesis 9:13* — framed as Selah's promise of openness/truth, not religiosity.
+### Marker rendering detail
+- `WorldMap` accepts an optional `markers` render-prop that receives `(project: (lonLat) => [x, y])`. The Prayer Map passes a function that renders the existing button JSX positioned with the projected coordinates. This keeps all marker styling/animations in `prayer-map.tsx` and the map component pure-visual.
 
-**Rainbow visual (the Noah motif)**
-- A soft watercolor rainbow arc rendered as a CSS/SVG gradient (no third-party image needed) sitting behind the headline at low opacity
-- Subtle, painterly — not Pride-flag literal, more like atmospheric light through clouds
-- Uses the project's existing token colors (truth, prayer, journal, success, primary) so it stays on-brand instead of generic rainbow stripes
+## Files touched
+- `src/components/landing/prayer-map.tsx` — large simplification.
+- `src/components/landing/world-map.tsx` — full rewrite using `react-simple-maps`.
+- `src/lib/landing/mock-data.ts` — change `prayerMarkers` from `{x, y}` percentages to `{coordinates: [lon, lat]}` (keep `country`, `category`, `count`, `id`).
+- `package.json` / `bun.lock` — add `react-simple-maps`, `d3-geo`, `world-atlas`, `@types/react-simple-maps`.
 
-**The wall itself**
-- A masonry/grid of ~8 real-style prayer cards (reuse `samplePrayers` from `mock-data.ts`, extend by 3 more)
-- Each card: category chip · short prayer body · "X praying" counter · "Pray" button (reuses existing `PrayerActions`)
-- Top-row filter chips by theme: All · Anxiety · Grief · Healing · Provision · Faith · Family (reuse `categoryTone`)
-- A live ticker strip above the grid: "Sarah in Brazil just prayed for someone in Nigeria…" cycling every few seconds — communicates that prayer is moving across the wall in real time
-- Bottom CTA: "Add yours →" linking to the waitlist
+## Out of scope
+- No changes to Open Wall, Hero, navbar, or any other section.
+- No backend, no copy rewrites beyond removing the now-orphaned right-column header text.
+- Country borders only — no terrain, no labels, no zoom/pan controls (this is a landing visual, not an interactive globe).
 
-**Background**
-- Soft sky-and-dawn gradient using existing color tokens (no new image asset required for v1)
-- Optional follow-up: generate one painterly sky/rainbow hero image and swap in — flagged as a follow-up, not blocking
-
-### Cleanup
-- Remove all references to `circles`, `circleMessages`, `circleTyping`, `circleTimeline` from `src/lib/landing/mock-data.ts`
-- Keep `samplePrayers`, `categoryTone`, `prayerMarkers` (still used by Prayer Map)
-- Navbar link `#circles` → rename to `#wall` and update label from "Circles" to "Shared Prayers" (check `navbar.tsx`)
-- Section id changes from `circles` → `wall`
-
-### Files touched
-- `src/components/landing/circles-section.tsx` — rewritten as `OpenWall` (filename kept to avoid route changes; export renamed)
-- `src/routes/index.tsx` — update import name only
-- `src/components/landing/navbar.tsx` — update nav link label/anchor
-- `src/lib/landing/mock-data.ts` — remove circles data, extend `samplePrayers` with 3 more, optionally add a `livePrayerTicker` array
-- No new image assets in v1 (rainbow rendered in SVG/CSS)
-
-### What stays out of scope
-- The two existing images (`hero-bible.jpg`, `journal-bible.jpg`) are fine where they are; not swapping background imagery elsewhere in this pass. If you want richer backgrounds across other sections too, say so and I'll do that as a follow-up.
+## Risk / fallback
+If `react-simple-maps` causes SSR issues under TanStack Start (it uses d3 which is ESM-only), wrap the map render in a `useEffect`-gated mounted flag and render a static placeholder during SSR. Verified at build time.
