@@ -104,15 +104,15 @@ export const categoryTone: Record<PrayerCategory, { hex: string; token: string; 
   Health: { hex: "oklch(0.7 0.15 160)", token: "success", label: "Health" },
 };
 
-export const prayerMarkers: { id: string; x: number; y: number; count: number; country: string; category: PrayerCategory }[] = [
-  { id: "us", x: 22, y: 40, count: 412, country: "United States", category: "Anxiety" },
-  { id: "br", x: 33, y: 68, count: 187, country: "Brazil", category: "Family" },
-  { id: "uk", x: 47, y: 32, count: 226, country: "United Kingdom", category: "Grief" },
-  { id: "ng", x: 51, y: 58, count: 304, country: "Nigeria", category: "Provision" },
-  { id: "in", x: 67, y: 50, count: 358, country: "India", category: "Health" },
-  { id: "ph", x: 78, y: 56, count: 142, country: "Philippines", category: "Faith" },
-  { id: "kr", x: 80, y: 42, count: 198, country: "South Korea", category: "Healing" },
-  { id: "au", x: 84, y: 76, count: 96, country: "Australia", category: "Direction" },
+export const prayerMarkers: { id: string; coordinates: [number, number]; count: number; country: string; category: PrayerCategory }[] = [
+  { id: "us", coordinates: [-98, 39], count: 412, country: "United States", category: "Anxiety" },
+  { id: "br", coordinates: [-51, -14], count: 187, country: "Brazil", category: "Family" },
+  { id: "uk", coordinates: [-2, 54], count: 226, country: "United Kingdom", category: "Grief" },
+  { id: "ng", coordinates: [8, 9], count: 304, country: "Nigeria", category: "Provision" },
+  { id: "in", coordinates: [78, 22], count: 358, country: "India", category: "Health" },
+  { id: "ph", coordinates: [122, 13], count: 142, country: "Philippines", category: "Faith" },
+  { id: "kr", coordinates: [128, 36], count: 198, country: "South Korea", category: "Healing" },
+  { id: "au", coordinates: [134, -25], count: 96, country: "Australia", category: "Direction" },
 ];
 
 export const samplePrayers = [
