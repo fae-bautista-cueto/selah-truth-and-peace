@@ -1,9 +1,13 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 import { geoEqualEarth } from "d3-geo";
+import { feature } from "topojson-client";
+import type { FeatureCollection } from "geojson";
+import type { Topology, GeometryCollection } from "topojson-specification";
 
 // Public-domain Natural Earth countries (50m for detail without bloat)
-import worldData from "world-atlas/countries-50m.json";
+import worldDataRaw from "world-atlas/countries-50m.json";
+
 
 const WIDTH = 980;
 const HEIGHT = 500;
