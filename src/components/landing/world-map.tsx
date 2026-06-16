@@ -27,10 +27,16 @@ export function WorldMap({
   className?: string;
   markers?: (project: Projector) => ReactNode;
 }) {
-  // react-simple-maps + topojson-client touch DOM measurement APIs on mount;
-  // gate behind mounted flag so SSR renders an empty shell.
+  // Convert topojson → geojson once. react-simple-maps v3 accepts geojson directly.
+  const worldData = useMemo(() => {
+    const topo = worldDataRaw as unknown as Topology<{ countries: GeometryCollection }>;
+    return feature(topo, topo.objects.countries) as unknown as FeatureCollection;
+  }, []);
+
+  // Gate behind mounted flag to avoid SSR hydration mismatches.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+
 
   const project: Projector = (coords) => {
     const p = projection(coords);
