@@ -35,57 +35,49 @@ export function WorldMap({
 
   return (
     <div className={`relative ${className}`}>
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="h-full w-full" aria-hidden>
-        {mounted && (
-          <ComposableMap
-            projection="geoEqualEarth"
-            projectionConfig={{ scale: 180 }}
-            width={WIDTH}
-            height={HEIGHT}
-            style={{ width: "100%", height: "100%" }}
-          >
-            <Geographies geography={worldData}>
-              {({ geographies }) =>
-                geographies.map((geo) => (
-                  <Geography
-                    key={geo.rsmKey}
-                    geography={geo}
-                    style={{
-                      default: {
-                        fill: "currentColor",
-                        fillOpacity: 0.18,
-                        stroke: "currentColor",
-                        strokeOpacity: 0.45,
-                        strokeWidth: 0.4,
-                        outline: "none",
-                      },
-                      hover: {
-                        fill: "currentColor",
-                        fillOpacity: 0.22,
-                        outline: "none",
-                      },
-                      pressed: { outline: "none" },
-                    }}
-                  />
-                ))
-              }
-            </Geographies>
-          </ComposableMap>
-        )}
-      </svg>
+      {mounted && (
+        <ComposableMap
+          projection="geoEqualEarth"
+          projectionConfig={{ scale: 180 }}
+          width={WIDTH}
+          height={HEIGHT}
+          style={{ width: "100%", height: "100%" }}
+        >
+          <Geographies geography={worldData}>
+            {({ geographies }) =>
+              geographies.map((geo) => (
+                <Geography
+                  key={geo.rsmKey}
+                  geography={geo}
+                  style={{
+                    default: {
+                      fill: "currentColor",
+                      fillOpacity: 0.22,
+                      stroke: "currentColor",
+                      strokeOpacity: 0.5,
+                      strokeWidth: 0.4,
+                      outline: "none",
+                    },
+                    hover: {
+                      fill: "currentColor",
+                      fillOpacity: 0.28,
+                      outline: "none",
+                    },
+                    pressed: { outline: "none" },
+                  }}
+                />
+              ))
+            }
+          </Geographies>
+        </ComposableMap>
+      )}
 
-      {/* Marker overlay — absolute-positioned with viewBox-mapped percentages */}
+      {/* Marker overlay */}
       {mounted && markers && (
-        <div className="pointer-events-none absolute inset-0">
-          <div
-            className="relative h-full w-full"
-            style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}
-          >
-            {markers(project)}
-          </div>
-        </div>
+        <div className="pointer-events-none absolute inset-0">{markers(project)}</div>
       )}
     </div>
+
   );
 }
 
