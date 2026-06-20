@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { BookOpen, Sparkles, HandHeart, Search, Users, ArrowRight } from "lucide-react";
+import { BookOpen, Sparkles, Search, Users, ArrowRight, BookMarked } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import { struggles, truthEntries, type Struggle } from "@/lib/landing/mock-data";
 
@@ -9,6 +9,10 @@ const PLACEHOLDERS = [
   "I'm grieving someone I lost…",
   "I feel afraid of what's next…",
 ];
+
+const OT_BOOKS = ["Genesis", "Psalms", "Proverbs", "Isaiah", "Ecclesiastes", "Lamentations"];
+const NT_BOOKS = ["Matthew", "John", "Romans", "1 Corinthians", "Philippians", "James", "1 Peter", "Revelation"];
+const MORE_THEMES = ["Doubt", "Loneliness", "Forgiveness", "Hope", "Patience", "Identity"];
 
 export function TruthSearchDemo() {
   const [active, setActive] = useState<Struggle>("anxiety");
@@ -102,6 +106,32 @@ export function TruthSearchDemo() {
               );
             })}
           </motion.div>
+
+          {/* Quick-jump explorer */}
+          <motion.div variants={fadeUp} className="mt-8 space-y-3">
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <BookMarked className="h-3.5 w-3.5 text-truth" />
+              Explore by book
+            </div>
+            <BookRow label="Old Testament" books={OT_BOOKS} />
+            <BookRow label="New Testament" books={NT_BOOKS} />
+            <div className="pt-1">
+              <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                More themes
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {MORE_THEMES.map((t) => (
+                  <span
+                    key={t}
+                    title="Available in the full app"
+                    className="cursor-default rounded-full border border-dashed border-border/80 bg-background/40 px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </motion.div>
         </motion.div>
 
         <div className="relative">
@@ -113,11 +143,11 @@ export function TruthSearchDemo() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.5 }}
-              className="space-y-3"
+              className="space-y-4"
             >
               <Layer icon={<BookOpen className="h-3.5 w-3.5" />} tone="truth" label="Verse">
                 <div className="flex items-center justify-between">
-                  <div className="text-xs font-medium text-truth">{entry.reference}</div>
+                  <div className="text-sm font-semibold text-truth">{entry.reference}</div>
                   <a
                     href="#"
                     onClick={(e) => e.preventDefault()}
@@ -126,12 +156,12 @@ export function TruthSearchDemo() {
                     Read full passage <ArrowRight className="h-3 w-3" />
                   </a>
                 </div>
-                <p className="mt-2 text-pretty text-base leading-relaxed text-foreground">
+                <p className="mt-3 text-pretty font-display text-lg leading-relaxed text-foreground">
                   "{entry.verse}"
                 </p>
               </Layer>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <ContextCard
                   icon={<BookOpen className="h-3.5 w-3.5" />}
                   tone="truth"
@@ -144,22 +174,35 @@ export function TruthSearchDemo() {
                   label="Written to"
                   body={entry.audience}
                 />
-                <ContextCard
-                  icon={<Sparkles className="h-3.5 w-3.5" />}
-                  tone="prayer"
-                  label="In plain English"
-                  body={entry.plain}
-                />
               </div>
-
-              <Layer icon={<HandHeart className="h-3.5 w-3.5" />} tone="prayer" label="Prayer">
-                <p className="text-sm italic leading-relaxed text-foreground/80">"{entry.prayer}"</p>
-              </Layer>
             </motion.div>
           </AnimatePresence>
         </div>
       </div>
     </section>
+  );
+}
+
+function BookRow({ label, books }: { label: string; books: string[] }) {
+  return (
+    <div>
+      <div className="mb-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground/80">
+        {label}
+      </div>
+      <div className="flex flex-wrap gap-1.5">
+        {books.map((b) => (
+          <button
+            key={b}
+            type="button"
+            onClick={(e) => e.preventDefault()}
+            title="Open in the full app"
+            className="rounded-full border border-border bg-background/70 px-2.5 py-1 text-[11px] font-medium text-foreground/80 transition-all hover:-translate-y-0.5 hover:border-truth/40 hover:text-truth hover:shadow-[var(--shadow-soft)]"
+          >
+            {b}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -175,9 +218,21 @@ function Layer({
   children: React.ReactNode;
 }) {
   const toneClass =
-    tone === "truth" ? "text-truth border-l-truth" : tone === "prayer" ? "text-prayer border-l-prayer" : "text-primary border-l-primary";
+    tone === "truth"
+      ? "text-truth border-l-truth"
+      : tone === "prayer"
+      ? "text-prayer border-l-prayer"
+      : "text-primary border-l-primary";
+  const tintBg =
+    tone === "truth"
+      ? "bg-gradient-to-br from-truth/[0.06] to-background/95"
+      : tone === "prayer"
+      ? "bg-gradient-to-br from-prayer/[0.06] to-background/95"
+      : "bg-gradient-to-br from-primary/[0.06] to-background/95";
   return (
-    <div className={`rounded-2xl border-l-[3px] border border-border/60 bg-background/95 p-5 shadow-[var(--shadow-soft)] backdrop-blur ${toneClass}`}>
+    <div
+      className={`group relative overflow-hidden rounded-2xl border border-border/70 border-l-[3px] p-6 shadow-[var(--shadow-soft)] backdrop-blur transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-elegant)] ${toneClass} ${tintBg}`}
+    >
       <div className={`flex items-center gap-2 text-xs font-medium uppercase tracking-wider ${toneClass}`}>
         {icon}
         {label}
@@ -203,17 +258,24 @@ function ContextCard({
     primary: "text-primary bg-primary/10",
     prayer: "text-prayer bg-prayer/10",
   }[tone];
+  const accent = {
+    truth: "before:bg-gradient-to-r before:from-truth/70 before:to-truth/0",
+    primary: "before:bg-gradient-to-r before:from-primary/70 before:to-primary/0",
+    prayer: "before:bg-gradient-to-r before:from-prayer/70 before:to-prayer/0",
+  }[tone];
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-border/60 bg-background/95 p-4 shadow-[var(--shadow-soft)] backdrop-blur">
+    <div
+      className={`relative flex h-full flex-col rounded-2xl border border-border/70 bg-background/95 p-5 shadow-[var(--shadow-soft)] backdrop-blur transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-elegant)] before:absolute before:inset-x-0 before:top-0 before:h-0.5 ${accent}`}
+    >
       <div className="flex items-center gap-2">
-        <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-md ${toneClass}`}>
+        <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-md ${toneClass}`}>
           {icon}
         </span>
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-foreground/70 whitespace-nowrap">
+        <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-wider text-foreground/70">
           {label}
         </span>
       </div>
-      <p className="mt-2.5 text-xs leading-relaxed text-foreground/80">{body}</p>
+      <p className="mt-3 text-sm leading-relaxed text-foreground/80">{body}</p>
     </div>
   );
 }
