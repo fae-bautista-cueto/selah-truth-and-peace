@@ -18,9 +18,11 @@ export type Projector = (coords: [number, number]) => [number, number] | null;
 export function WorldMap({
   className = "",
   markers,
+  connections,
 }: {
   className?: string;
   markers?: (project: Projector) => ReactNode;
+  connections?: (project: Projector) => ReactNode;
 }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -67,6 +69,18 @@ export function WorldMap({
             }
           </Geographies>
         </ComposableMap>
+      )}
+
+      {/* Connection arcs overlay — between markers, beneath them */}
+      {mounted && connections && (
+        <svg
+          aria-hidden
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          preserveAspectRatio="xMidYMid meet"
+        >
+          {connections(project)}
+        </svg>
       )}
 
       {mounted && markers && (

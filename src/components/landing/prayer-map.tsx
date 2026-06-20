@@ -19,6 +19,19 @@ const CATEGORIES: PrayerCategory[] = [
   "Direction",
 ];
 
+// Curated arcs — suggest a global prayer network without becoming a mesh.
+const CONNECTIONS: [string, string][] = [
+  ["us", "br"],
+  ["us", "uk"],
+  ["uk", "ng"],
+  ["ng", "in"],
+  ["in", "ph"],
+  ["ph", "kr"],
+  ["kr", "au"],
+  ["br", "ng"],
+];
+
+
 export function PrayerMap() {
   const [active, setActive] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);
