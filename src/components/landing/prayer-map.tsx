@@ -85,6 +85,59 @@ export function PrayerMap() {
 
             <WorldMap
               className="absolute inset-0 h-full w-full text-foreground/40"
+              connections={(project) => (
+                <>
+                  {CONNECTIONS.map(([aId, bId], i) => {
+                    const a = prayerMarkers.find((m) => m.id === aId);
+                    const b = prayerMarkers.find((m) => m.id === bId);
+                    if (!a || !b) return null;
+                    const pa = project(a.coordinates);
+                    const pb = project(b.coordinates);
+                    if (!pa || !pb) return null;
+                    const [x1, y1] = pa;
+                    const [x2, y2] = pb;
+                    // Lift the control point above the midpoint for a gentle arc.
+                    const mx = (x1 + x2) / 2;
+                    const my = (y1 + y2) / 2;
+                    const dx = x2 - x1;
+                    const dy = y2 - y1;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    const lift = Math.min(140, dist * 0.35);
+                    const cx = mx;
+                    const cy = my - lift;
+                    const d = `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
+                    const pathId = `prayer-arc-${i}`;
+                    const dashDur = 8 + (i % 4) * 2;
+                    const dotDur = 6 + (i % 3) * 1.5;
+                    return (
+                      <g key={`${aId}-${bId}`}>
+                        <path
+                          id={pathId}
+                          d={d}
+                          fill="none"
+                          stroke="currentColor"
+                          strokeOpacity={0.35}
+                          strokeWidth={0.8}
+                          strokeLinecap="round"
+                          strokeDasharray="3 5"
+                        >
+                          <animate
+                            attributeName="stroke-dashoffset"
+                            from="0"
+                            to="-16"
+                            dur={`${dashDur}s`}
+                            repeatCount="indefinite"
+                          />
+                        </path>
+                        <circle r={1.6} fill="currentColor" fillOpacity={0.85}>
+                          <animateMotion dur={`${dotDur}s`} repeatCount="indefinite" path={d} />
+                        </circle>
+                      </g>
+                    );
+                  })}
+                </>
+              )}
+
               markers={(project) => (
                 <>
                   {prayerMarkers.map((m) => {
