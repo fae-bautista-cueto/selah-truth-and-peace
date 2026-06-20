@@ -1,24 +1,44 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Users } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
 import { HeroMockup } from "./hero-mockup";
 import heroBible from "@/assets/hero-bible.jpg";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
+import { getWaitlistCount } from "@/lib/landing/waitlist.functions";
 
 export function Hero() {
+  const fetchCount = useServerFn(getWaitlistCount);
+  const { data } = useQuery({
+    queryKey: ["waitlist-count"],
+    queryFn: () => fetchCount(),
+    staleTime: 30_000,
+  });
+  const count = data?.count ?? 0;
+
   return (
     <section
       id="top"
       className="relative isolate overflow-hidden pb-24 pt-32 md:pb-32 md:pt-40"
       aria-labelledby="hero-title"
     >
-      {/* background photo, very subtle */}
+      {/* background photo, slightly stronger now */}
       <div
-        className="pointer-events-none absolute inset-0 -z-20 opacity-[0.18]"
+        className="pointer-events-none absolute inset-0 -z-20 opacity-[0.28]"
         style={{
           backgroundImage: `url(${heroBible})`,
           backgroundSize: "cover",
-          backgroundPosition: "center right",
+          backgroundPosition: "center",
+        }}
+      />
+      {/* rainbow wash — Noah's covenant, kept soft so text reads */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-[15] opacity-[0.18] mix-blend-screen"
+        style={{
+          background:
+            "linear-gradient(115deg, oklch(0.55 0.21 263 / 0.55) 0%, oklch(0.62 0.19 268 / 0.5) 22%, oklch(0.55 0.24 295 / 0.5) 42%, oklch(0.78 0.15 70 / 0.55) 62%, oklch(0.7 0.15 160 / 0.5) 82%, oklch(0.65 0.14 200 / 0.5) 100%)",
         }}
       />
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[var(--gradient-hero)]" />
@@ -87,7 +107,14 @@ export function Hero() {
             </div>
             <span className="flex items-center gap-1.5">
               <Users className="h-3.5 w-3.5" />
-              <span className="font-medium text-foreground">1,200+</span> believers on the waitlist
+              {count > 0 ? (
+                <>
+                  <span className="font-medium text-foreground">{count.toLocaleString()}</span>{" "}
+                  {count === 1 ? "believer" : "believers"} on the waitlist
+                </>
+              ) : (
+                <>Be one of the first believers on the waitlist</>
+              )}
             </span>
           </motion.div>
         </motion.div>

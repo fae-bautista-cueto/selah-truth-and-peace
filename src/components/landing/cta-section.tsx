@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useServerFn } from "@tanstack/react-start";
+import { useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, Loader2, Check, Globe2, Sparkles } from "lucide-react";
 import { z } from "zod";
 import { Input } from "@/components/ui/input";
@@ -12,11 +13,14 @@ import { joinWaitlist } from "@/lib/landing/waitlist.functions";
 const STORAGE_KEY = "selah-waitlist-joined";
 const emailSchema = z.string().trim().toLowerCase().email("Please enter a valid email address.").max(255);
 
+
 export function CtaSection() {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
   const join = useServerFn(joinWaitlist);
+  const queryClient = useQueryClient();
+
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -44,9 +48,11 @@ export function CtaSection() {
         } catch {
           /* ignore */
         }
+        queryClient.invalidateQueries({ queryKey: ["waitlist-count"] });
         toast.success("You're on the list. Look out for updates from Selah.");
         setEmail("");
       } else {
+
         setState("idle");
         setError(res.message ?? "Couldn't join right now.");
       }
