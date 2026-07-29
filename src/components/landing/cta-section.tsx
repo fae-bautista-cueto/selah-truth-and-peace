@@ -108,10 +108,10 @@ export function CtaSection() {
 
           <motion.div
             variants={fadeUp}
-            className="mx-auto grid h-14 w-14 place-items-center rounded-full text-white shadow-[var(--shadow-elegant)]"
+            className="mx-auto grid h-14 w-14 place-items-center rounded-full shadow-[var(--shadow-elegant)]"
             style={{ backgroundImage: "var(--gradient-cta)" }}
           >
-            <Globe2 className="h-6 w-6" aria-hidden />
+            <PrayerGlobeIcon />
           </motion.div>
           <motion.h2
             id="cta-title"
