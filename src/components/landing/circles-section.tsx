@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Eye, Sparkles } from "lucide-react";
+import { ArrowRight, Eye, Info, Sparkles, X } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Close as PopoverClose } from "@radix-ui/react-popover";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import {
   samplePrayers,
@@ -70,9 +72,45 @@ export function OpenWall() {
           </motion.p>
           <motion.p
             variants={fadeUp}
-            className="mt-4 text-sm italic text-muted-foreground/80"
+            className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-sm italic text-muted-foreground/80"
           >
-            &ldquo;I have set my rainbow in the clouds.&rdquo; — Genesis 9:13
+            <span>&ldquo;I have set my rainbow in the clouds.&rdquo; — Genesis 9:13</span>
+            <Popover>
+              <PopoverTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="Why the rainbow?"
+                  className="inline-grid h-5 w-5 place-items-center rounded-full border border-border bg-background/80 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <Info className="h-3 w-3" aria-hidden />
+                </button>
+              </PopoverTrigger>
+              <PopoverContent
+                align="center"
+                className="w-72 rounded-2xl text-left not-italic"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-foreground">
+                    Why the rainbow?
+                  </span>
+                  <PopoverClose
+                    aria-label="Close"
+                    className="rounded-full p-0.5 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden />
+                  </PopoverClose>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  In Genesis 9, God sets a rainbow in the clouds as the sign of his covenant with
+                  Noah — a promise never again to flood the earth. It marks the moment the sky
+                  clears and something is said in the open, for everyone to see.
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  That&rsquo;s why Selah uses it here: nothing hidden, nothing gated — just honest
+                  prayer and kept promises.
+                </p>
+              </PopoverContent>
+            </Popover>
           </motion.p>
         </motion.div>
 
