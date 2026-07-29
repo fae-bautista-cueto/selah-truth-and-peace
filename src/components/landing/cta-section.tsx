@@ -225,3 +225,49 @@ export function CtaSection() {
     </section>
   );
 }
+
+const MARKERS = [
+  { cx: 8.5, cy: 9.5, color: "oklch(0.78 0.15 70)", delay: 0 },
+  { cx: 15.5, cy: 8, color: "oklch(0.7 0.15 160)", delay: 0.5 },
+  { cx: 12.5, cy: 15.5, color: "oklch(0.85 0.12 20)", delay: 1 },
+  { cx: 6.5, cy: 14, color: "oklch(0.9 0.06 280)", delay: 1.5 },
+];
+
+function PrayerGlobeIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-7 w-7"
+      fill="none"
+      aria-hidden
+      role="presentation"
+    >
+      <g stroke="white" strokeOpacity="0.9" strokeWidth="1.2" strokeLinecap="round">
+        <circle cx="12" cy="12" r="8.5" />
+        <ellipse cx="12" cy="12" rx="4" ry="8.5" strokeOpacity="0.6" />
+        <path d="M3.7 9.2h16.6M3.7 14.8h16.6" strokeOpacity="0.6" />
+      </g>
+      {MARKERS.map((m) => (
+        <g key={`${m.cx}-${m.cy}`}>
+          <circle cx={m.cx} cy={m.cy} r="1.05" fill={m.color} opacity="0.35">
+            <animate
+              attributeName="r"
+              values="1;2.6;1"
+              dur="2.4s"
+              begin={`${m.delay}s`}
+              repeatCount="indefinite"
+            />
+            <animate
+              attributeName="opacity"
+              values="0.4;0;0.4"
+              dur="2.4s"
+              begin={`${m.delay}s`}
+              repeatCount="indefinite"
+            />
+          </circle>
+          <circle cx={m.cx} cy={m.cy} r="1.05" fill={m.color} />
+        </g>
+      ))}
+    </svg>
+  );
+}
