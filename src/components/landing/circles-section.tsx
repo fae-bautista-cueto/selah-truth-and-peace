@@ -173,11 +173,26 @@ export function OpenWall() {
           })}
         </motion.div>
 
+        {/* What the actions mean */}
+        <motion.p
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="mx-auto mt-6 max-w-2xl text-center text-xs leading-relaxed text-muted-foreground"
+        >
+          <span className="font-medium text-foreground/80">Pray</span> adds you to the public count ·{" "}
+          <span className="font-medium text-foreground/80">Encourage</span> sends a short note or
+          reaction · <span className="font-medium text-foreground/80">Commit</span> saves it to your
+          prayer list for a few days
+        </motion.p>
+
         {/* Wall grid */}
         <motion.div
           layout
-          className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
+
           <AnimatePresence mode="popLayout">
             {cards.map((p, i) => (
               <WallCard key={`${p.country}-${p.body}`} index={i} {...p} />
