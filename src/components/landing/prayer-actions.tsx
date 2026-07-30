@@ -15,12 +15,6 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 
 type Comment = { author: string; text: string };
 
@@ -32,23 +26,6 @@ const ENCOURAGEMENTS = [
 ];
 
 const REACTIONS = ["🙏", "💛", "🕊️", "🤝"];
-
-function ActionTip({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <Tooltip delayDuration={150}>
-      <TooltipTrigger asChild>{children}</TooltipTrigger>
-      <TooltipContent side="top" className="max-w-[220px] text-center text-xs leading-relaxed">
-        {label}
-      </TooltipContent>
-    </Tooltip>
-  );
-}
 
 export function PrayerActions({ initialPraying = 0 }: { initialPraying?: number }) {
   const [count, setCount] = useState(initialPraying);
