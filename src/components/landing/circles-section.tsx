@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Eye, Info, Sparkles, X } from "lucide-react";
+import { ArrowRight, CalendarCheck, Eye, Heart, Info, MessageCircle, Sparkles, X } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Close as PopoverClose } from "@radix-ui/react-popover";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
