@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Eye, Info, Sparkles, X } from "lucide-react";
+import { ArrowRight, CalendarCheck, Eye, Heart, Info, MessageCircle, Sparkles, X } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Close as PopoverClose } from "@radix-ui/react-popover";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
@@ -174,18 +174,43 @@ export function OpenWall() {
         </motion.div>
 
         {/* What the actions mean */}
-        <motion.p
+        <motion.div
           variants={fadeUp}
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="mx-auto mt-6 max-w-2xl text-center text-xs leading-relaxed text-muted-foreground"
+          className="mx-auto mt-8 max-w-3xl"
         >
-          <span className="font-medium text-foreground/80">Pray</span> adds you to the public count ·{" "}
-          <span className="font-medium text-foreground/80">Encourage</span> sends a short note or
-          reaction · <span className="font-medium text-foreground/80">Commit</span> saves it to your
-          prayer list for a few days
-        </motion.p>
+          <div className="flex flex-wrap items-stretch justify-center gap-3 rounded-2xl border border-border/80 bg-background/80 p-4 shadow-[var(--shadow-soft)] backdrop-blur">
+            <div className="flex min-w-[140px] flex-1 items-center gap-3 rounded-xl bg-prayer/10 px-3.5 py-3">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-prayer text-white shadow-sm">
+                <Heart className="h-3.5 w-3.5 fill-current" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold text-foreground">Pray</p>
+                <p className="text-[11px] leading-snug text-muted-foreground">Adds you to the public count.</p>
+              </div>
+            </div>
+            <div className="flex min-w-[140px] flex-1 items-center gap-3 rounded-xl bg-truth/10 px-3.5 py-3">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-truth text-white shadow-sm">
+                <MessageCircle className="h-3.5 w-3.5" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold text-foreground">Encourage</p>
+                <p className="text-[11px] leading-snug text-muted-foreground">Short note or reaction.</p>
+              </div>
+            </div>
+            <div className="flex min-w-[140px] flex-1 items-center gap-3 rounded-xl bg-success/10 px-3.5 py-3">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-success text-white shadow-sm">
+                <CalendarCheck className="h-3.5 w-3.5" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold text-foreground">Commit</p>
+                <p className="text-[11px] leading-snug text-muted-foreground">Saves to your prayer list.</p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
 
         {/* Wall grid */}
         <motion.div
