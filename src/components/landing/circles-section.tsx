@@ -209,7 +209,24 @@ export function OpenWall() {
                 <p className="text-[11px] leading-snug text-muted-foreground">Saves to your prayer list.</p>
               </div>
             </div>
+            <div className="flex min-w-[140px] flex-1 items-center gap-3 rounded-xl bg-journal/10 px-3.5 py-3">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-journal text-white shadow-sm">
+                <Handshake className="h-3.5 w-3.5" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold text-foreground">Open to connecting</p>
+                <p className="text-[11px] leading-snug text-muted-foreground">
+                  Only if the poster turns it on. Both sides opt in.
+                </p>
+              </div>
+            </div>
           </div>
+          <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] text-muted-foreground">
+            <Lock className="h-3 w-3" />
+            The wall stays public and anonymous — no direct messaging, ever. Connections happen off the
+            wall, and only when both people say yes.
+          </p>
+
         </motion.div>
 
         {/* Wall grid */}
