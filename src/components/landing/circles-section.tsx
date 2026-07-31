@@ -302,8 +302,14 @@ function WallCard({
         </span>
         {country && <span className="text-xs text-muted-foreground">· {country}</span>}
       </div>
+      {index % 3 === 0 && (
+        <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-journal/10 px-2 py-0.5 text-[10px] font-medium text-journal">
+          <Handshake className="h-3 w-3" />
+          Poster is open to connecting
+        </p>
+      )}
       <p className="mt-3 flex-1 text-sm leading-relaxed text-foreground/85">&ldquo;{body}&rdquo;</p>
-      <PrayerActions initialPraying={praying} />
+      <PrayerActions initialPraying={praying} openToConnect={index % 3 === 0} />
     </motion.article>
   );
 }
