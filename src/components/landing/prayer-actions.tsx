@@ -1,22 +1,18 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Heart,
   MessageCircle,
   CalendarCheck,
   Check,
-  Share2,
-  MessageSquare,
-  Send,
-  Link as LinkIcon,
-  Users,
-  BookOpen,
+  Handshake,
+  Clock,
+  ShieldCheck,
+  Lock,
   Bell,
   BellOff,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-
-type Comment = { author: string; text: string };
 
 const ENCOURAGEMENTS = [
   "Praying for you today. 🙏",
@@ -27,7 +23,16 @@ const ENCOURAGEMENTS = [
 
 const REACTIONS = ["🙏", "💛", "🕊️", "🤝"];
 
-export function PrayerActions({ initialPraying = 0 }: { initialPraying?: number }) {
+type ConnectState = "idle" | "requested" | "matched";
+
+export function PrayerActions({
+  initialPraying = 0,
+  openToConnect = false,
+}: {
+  initialPraying?: number;
+  /** Set by the original poster only. When off, no connection path exists at all. */
+  openToConnect?: boolean;
+}) {
   const [count, setCount] = useState(initialPraying);
   const [prayed, setPrayed] = useState(false);
 
@@ -38,26 +43,33 @@ export function PrayerActions({ initialPraying = 0 }: { initialPraying?: number 
   const [remind, setRemind] = useState(true);
   const [commitOpen, setCommitOpen] = useState(false);
 
-  const [shared, setShared] = useState(false);
-  const [shareOpen, setShareOpen] = useState(false);
-
-  const [commentOpen, setCommentOpen] = useState(false);
-  const [draft, setDraft] = useState("");
-  const [comments, setComments] = useState<Comment[]>([]);
+  const [connect, setConnect] = useState<ConnectState>("idle");
+  const [connectOpen, setConnectOpen] = useState(false);
 
   const [confirm, setConfirm] = useState<string | null>(null);
+  const timers = useRef<number[]>([]);
+
+  useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
 
   function flash(message: string) {
     setConfirm(message);
-    window.setTimeout(() => setConfirm((c) => (c === message ? null : c)), 2600);
+    timers.current.push(
+      window.setTimeout(() => setConfirm((c) => (c === message ? null : c)), 2600),
+    );
   }
 
-  function postComment(e: React.FormEvent) {
-    e.preventDefault();
-    if (!draft.trim()) return;
-    setComments((c) => [...c, { author: "You", text: draft.trim() }]);
-    setDraft("");
-    flash("Comment posted");
+  function requestConnect() {
+    if (connect !== "idle") return;
+    setConnect("requested");
+    setConnectOpen(false);
+    flash("Request sent — they decide if it goes further");
+    // Demo only: shows what a mutual opt-in looks like once the poster accepts.
+    timers.current.push(
+      window.setTimeout(() => {
+        setConnect("matched");
+        flash("Both opted in — moved to your private connections");
+      }, 3200),
+    );
   }
 
   return (
@@ -226,54 +238,64 @@ export function PrayerActions({ initialPraying = 0 }: { initialPraying?: number 
           </PopoverContent>
         </Popover>
 
-        {/* SHARE */}
-        <Popover open={shareOpen} onOpenChange={setShareOpen}>
-          <PopoverTrigger asChild>
-            <button
-              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95 ${
-                shared
-                  ? "bg-journal text-white shadow-[var(--shadow-soft)]"
-                  : "bg-foreground/5 text-foreground hover:bg-foreground/10"
-              }`}
-            >
-              {shared ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
-              {shared ? "Shared" : "Share"}
-            </button>
-          </PopoverTrigger>
-          <PopoverContent className="w-64 p-2" align="start">
-            {[
-              { icon: LinkIcon, label: "Copy link" },
-              { icon: Users, label: "Share with a friend" },
-              { icon: BookOpen, label: "Share verse with note" },
-            ].map(({ icon: Icon, label }) => (
+        {/* CONNECT — only exists when the poster opted in. Mutual, one-tap, no messaging. */}
+        {openToConnect && (
+          <Popover open={connectOpen} onOpenChange={setConnectOpen}>
+            <PopoverTrigger asChild>
               <button
-                key={label}
-                onClick={() => {
-                  setShared(true);
-                  setShareOpen(false);
-                  flash(`${label} — done`);
-                }}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-muted"
+                disabled={connect !== "idle"}
+                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95 disabled:cursor-default disabled:active:scale-100 ${
+                  connect === "matched"
+                    ? "bg-journal text-white shadow-[var(--shadow-soft)]"
+                    : connect === "requested"
+                      ? "bg-journal/15 text-journal"
+                      : "border border-journal/35 bg-journal/10 text-journal hover:bg-journal/20"
+                }`}
               >
-                <Icon className="h-3.5 w-3.5 text-muted-foreground" />
-                {label}
+                {connect === "matched" ? (
+                  <Handshake className="h-3.5 w-3.5" />
+                ) : connect === "requested" ? (
+                  <Clock className="h-3.5 w-3.5" />
+                ) : (
+                  <Handshake className="h-3.5 w-3.5" />
+                )}
+                {connect === "matched"
+                  ? "Connected"
+                  : connect === "requested"
+                    ? "Request pending"
+                    : "Open to connecting"}
               </button>
-            ))}
-          </PopoverContent>
-        </Popover>
-
-        {/* COMMENT */}
-        <button
-          onClick={() => setCommentOpen((o) => !o)}
-          className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95 ${
-            commentOpen || comments.length
-              ? "bg-primary/10 text-primary"
-              : "bg-foreground/5 text-foreground hover:bg-foreground/10"
-          }`}
-        >
-          <MessageSquare className="h-3.5 w-3.5" />
-          Comment{comments.length ? ` · ${comments.length}` : ""}
-        </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-72 p-3" align="start">
+              <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                Request to connect
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-foreground/70">
+                This person marked their request <span className="font-medium text-foreground/85">open to connecting</span>.
+                One tap sends a request — not a message. Nothing opens unless they opt in too.
+              </p>
+              <ul className="mt-3 space-y-1.5 text-[11px] text-foreground/70">
+                <li className="flex items-start gap-1.5">
+                  <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-journal" />
+                  Both sides must opt in — no one can be messaged directly.
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <Lock className="mt-0.5 h-3 w-3 shrink-0 text-journal" />
+                  If matched, it moves to private connections, away from the wall.
+                </li>
+              </ul>
+              <button
+                onClick={requestConnect}
+                className="mt-3 w-full rounded-full bg-journal px-3 py-2 text-xs font-medium text-white transition-transform hover:scale-[1.01] active:scale-95"
+              >
+                Send connection request
+              </button>
+              <p className="mt-2 text-center text-[10px] text-muted-foreground">
+                You stay anonymous on the wall either way.
+              </p>
+            </PopoverContent>
+          </Popover>
+        )}
       </div>
 
       {/* Inline confirmation */}
@@ -299,45 +321,12 @@ export function PrayerActions({ initialPraying = 0 }: { initialPraying?: number 
         </p>
       )}
 
-      <AnimatePresence>
-        {(commentOpen || comments.length > 0) && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden"
-          >
-            {comments.length > 0 && (
-              <ul className="mt-3 space-y-2">
-                {comments.map((c, i) => (
-                  <li key={i} className="rounded-2xl bg-muted/60 px-3 py-2 text-xs">
-                    <span className="font-medium text-foreground/80">{c.author}</span>
-                    <span className="ml-1.5 text-foreground/70">{c.text}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {commentOpen && (
-              <form onSubmit={postComment} className="mt-3 flex gap-2">
-                <input
-                  type="text"
-                  value={draft}
-                  onChange={(e) => setDraft(e.target.value)}
-                  placeholder="Write a kind word…"
-                  className="h-9 flex-1 rounded-full border border-border bg-background/70 px-3 text-xs focus:outline-none focus:ring-2 focus:ring-primary/30"
-                />
-                <button
-                  type="submit"
-                  className="inline-flex h-9 items-center gap-1 rounded-full bg-primary px-3 text-xs font-medium text-primary-foreground"
-                >
-                  <Send className="h-3 w-3" />
-                  Post
-                </button>
-              </form>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {connect === "matched" && !confirm && (
+        <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-journal/10 px-2.5 py-1 text-[11px] font-medium text-journal">
+          <Lock className="h-3 w-3" />
+          Continues privately — nothing shows on the wall
+        </p>
+      )}
     </div>
   );
 }
