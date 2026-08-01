@@ -28,7 +28,7 @@ export function OpenWall() {
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
-    const id = setInterval(() => setTick((t) => (t + 1) % livePrayerTicker.length), 3200);
+    const id = setInterval(() => setTick((t) => (t + 1) % livePrayerTicker.length), 5200);
     return () => clearInterval(id);
   }, []);
 
