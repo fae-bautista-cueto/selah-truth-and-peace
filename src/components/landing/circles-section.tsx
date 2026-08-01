@@ -126,18 +126,24 @@ export function OpenWall() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success/60" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
           </span>
-          <AnimatePresence mode="wait">
-            <motion.span
-              key={tick}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.35 }}
-              className="truncate"
-            >
-              <span className="font-medium text-foreground/80">{ticker.who}</span> {ticker.action}
-            </motion.span>
-          </AnimatePresence>
+          <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-success">
+            Live
+          </span>
+          <span className="relative block h-4 flex-1 overflow-hidden text-center">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={tick}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.8, ease: "easeInOut" }}
+                className="absolute inset-0 block truncate leading-4"
+              >
+                <span className="font-medium text-foreground/80">{ticker.who}</span> {ticker.action}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+
         </motion.div>
 
         {/* Filters */}
