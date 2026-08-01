@@ -8,13 +8,25 @@ const icons = [PenLine, Users, Compass];
 export function ContextLayer() {
   return (
     <section
-      className="relative overflow-hidden py-24 md:py-32"
+      className="relative overflow-hidden py-28 md:py-36"
       style={{
-        backgroundColor: "oklch(0.18 0.025 260)",
+        background:
+          "linear-gradient(180deg, oklch(0.30 0.045 262) 0%, oklch(0.20 0.03 260) 26%, oklch(0.18 0.025 260) 74%, oklch(0.28 0.04 262) 100%)",
         color: "oklch(0.97 0.005 256)",
       }}
       aria-labelledby="context-title"
     >
+      {/* soft fade from the light section above */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background to-transparent"
+      />
+      {/* soft fade back into the light section below */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent"
+      />
+
       {/* moving gradient */}
       <motion.div
         aria-hidden
@@ -26,6 +38,7 @@ export function ContextLayer() {
         animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
       />
+
 
       <div className="relative mx-auto max-w-6xl px-6 md:px-10">
         <motion.div
