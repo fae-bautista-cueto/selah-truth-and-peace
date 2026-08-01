@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { BookOpen, Sparkles, Search, Users, ArrowRight, BookMarked } from "lucide-react";
+import { BookOpen, Sparkles, Search, Users, ArrowRight, BookMarked, ChevronDown } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import { struggles, truthEntries, type Struggle } from "@/lib/landing/mock-data";
 
@@ -10,9 +10,24 @@ const PLACEHOLDERS = [
   "I feel afraid of what's next…",
 ];
 
-const OT_BOOKS = ["Genesis", "Psalms", "Proverbs", "Isaiah", "Ecclesiastes", "Lamentations"];
-const NT_BOOKS = ["Matthew", "John", "Romans", "1 Corinthians", "Philippians", "James", "1 Peter", "Revelation"];
-const MORE_THEMES = ["Doubt", "Loneliness", "Forgiveness", "Hope", "Patience", "Identity"];
+const OT_BOOKS = [
+  "Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges", "Ruth",
+  "1 Samuel", "2 Samuel", "1 Kings", "2 Kings", "1 Chronicles", "2 Chronicles", "Ezra",
+  "Nehemiah", "Esther", "Job", "Psalms", "Proverbs", "Ecclesiastes", "Song of Songs",
+  "Isaiah", "Jeremiah", "Lamentations", "Ezekiel", "Daniel", "Hosea", "Joel", "Amos",
+  "Obadiah", "Jonah", "Micah", "Nahum", "Habakkuk", "Zephaniah", "Haggai", "Zechariah", "Malachi",
+];
+const NT_BOOKS = [
+  "Matthew", "Mark", "Luke", "John", "Acts", "Romans", "1 Corinthians", "2 Corinthians",
+  "Galatians", "Ephesians", "Philippians", "Colossians", "1 Thessalonians", "2 Thessalonians",
+  "1 Timothy", "2 Timothy", "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter",
+  "1 John", "2 John", "3 John", "Jude", "Revelation",
+];
+const MORE_THEMES = [
+  "Doubt", "Loneliness", "Forgiveness", "Hope", "Patience", "Identity",
+  "Shame", "Waiting", "Provision", "Rest", "Courage", "Gratitude",
+  "Purpose", "Healing", "Temptation", "Peace",
+];
 
 export function TruthSearchDemo() {
   const [active, setActive] = useState<Struggle>("anxiety");
@@ -119,17 +134,7 @@ export function TruthSearchDemo() {
               <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 More themes
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                {MORE_THEMES.map((t) => (
-                  <span
-                    key={t}
-                    title="Available in the full app"
-                    className="cursor-default rounded-full border border-dashed border-border/80 bg-background/40 px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
+              <PillRow items={MORE_THEMES} initial={6} variant="theme" />
             </div>
           </motion.div>
         </motion.div>
@@ -189,19 +194,54 @@ function BookRow({ label, books }: { label: string; books: string[] }) {
       <div className="mb-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground/80">
         {label}
       </div>
-      <div className="flex flex-wrap gap-1.5">
-        {books.map((b) => (
-          <button
-            key={b}
-            type="button"
-            onClick={(e) => e.preventDefault()}
-            title="Open in the full app"
-            className="rounded-full border border-border bg-background/70 px-2.5 py-1 text-[11px] font-medium text-foreground/80 transition-all hover:-translate-y-0.5 hover:border-truth/40 hover:text-truth hover:shadow-[var(--shadow-soft)]"
-          >
-            {b}
-          </button>
-        ))}
-      </div>
+      <PillRow items={books} initial={6} variant="book" />
+    </div>
+  );
+}
+
+function PillRow({
+  items,
+  initial,
+  variant,
+}: {
+  items: string[];
+  initial: number;
+  variant: "book" | "theme";
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const visible = expanded ? items : items.slice(0, initial);
+  const hidden = items.length - initial;
+  const base =
+    variant === "book"
+      ? "rounded-full border border-border bg-background/70 px-2.5 py-1 text-[11px] font-medium text-foreground/80 transition-all hover:-translate-y-0.5 hover:border-truth/40 hover:text-truth hover:shadow-[var(--shadow-soft)]"
+      : "rounded-full border border-dashed border-border/80 bg-background/40 px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-truth/40 hover:text-truth";
+
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {visible.map((item) => (
+        <button
+          key={item}
+          type="button"
+          onClick={(e) => e.preventDefault()}
+          title="Open in the full app"
+          className={base}
+        >
+          {item}
+        </button>
+      ))}
+      {hidden > 0 && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className={`${base} inline-flex items-center gap-1 !border-truth/40 !text-truth`}
+        >
+          {expanded ? "Show less" : `+${hidden} more`}
+          <ChevronDown
+            className={`h-3 w-3 transition-transform ${expanded ? "rotate-180" : ""}`}
+          />
+        </button>
+      )}
     </div>
   );
 }
