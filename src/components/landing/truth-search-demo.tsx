@@ -194,19 +194,54 @@ function BookRow({ label, books }: { label: string; books: string[] }) {
       <div className="mb-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground/80">
         {label}
       </div>
-      <div className="flex flex-wrap gap-1.5">
-        {books.map((b) => (
-          <button
-            key={b}
-            type="button"
-            onClick={(e) => e.preventDefault()}
-            title="Open in the full app"
-            className="rounded-full border border-border bg-background/70 px-2.5 py-1 text-[11px] font-medium text-foreground/80 transition-all hover:-translate-y-0.5 hover:border-truth/40 hover:text-truth hover:shadow-[var(--shadow-soft)]"
-          >
-            {b}
-          </button>
-        ))}
-      </div>
+      <PillRow items={books} initial={6} variant="book" />
+    </div>
+  );
+}
+
+function PillRow({
+  items,
+  initial,
+  variant,
+}: {
+  items: string[];
+  initial: number;
+  variant: "book" | "theme";
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const visible = expanded ? items : items.slice(0, initial);
+  const hidden = items.length - initial;
+  const base =
+    variant === "book"
+      ? "rounded-full border border-border bg-background/70 px-2.5 py-1 text-[11px] font-medium text-foreground/80 transition-all hover:-translate-y-0.5 hover:border-truth/40 hover:text-truth hover:shadow-[var(--shadow-soft)]"
+      : "rounded-full border border-dashed border-border/80 bg-background/40 px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-truth/40 hover:text-truth";
+
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {visible.map((item) => (
+        <button
+          key={item}
+          type="button"
+          onClick={(e) => e.preventDefault()}
+          title="Open in the full app"
+          className={base}
+        >
+          {item}
+        </button>
+      ))}
+      {hidden > 0 && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className={`${base} inline-flex items-center gap-1 !border-truth/40 !text-truth`}
+        >
+          {expanded ? "Show less" : `+${hidden} more`}
+          <ChevronDown
+            className={`h-3 w-3 transition-transform ${expanded ? "rotate-180" : ""}`}
+          />
+        </button>
+      )}
     </div>
   );
 }
