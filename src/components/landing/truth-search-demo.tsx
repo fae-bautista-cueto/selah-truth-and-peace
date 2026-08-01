@@ -134,17 +134,7 @@ export function TruthSearchDemo() {
               <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 More themes
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                {MORE_THEMES.map((t) => (
-                  <span
-                    key={t}
-                    title="Available in the full app"
-                    className="cursor-default rounded-full border border-dashed border-border/80 bg-background/40 px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
+              <PillRow items={MORE_THEMES} initial={6} variant="theme" />
             </div>
           </motion.div>
         </motion.div>
