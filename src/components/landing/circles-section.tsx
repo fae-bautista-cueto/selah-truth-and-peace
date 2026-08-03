@@ -257,6 +257,18 @@ export function OpenWall() {
           </AnimatePresence>
         </motion.div>
 
+        {(hiddenCount > 0 || expanded) && filtered.length > 6 && (
+          <div className="mt-6 flex justify-center">
+            <button
+              onClick={() => setExpanded((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/70 px-4 py-2 text-xs font-medium text-foreground/80 shadow-[var(--shadow-soft)] backdrop-blur transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {expanded ? "Show fewer prayers" : `Show ${hiddenCount} more`}
+            </button>
+          </div>
+        )}
+
+
         {/* CTA */}
         <motion.div
           variants={fadeUp}
