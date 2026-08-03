@@ -26,18 +26,27 @@ const FILTERS: ("All" | PrayerCategory)[] = [
 export function OpenWall() {
   const [filter, setFilter] = useState<"All" | PrayerCategory>("All");
   const [tick, setTick] = useState(0);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     const id = setInterval(() => setTick((t) => (t + 1) % livePrayerTicker.length), 5200);
     return () => clearInterval(id);
   }, []);
 
-  const cards = useMemo(
+  const filtered = useMemo(
     () => (filter === "All" ? samplePrayers : samplePrayers.filter((p) => p.category === filter)),
     [filter],
   );
 
+  useEffect(() => {
+    setExpanded(false);
+  }, [filter]);
+
+  const cards = expanded ? filtered : filtered.slice(0, 6);
+  const hiddenCount = filtered.length - cards.length;
+
   const ticker = livePrayerTicker[tick];
+
 
   return (
     <section id="wall" className="relative overflow-hidden py-24 md:py-32" aria-labelledby="wall-title">
