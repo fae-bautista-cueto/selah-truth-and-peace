@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, animate } from "framer-motion";
-import { MapPin, HandHeart, CheckCircle2, Users, Flame } from "lucide-react";
+import { MapPin, HandHeart, CheckCircle2, Users, Flame, Sparkles } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import {
   prayerMarkers,
