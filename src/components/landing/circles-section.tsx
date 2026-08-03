@@ -26,18 +26,27 @@ const FILTERS: ("All" | PrayerCategory)[] = [
 export function OpenWall() {
   const [filter, setFilter] = useState<"All" | PrayerCategory>("All");
   const [tick, setTick] = useState(0);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     const id = setInterval(() => setTick((t) => (t + 1) % livePrayerTicker.length), 5200);
     return () => clearInterval(id);
   }, []);
 
-  const cards = useMemo(
+  const filtered = useMemo(
     () => (filter === "All" ? samplePrayers : samplePrayers.filter((p) => p.category === filter)),
     [filter],
   );
 
+  useEffect(() => {
+    setExpanded(false);
+  }, [filter]);
+
+  const cards = expanded ? filtered : filtered.slice(0, 6);
+  const hiddenCount = filtered.length - cards.length;
+
   const ticker = livePrayerTicker[tick];
+
 
   return (
     <section id="wall" className="relative overflow-hidden py-24 md:py-32" aria-labelledby="wall-title">
@@ -247,6 +256,18 @@ export function OpenWall() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {(hiddenCount > 0 || expanded) && filtered.length > 6 && (
+          <div className="mt-6 flex justify-center">
+            <button
+              onClick={() => setExpanded((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/70 px-4 py-2 text-xs font-medium text-foreground/80 shadow-[var(--shadow-soft)] backdrop-blur transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {expanded ? "Show fewer prayers" : `Show ${hiddenCount} more`}
+            </button>
+          </div>
+        )}
+
 
         {/* CTA */}
         <motion.div
