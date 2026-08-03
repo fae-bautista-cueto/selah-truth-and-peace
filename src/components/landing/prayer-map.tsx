@@ -221,29 +221,38 @@ export function PrayerMap() {
           </div>
         </motion.div>
 
+        {/* Separator between the map and the personal-stats preview */}
+        <div className="mt-16 flex items-center gap-4" aria-hidden="true">
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent via-border to-border" />
+          <span className="h-1.5 w-1.5 rounded-full bg-border" />
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent via-border to-border" />
+        </div>
+
         {/* Personal stats */}
         <motion.div
           variants={stagger}
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="mt-12"
+          className="relative mt-10 overflow-hidden rounded-3xl border border-border bg-background/70 p-6 shadow-[var(--shadow-soft)] backdrop-blur md:p-10"
         >
-          <motion.div variants={fadeUp} className="mb-5 flex flex-col items-center text-center">
-            <span className="inline-flex flex-wrap items-center justify-center gap-2">
-              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                Your faith journey, in numbers
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-dashed border-border bg-background/60 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                <Sparkles className="h-2.5 w-2.5" />
-                Preview
-              </span>
+          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/5 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-truth/5 blur-3xl" />
+
+          <motion.div variants={fadeUp} className="relative mb-8 flex flex-col items-center text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-border bg-background/70 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+              <Sparkles className="h-2.5 w-2.5" />
+              Preview
             </span>
-            <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-              Sample data — a glimpse of what your dashboard will look like.
+            <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-foreground md:text-4xl">
+              Your faith journey, in numbers
+            </h3>
+            <p className="mt-3 max-w-md text-sm text-muted-foreground md:text-base">
+              Sample data — a glimpse of what your own dashboard will look like once you're in.
             </p>
           </motion.div>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-4">
+          <div className="relative grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-4">
+
             <StatCard
               icon={<Users className="h-5 w-5" />}
               tone="truth"
