@@ -229,39 +229,47 @@ export function PrayerMap() {
           viewport={viewportOnce}
           className="mt-12"
         >
-          <motion.div variants={fadeUp} className="mb-5 text-center">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              Your faith journey, in numbers
+          <motion.div variants={fadeUp} className="mb-5 flex flex-col items-center text-center">
+            <span className="inline-flex flex-wrap items-center justify-center gap-2">
+              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                Your faith journey, in numbers
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full border border-dashed border-border bg-background/60 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                <Sparkles className="h-2.5 w-2.5" />
+                Preview
+              </span>
             </span>
-            <p className="mt-2 text-sm text-muted-foreground">
-              A glimpse of what your dashboard will look like.
+            <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+              Sample data — a glimpse of what your dashboard will look like.
             </p>
           </motion.div>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-4">
+            <StatCard
+              icon={<Users className="h-5 w-5" />}
+              tone="truth"
+              label="People praying for me"
+              value={prayerStats.prayingForMe}
+              featured
+            />
+            <StatCard
+              icon={<Flame className="h-5 w-5" />}
+              tone="primary"
+              label="Day streak"
+              value={prayerStats.streak}
+              suffix=" days"
+              featured
+            />
             <StatCard
               icon={<HandHeart className="h-4 w-4" />}
               tone="prayer"
-              label="My prayers requested"
+              label="Prayers requested"
               value={prayerStats.requested}
             />
             <StatCard
               icon={<CheckCircle2 className="h-4 w-4" />}
               tone="success"
-              label="My prayers answered"
+              label="Prayers answered"
               value={prayerStats.answered}
-            />
-            <StatCard
-              icon={<Users className="h-4 w-4" />}
-              tone="truth"
-              label="People praying for me"
-              value={prayerStats.prayingForMe}
-            />
-            <StatCard
-              icon={<Flame className="h-4 w-4" />}
-              tone="primary"
-              label="Day streak"
-              value={prayerStats.streak}
-              suffix=" days"
             />
           </div>
         </motion.div>
@@ -276,12 +284,14 @@ function StatCard({
   label,
   value,
   suffix,
+  featured,
 }: {
   icon: React.ReactNode;
   tone: "prayer" | "success" | "truth" | "primary";
   label: string;
   value: number;
   suffix?: string;
+  featured?: boolean;
 }) {
   const toneClass = {
     prayer: "bg-prayer/10 text-prayer",
@@ -290,20 +300,53 @@ function StatCard({
     primary: "bg-primary/10 text-primary",
   }[tone];
 
+  const glowClass = {
+    prayer: "bg-prayer/10",
+    success: "bg-success/10",
+    truth: "bg-truth/10",
+    primary: "bg-primary/10",
+  }[tone];
+
   return (
     <motion.div
       variants={fadeUp}
-      className="glass rounded-2xl p-5 shadow-[var(--shadow-soft)]"
+      className={`relative overflow-hidden rounded-2xl border border-dashed p-4 md:p-5 ${
+        featured
+          ? "col-span-1 border-foreground/20 bg-background/70 shadow-[var(--shadow-soft)] backdrop-blur md:col-span-2"
+          : "col-span-1 border-border bg-background/40 backdrop-blur"
+      }`}
     >
-      <span className={`grid h-9 w-9 place-items-center rounded-xl ${toneClass}`}>{icon}</span>
-      <div className="mt-4 font-display text-2xl font-semibold text-foreground md:text-3xl">
+      {featured && (
+        <div className={`pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full blur-2xl ${glowClass}`} />
+      )}
+      <span
+        className={`relative grid place-items-center rounded-xl ${
+          featured ? `h-10 w-10 ${toneClass}` : `h-8 w-8 ${toneClass} opacity-70`
+        }`}
+      >
+        {icon}
+      </span>
+      <div
+        className={`relative mt-3 font-display font-semibold tracking-tight ${
+          featured
+            ? "text-3xl text-foreground md:mt-4 md:text-4xl"
+            : "text-xl text-foreground/70 md:text-2xl"
+        }`}
+      >
         <CountUp value={value} />
         {suffix}
       </div>
-      <div className="mt-1 text-xs text-muted-foreground">{label}</div>
+      <div
+        className={`relative mt-1 ${
+          featured ? "text-xs font-medium text-foreground/70 md:text-sm" : "text-[11px] text-muted-foreground"
+        }`}
+      >
+        {label}
+      </div>
     </motion.div>
   );
 }
+
 
 function CountUp({ value }: { value: number }) {
   const mv = useMotionValue(0);
