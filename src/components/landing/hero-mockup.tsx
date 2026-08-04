@@ -108,8 +108,8 @@ export function HeroMockup() {
               <span className="absolute inset-0 rounded-full bg-prayer/30 animate-selah-pulse" />
             </div>
             <div>
-              <div className="text-sm font-medium">127 believers praying</div>
-              <div className="text-xs text-muted-foreground">across 14 countries · right now</div>
+              <div className="text-sm font-medium">Join believers praying</div>
+              <div className="text-xs text-muted-foreground">from around the world</div>
             </div>
           </motion.div>
         )}
