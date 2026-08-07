@@ -45,6 +45,17 @@ export function SocialProof() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
+          className="mb-12 text-center md:mb-16"
+        >
+          <motion.p variants={fadeUp} className="font-display text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+            A quiet space for honest questions.
+          </motion.p>
+        </motion.div>
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
           className="grid grid-cols-1 gap-5 md:grid-cols-3"
         >
           {stats.map((s) => (

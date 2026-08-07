@@ -241,7 +241,7 @@ export function PrayerMap() {
           <div className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-truth/5 blur-3xl" />
 
           <motion.div variants={fadeUp} className="relative mb-8 flex flex-col items-center text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-border bg-background/70 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
               <Sparkles className="h-2.5 w-2.5" />
               Preview
             </span>
