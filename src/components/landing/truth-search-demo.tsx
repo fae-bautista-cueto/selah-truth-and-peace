@@ -128,8 +128,8 @@ export function TruthSearchDemo() {
               <BookMarked className="h-3.5 w-3.5 text-truth" />
               Explore by book
             </div>
-            <BookRow label="Old Testament" books={OT_BOOKS} />
-            <BookRow label="New Testament" books={NT_BOOKS} />
+            <BookRow label="Old Testament" books={OT_BOOKS} variant="ot" />
+            <BookRow label="New Testament" books={NT_BOOKS} variant="nt" />
             <div className="pt-1">
               <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 More themes
@@ -188,13 +188,23 @@ export function TruthSearchDemo() {
   );
 }
 
-function BookRow({ label, books }: { label: string; books: string[] }) {
+function BookRow({
+  label,
+  books,
+  variant,
+}: {
+  label: string;
+  books: string[];
+  variant: "ot" | "nt";
+}) {
+  const dot = variant === "ot" ? "bg-journal" : "bg-truth";
   return (
     <div>
-      <div className="mb-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground/80">
+      <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground/80">
+        <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
         {label}
       </div>
-      <PillRow items={books} initial={6} variant="book" />
+      <PillRow items={books} initial={6} variant={variant} />
     </div>
   );
 }
@@ -206,15 +216,25 @@ function PillRow({
 }: {
   items: string[];
   initial: number;
-  variant: "book" | "theme";
+  variant: "ot" | "nt" | "theme";
 }) {
   const [expanded, setExpanded] = useState(false);
   const visible = expanded ? items : items.slice(0, initial);
   const hidden = items.length - initial;
-  const base =
-    variant === "book"
-      ? "rounded-full border border-border bg-background/70 px-2.5 py-1 text-[11px] font-medium text-foreground/80 transition-all hover:-translate-y-0.5 hover:border-truth/40 hover:text-truth hover:shadow-[var(--shadow-soft)]"
-      : "rounded-full border border-dashed border-border/80 bg-background/40 px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-truth/40 hover:text-truth";
+
+  const common =
+    "rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-soft)] focus-visible:outline-none focus-visible:ring-2";
+  const styles = {
+    ot: `${common} border-journal/35 bg-journal/10 text-foreground/80 hover:border-journal/60 hover:bg-journal/20 hover:text-foreground focus-visible:ring-journal/40`,
+    nt: `${common} border-truth/35 bg-truth/10 text-truth hover:border-truth/60 hover:bg-truth/20 focus-visible:ring-truth/40`,
+    theme: `${common} border-prayer/30 bg-prayer/10 text-prayer hover:border-prayer/55 hover:bg-prayer/20 focus-visible:ring-prayer/40`,
+  }[variant];
+
+  const toggle = {
+    ot: `${common} border-journal/60 bg-journal/20 text-foreground`,
+    nt: `${common} border-truth/60 bg-truth/20 text-truth`,
+    theme: `${common} border-prayer/60 bg-prayer/20 text-prayer`,
+  }[variant];
 
   return (
     <div className="flex flex-wrap gap-1.5">
@@ -224,7 +244,7 @@ function PillRow({
           type="button"
           onClick={(e) => e.preventDefault()}
           title="Open in the full app"
-          className={base}
+          className={styles}
         >
           {item}
         </button>
@@ -234,7 +254,7 @@ function PillRow({
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className={`${base} inline-flex items-center gap-1 !border-truth/40 !text-truth`}
+          className={`${toggle} inline-flex items-center gap-1`}
         >
           {expanded ? "Show less" : `+${hidden} more`}
           <ChevronDown
