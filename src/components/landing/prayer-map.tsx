@@ -61,8 +61,7 @@ export function PrayerMap() {
             Prayer around the world.
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            See what people across the globe are carrying — {prayerMarkers.length} countries in this
-            preview. Tap a country or category to focus.
+            See what people across the globe are carrying — and praying for.
           </motion.p>
         </motion.div>
 
