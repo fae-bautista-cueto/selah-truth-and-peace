@@ -220,7 +220,7 @@ export const stats: {
   text?: string;
 }[] = [
   { value: 66, suffix: "", label: "books of the Bible, in context", literal: true },
-  { value: 5, suffix: "", label: "struggles you can search today", literal: true },
+  { value: 3, suffix: "", label: "struggles you can search today", literal: true },
   { value: 0, suffix: "", label: "ads, noise, or hidden agendas", literal: true, text: "Zero" },
 ];
 
