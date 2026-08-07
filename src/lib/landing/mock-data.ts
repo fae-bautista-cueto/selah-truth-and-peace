@@ -113,6 +113,14 @@ export const prayerMarkers: { id: string; coordinates: [number, number]; count: 
   { id: "ph", coordinates: [122, 13], count: 142, country: "Philippines", category: "Faith" },
   { id: "kr", coordinates: [128, 36], count: 198, country: "South Korea", category: "Healing" },
   { id: "au", coordinates: [134, -25], count: 96, country: "Australia", category: "Direction" },
+  { id: "mx", coordinates: [-102, 23], count: 168, country: "Mexico", category: "Family" },
+  { id: "ca", coordinates: [-106, 56], count: 121, country: "Canada", category: "Grief" },
+  { id: "za", coordinates: [24, -29], count: 154, country: "South Africa", category: "Healing" },
+  { id: "ke", coordinates: [38, 0], count: 176, country: "Kenya", category: "Provision" },
+  { id: "de", coordinates: [10, 51], count: 108, country: "Germany", category: "Faith" },
+  { id: "es", coordinates: [-4, 40], count: 87, country: "Spain", category: "Direction" },
+  { id: "eg", coordinates: [30, 27], count: 133, country: "Egypt", category: "Anxiety" },
+  { id: "id", coordinates: [113, -2], count: 145, country: "Indonesia", category: "Health" },
 ];
 
 export const samplePrayers = [
