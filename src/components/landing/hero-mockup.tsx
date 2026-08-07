@@ -2,25 +2,28 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, BookOpen, Sparkles, HandHeart } from "lucide-react";
 
-const TYPED = "I'm anxious about the future.";
+const EXAMPLES = [
+  "I'm anxious about the future.",
+  "I'm grieving someone I lost.",
+  "I'm wrestling with doubt.",
+  "I feel completely alone.",
+  "I can't forgive myself.",
+];
 
 export function HeroMockup() {
-  const [typed, setTyped] = useState("");
+  const [index, setIndex] = useState(0);
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    let i = 0;
-    const typingId = setInterval(() => {
-      i += 1;
-      setTyped(TYPED.slice(0, i));
-      if (i >= TYPED.length) clearInterval(typingId);
-    }, 55);
+    const rotate = setInterval(() => {
+      setIndex((i) => (i + 1) % EXAMPLES.length);
+    }, 3200);
 
     const t1 = setTimeout(() => setStep(1), 1500);
     const t2 = setTimeout(() => setStep(2), 2500);
     const t3 = setTimeout(() => setStep(3), 3500);
     return () => {
-      clearInterval(typingId);
+      clearInterval(rotate);
       [t1, t2, t3].forEach(clearTimeout);
     };
   }, []);
@@ -39,12 +42,24 @@ export function HeroMockup() {
       >
         <div className="flex items-center gap-3 rounded-xl bg-background/60 px-3 py-2.5 ring-1 ring-border">
           <Search className="h-4 w-4 text-muted-foreground" />
-          <span className="text-sm text-foreground">
-            {typed}
-            <span className="ml-0.5 inline-block h-4 w-px animate-pulse bg-foreground align-middle" />
-          </span>
+          <div className="relative h-5 flex-1 overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={index}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                className="absolute inset-0 flex items-center text-sm text-muted-foreground"
+              >
+                {EXAMPLES[index]}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+          <span className="h-4 w-px animate-pulse bg-foreground/70" />
         </div>
       </motion.div>
+
 
       {/* Layer 2: verses */}
       <AnimatePresence>
