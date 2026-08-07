@@ -49,13 +49,27 @@ export function VerseBand() {
           <span aria-hidden className="ml-1 align-top text-3xl text-prayer/40">"</span>
         </motion.blockquote>
 
+        <motion.p variants={fadeUp} className="mx-auto mt-7 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground">
+          Everything here — the search, the context, the prayers — starts from this promise: love that
+          reaches first, offered to anyone. It's why Selah leads with scripture in its own setting
+          rather than advice.
+        </motion.p>
+
         <motion.div
           variants={fadeUp}
-          className="mt-7 inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-4 py-1.5 backdrop-blur"
+          className="mt-6 flex flex-wrap items-center justify-center gap-3"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-truth" />
-          <span className="text-sm font-medium text-truth">John 3:16</span>
-          <span className="text-sm text-muted-foreground">· ESV</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-4 py-1.5 backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-truth" />
+            <span className="text-sm font-medium text-truth">John 3:16</span>
+            <span className="text-sm text-muted-foreground">· ESV</span>
+          </span>
+          <a
+            href="#truth"
+            className="inline-flex items-center gap-1.5 rounded-full border border-truth/30 bg-truth/10 px-4 py-1.5 text-sm font-medium text-truth transition-colors hover:bg-truth/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-truth/40"
+          >
+            See it in context <ArrowRight className="h-3.5 w-3.5" />
+          </a>
         </motion.div>
       </motion.div>
     </section>
