@@ -66,23 +66,53 @@ export function SocialProof() {
           viewport={viewportOnce}
           className="grid grid-cols-1 gap-5 md:grid-cols-3"
         >
-          {stats.map((s) => (
-            <motion.div
-              key={s.label}
-              variants={fadeUp}
-              className="glass relative overflow-hidden rounded-3xl p-8 shadow-[var(--shadow-soft)]"
-            >
-              <div className="font-display text-5xl font-semibold tracking-tight md:text-6xl">
-                {"text" in s && (s as { text?: string }).text ? (
-                  (s as { text?: string }).text
-                ) : (
-                  <CountUp to={s.value} suffix={s.suffix} literal={"literal" in s ? (s as { literal?: boolean }).literal : false} />
-                )}
-              </div>
-              <div className="mt-3 text-sm text-muted-foreground">{s.label}</div>
-              <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-primary/10 blur-2xl" />
-            </motion.div>
-          ))}
+          {stats.map((s, i) => {
+            const accent = ACCENTS[i % ACCENTS.length];
+            const Icon = accent.icon;
+            return (
+              <motion.div
+                key={s.label}
+                variants={fadeUp}
+                className="glass relative overflow-hidden rounded-3xl p-8 shadow-[var(--shadow-soft)]"
+                style={{
+                  borderColor: `color-mix(in oklab, ${accent.hex} 28%, transparent)`,
+                  backgroundImage: `linear-gradient(160deg, color-mix(in oklab, ${accent.hex} 9%, transparent), transparent 60%)`,
+                }}
+              >
+                <span className="relative inline-grid place-items-center">
+                  <span
+                    aria-hidden
+                    className="absolute h-14 w-14 rounded-full blur-md"
+                    style={{ background: `radial-gradient(circle, ${accent.hex} 0%, transparent 70%)`, opacity: 0.5 }}
+                  />
+                  <span
+                    className="relative grid h-11 w-11 place-items-center rounded-2xl"
+                    style={{
+                      color: accent.hex,
+                      backgroundColor: `color-mix(in oklab, ${accent.hex} 15%, transparent)`,
+                      boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${accent.hex} 35%, transparent)`,
+                    }}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                </span>
+                <div className="mt-5 font-display text-5xl font-semibold tracking-tight md:text-6xl">
+                  {"text" in s && (s as { text?: string }).text ? (
+                    (s as { text?: string }).text
+                  ) : (
+                    <CountUp to={s.value} suffix={s.suffix} literal={"literal" in s ? (s as { literal?: boolean }).literal : false} />
+                  )}
+                </div>
+                <div className="mt-3 text-sm text-muted-foreground">{s.label}</div>
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full blur-2xl"
+                  style={{ background: `radial-gradient(circle, ${accent.hex} 0%, transparent 70%)`, opacity: 0.18 }}
+                />
+              </motion.div>
+            );
+          })}
+
         </motion.div>
       </div>
     </section>
