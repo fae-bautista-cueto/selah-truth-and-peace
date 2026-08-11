@@ -96,23 +96,15 @@ export function CtaSection() {
             className="pointer-events-none absolute inset-x-0 top-0 h-1.5"
             style={{ backgroundImage: "var(--gradient-cta)" }}
           />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -inset-px -z-10 rounded-[2rem]"
-            style={{
-              background:
-                "radial-gradient(60% 60% at 50% 0%, oklch(0.62 0.19 268 / 0.38), transparent 70%), radial-gradient(50% 50% at 100% 100%, oklch(0.55 0.24 295 / 0.28), transparent 70%), radial-gradient(45% 45% at 0% 100%, oklch(0.78 0.15 70 / 0.18), transparent 70%)",
-            }}
-          />
-          <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl animate-glow-pulse" />
+          <CtaBackdrop />
 
           <motion.div
             variants={fadeUp}
-            className="mx-auto grid h-14 w-14 place-items-center rounded-full shadow-[var(--shadow-elegant)]"
-            style={{ backgroundImage: "var(--gradient-cta)" }}
+            className="relative mx-auto grid h-14 w-14 place-items-center rounded-full border border-primary/20 bg-background/80 shadow-[var(--shadow-soft)] backdrop-blur"
           >
-            <PrayerGlobeIcon />
+            <RainbowArcIcon />
           </motion.div>
+
           <motion.h2
             id="cta-title"
             variants={fadeUp}
@@ -226,48 +218,81 @@ export function CtaSection() {
   );
 }
 
-const MARKERS = [
-  { cx: 8.5, cy: 9.5, color: "oklch(0.78 0.15 70)", delay: 0 },
-  { cx: 15.5, cy: 8, color: "oklch(0.7 0.15 160)", delay: 0.5 },
-  { cx: 12.5, cy: 15.5, color: "oklch(0.85 0.12 20)", delay: 1 },
-  { cx: 6.5, cy: 14, color: "oklch(0.9 0.06 280)", delay: 1.5 },
-];
-
-function PrayerGlobeIcon() {
+function RainbowArcIcon() {
+  const arcs = [
+    { r: 9, c: "oklch(0.55 0.21 263)" },
+    { r: 7, c: "oklch(0.55 0.24 295)" },
+    { r: 5, c: "oklch(0.7 0.15 160)" },
+    { r: 3, c: "oklch(0.78 0.15 70)" },
+  ];
   return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-7 w-7"
-      fill="none"
-      aria-hidden
-      role="presentation"
-    >
-      <g stroke="white" strokeOpacity="0.9" strokeWidth="1.2" strokeLinecap="round">
-        <circle cx="12" cy="12" r="8.5" />
-        <ellipse cx="12" cy="12" rx="4" ry="8.5" strokeOpacity="0.6" />
-        <path d="M3.7 9.2h16.6M3.7 14.8h16.6" strokeOpacity="0.6" />
-      </g>
-      {MARKERS.map((m) => (
-        <g key={`${m.cx}-${m.cy}`}>
-          <circle cx={m.cx} cy={m.cy} r="1.05" fill={m.color} opacity="0.35">
-            <animate
-              attributeName="r"
-              values="1;2.6;1"
-              dur="2.4s"
-              begin={`${m.delay}s`}
-              repeatCount="indefinite"
-            />
-            <animate
-              attributeName="opacity"
-              values="0.4;0;0.4"
-              dur="2.4s"
-              begin={`${m.delay}s`}
-              repeatCount="indefinite"
-            />
-          </circle>
-          <circle cx={m.cx} cy={m.cy} r="1.05" fill={m.color} />
-        </g>
+    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden role="presentation">
+      {arcs.map((a) => (
+        <path
+          key={a.r}
+          d={`M ${12 - a.r} 18 A ${a.r} ${a.r} 0 0 1 ${12 + a.r} 18`}
+          stroke={a.c}
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
       ))}
     </svg>
+  );
+}
+
+function CtaBackdrop() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[2rem]">
+      {/* faint dawn wash */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, oklch(0.98 0.02 80 / 0.75) 0%, oklch(0.96 0.03 280 / 0.4) 55%, transparent 100%)",
+        }}
+      />
+      {/* rainbow covenant arc, echoing the Shared Prayers wall */}
+      <svg
+        className="absolute left-1/2 top-0 w-[140%] -translate-x-1/2 opacity-70"
+        viewBox="0 0 1400 700"
+        preserveAspectRatio="xMidYMin slice"
+        fill="none"
+      >
+        <defs>
+          <linearGradient id="cta-arc-truth" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="oklch(0.55 0.21 263)" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="oklch(0.55 0.21 263)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="cta-arc-prayer" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="oklch(0.55 0.24 295)" stopOpacity="0.26" />
+            <stop offset="100%" stopColor="oklch(0.55 0.24 295)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="cta-arc-primary" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="oklch(0.62 0.19 268)" stopOpacity="0.24" />
+            <stop offset="100%" stopColor="oklch(0.62 0.19 268)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="cta-arc-success" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="oklch(0.7 0.15 160)" stopOpacity="0.24" />
+            <stop offset="100%" stopColor="oklch(0.7 0.15 160)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="cta-arc-journal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="oklch(0.78 0.15 70)" stopOpacity="0.26" />
+            <stop offset="100%" stopColor="oklch(0.78 0.15 70)" stopOpacity="0" />
+          </linearGradient>
+          <filter id="cta-soft" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="16" />
+          </filter>
+        </defs>
+        <g filter="url(#cta-soft)">
+          <path d="M 100 700 A 600 600 0 0 1 1300 700" stroke="url(#cta-arc-truth)" strokeWidth="36" fill="none" />
+          <path d="M 140 700 A 560 560 0 0 1 1260 700" stroke="url(#cta-arc-prayer)" strokeWidth="34" fill="none" />
+          <path d="M 180 700 A 520 520 0 0 1 1220 700" stroke="url(#cta-arc-primary)" strokeWidth="32" fill="none" />
+          <path d="M 220 700 A 480 480 0 0 1 1180 700" stroke="url(#cta-arc-success)" strokeWidth="30" fill="none" />
+          <path d="M 260 700 A 440 440 0 0 1 1140 700" stroke="url(#cta-arc-journal)" strokeWidth="28" fill="none" />
+        </g>
+      </svg>
+      {/* soft bottom fade so the copy stays readable */}
+      <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-background/95 via-background/75 to-transparent" />
+    </div>
   );
 }
