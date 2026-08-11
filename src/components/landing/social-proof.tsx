@@ -1,7 +1,15 @@
 import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { BookOpen, Search, ShieldCheck } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import { stats } from "@/lib/landing/mock-data";
+
+const ACCENTS = [
+  { hex: "oklch(0.55 0.21 263)", icon: BookOpen },
+  { hex: "oklch(0.78 0.15 70)", icon: Search },
+  { hex: "oklch(0.7 0.15 160)", icon: ShieldCheck },
+];
+
 
 function CountUp({ to, suffix, literal }: { to: number; suffix: string; literal?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
