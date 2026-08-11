@@ -255,14 +255,14 @@ export function PrayerMap() {
 
             <StatCard
               icon={<Users className="h-5 w-5" />}
-              tone="truth"
+              hex="oklch(0.55 0.21 263)"
               label="People praying for me"
               value={prayerStats.prayingForMe}
               featured
             />
             <StatCard
               icon={<Flame className="h-5 w-5" />}
-              tone="primary"
+              hex="oklch(0.78 0.15 70)"
               label="Day streak"
               value={prayerStats.streak}
               suffix=" days"
@@ -270,13 +270,13 @@ export function PrayerMap() {
             />
             <StatCard
               icon={<HandHeart className="h-4 w-4" />}
-              tone="prayer"
+              hex="oklch(0.55 0.24 295)"
               label="Prayers requested"
               value={prayerStats.requested}
             />
             <StatCard
               icon={<CheckCircle2 className="h-4 w-4" />}
-              tone="success"
+              hex="oklch(0.7 0.15 160)"
               label="Prayers answered"
               value={prayerStats.answered}
             />
@@ -289,33 +289,19 @@ export function PrayerMap() {
 
 function StatCard({
   icon,
-  tone,
+  hex,
   label,
   value,
   suffix,
   featured,
 }: {
   icon: React.ReactNode;
-  tone: "prayer" | "success" | "truth" | "primary";
+  hex: string;
   label: string;
   value: number;
   suffix?: string;
   featured?: boolean;
 }) {
-  const toneClass = {
-    prayer: "bg-prayer/10 text-prayer",
-    success: "bg-success/15 text-success",
-    truth: "bg-truth/10 text-truth",
-    primary: "bg-primary/10 text-primary",
-  }[tone];
-
-  const glowClass = {
-    prayer: "bg-prayer/10",
-    success: "bg-success/10",
-    truth: "bg-truth/10",
-    primary: "bg-primary/10",
-  }[tone];
-
   return (
     <motion.div
       variants={fadeUp}
@@ -325,15 +311,28 @@ function StatCard({
           : "col-span-1 border-border bg-background/40 backdrop-blur"
       }`}
     >
-      {featured && (
-        <div className={`pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full blur-2xl ${glowClass}`} />
-      )}
-      <span
-        className={`relative grid place-items-center rounded-xl ${
-          featured ? `h-10 w-10 ${toneClass}` : `h-8 w-8 ${toneClass} opacity-70`
-        }`}
-      >
-        {icon}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full blur-2xl"
+        style={{ background: `radial-gradient(circle, ${hex} 0%, transparent 70%)`, opacity: featured ? 0.28 : 0.16 }}
+      />
+      <span className="relative inline-grid place-items-center">
+        {/* soft radial glow behind the icon */}
+        <span
+          aria-hidden
+          className={`absolute rounded-full blur-md ${featured ? "h-12 w-12" : "h-10 w-10"}`}
+          style={{ background: `radial-gradient(circle, ${hex} 0%, transparent 70%)`, opacity: 0.65 }}
+        />
+        <span
+          className={`relative grid place-items-center rounded-xl ring-1 ${featured ? "h-10 w-10" : "h-8 w-8"}`}
+          style={{
+            color: hex,
+            backgroundColor: `color-mix(in oklab, ${hex} 16%, transparent)`,
+            boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${hex} 35%, transparent)`,
+          }}
+        >
+          {icon}
+        </span>
       </span>
       <div
         className={`relative mt-3 font-display font-semibold tracking-tight ${
@@ -355,6 +354,7 @@ function StatCard({
     </motion.div>
   );
 }
+
 
 
 function CountUp({ value }: { value: number }) {
