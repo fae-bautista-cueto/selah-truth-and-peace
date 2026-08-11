@@ -88,7 +88,7 @@ export function CtaSection() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="relative overflow-hidden rounded-[2rem] border border-primary/25 bg-background/85 p-10 text-center shadow-[var(--shadow-elegant)] backdrop-blur md:p-16"
+          className="relative overflow-hidden rounded-[2rem] border border-primary/25 bg-background/85 p-6 shadow-[var(--shadow-elegant)] backdrop-blur md:p-8"
         >
           {/* top gradient stripe */}
           <div
@@ -98,145 +98,138 @@ export function CtaSection() {
           />
           <CtaBackdrop />
 
-          <motion.div
-            variants={fadeUp}
-            className="relative mx-auto grid h-14 w-14 place-items-center rounded-full border border-primary/20 bg-background/80 shadow-[var(--shadow-soft)] backdrop-blur"
-          >
-            <RainbowArcIcon />
-          </motion.div>
+          {/* inner dark box */}
+          <div className="relative rounded-[1.5rem] bg-slate-950/90 px-6 py-10 text-white shadow-[0_24px_80px_-20px_rgba(0,0,0,0.35)] backdrop-blur md:px-14 md:py-14">
+            {/* subtle inner glow */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 rounded-[1.5rem] opacity-60"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 50% 0%, oklch(0.62 0.19 268 / 0.2), transparent 60%), radial-gradient(ellipse at 80% 100%, oklch(0.55 0.24 295 / 0.12), transparent 45%)",
+              }}
+            />
 
-          <motion.h2
-            id="cta-title"
-            variants={fadeUp}
-            className="mt-5 text-balance font-display text-3xl font-semibold leading-tight md:text-5xl"
-          >
-            Build a more{" "}
-            <span
-              className="bg-clip-text text-transparent"
-              style={{ backgroundImage: "var(--gradient-cta)" }}
-            >
-              prayerful world
-            </span>{" "}
-            — together.
-          </motion.h2>
-          <motion.p
-            variants={fadeUp}
-            className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-foreground/75"
-          >
-            Selah is being built right now. Join the waitlist to help shape it and
-            get early access when we launch in late 2026.
-          </motion.p>
-
-          {state === "done" ? (
-            <motion.div
-              variants={fadeUp}
-              role="status"
-              aria-live="polite"
-              className="mx-auto mt-10 flex max-w-md flex-col items-center gap-3 rounded-3xl border border-primary/25 bg-background/70 px-6 py-8 text-foreground shadow-[var(--shadow-elegant)] backdrop-blur"
-            >
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground">
-                <Check className="h-5 w-5" aria-hidden />
-              </span>
-              <p className="font-display text-xl font-semibold">You're on the list.</p>
-              <p className="text-sm text-foreground/70">
-                We'll send a quiet note when Selah is ready. No spam, ever.
-              </p>
-              <button
-                type="button"
-                onClick={reset}
-                className="mt-1 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-foreground/70 underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-              >
-                <Sparkles className="h-3 w-3" aria-hidden /> Add another email
-              </button>
-            </motion.div>
-          ) : (
-            <>
-              <motion.form
+            <div className="relative text-center">
+              <motion.div
                 variants={fadeUp}
-                onSubmit={onSubmit}
-                noValidate
-                className="mx-auto mt-10 flex max-w-md flex-col gap-3 sm:flex-row"
-                aria-describedby={error ? "waitlist-error" : undefined}
+                className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-primary to-prayer text-primary-foreground shadow-lg shadow-primary/25"
               >
-                <label htmlFor="waitlist-email" className="sr-only">
-                  Email address
-                </label>
-                <Input
-                  id="waitlist-email"
-                  type="email"
-                  required
-                  inputMode="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (error) setError(null);
-                  }}
-                  className="h-12 rounded-full border-border bg-background/80 px-5 text-base focus-visible:ring-2 focus-visible:ring-primary/40"
-                  autoComplete="email"
-                  aria-invalid={error ? true : undefined}
-                  aria-errormessage={error ? "waitlist-error" : undefined}
-                  disabled={busy}
-                />
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={busy}
-                  aria-busy={busy}
-                  className="h-12 rounded-full px-6 shadow-[var(--shadow-elegant)]"
+                <Sparkles className="h-6 w-6" aria-hidden />
+              </motion.div>
+
+              <motion.h2
+                id="cta-title"
+                variants={fadeUp}
+                className="mt-5 text-balance font-display text-3xl font-semibold leading-tight text-white md:text-5xl"
+              >
+                Build a more{" "}
+                <span
+                  className="bg-clip-text text-transparent"
+                  style={{ backgroundImage: "var(--gradient-cta)" }}
                 >
-                  {busy ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                      <span className="sr-only">Joining…</span>
-                    </>
-                  ) : (
-                    <>
-                      Join Waitlist <ArrowRight className="ml-1 h-4 w-4" aria-hidden />
-                    </>
-                  )}
-                </Button>
-              </motion.form>
-
-              <div
-                id="waitlist-error"
-                role="alert"
-                aria-live="polite"
-                className="mx-auto mt-3 min-h-[1.25rem] max-w-md text-sm text-destructive"
+                  prayerful world
+                </span>{" "}
+                — together.
+              </motion.h2>
+              <motion.p
+                variants={fadeUp}
+                className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-slate-200/80"
               >
-                {error}
-              </div>
-
-              <motion.p variants={fadeUp} className="mt-2 text-xs text-muted-foreground">
-                No spam. Unsubscribe anytime.
+                Selah is being built right now. Join the waitlist to help shape it and
+                get early access when we launch in late 2026.
               </motion.p>
-            </>
-          )}
+
+              {state === "done" ? (
+                <motion.div
+                  variants={fadeUp}
+                  role="status"
+                  aria-live="polite"
+                  className="mx-auto mt-10 flex max-w-md flex-col items-center gap-3 rounded-3xl border border-white/10 bg-white/5 px-6 py-8 text-white shadow-[var(--shadow-elegant)] backdrop-blur"
+                >
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground">
+                    <Check className="h-5 w-5" aria-hidden />
+                  </span>
+                  <p className="font-display text-xl font-semibold">You're on the list.</p>
+                  <p className="text-sm text-slate-300">
+                    We'll send a quiet note when Selah is ready. No spam, ever.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={reset}
+                    className="mt-1 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-slate-300 underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                  >
+                    <Sparkles className="h-3 w-3" aria-hidden /> Add another email
+                  </button>
+                </motion.div>
+              ) : (
+                <>
+                  <motion.form
+                    variants={fadeUp}
+                    onSubmit={onSubmit}
+                    noValidate
+                    className="mx-auto mt-10 flex max-w-md flex-col gap-3 sm:flex-row"
+                    aria-describedby={error ? "waitlist-error" : undefined}
+                  >
+                    <label htmlFor="waitlist-email" className="sr-only">
+                      Email address
+                    </label>
+                    <Input
+                      id="waitlist-email"
+                      type="email"
+                      required
+                      inputMode="email"
+                      placeholder="you@example.com"
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (error) setError(null);
+                      }}
+                      className="h-12 rounded-full border-white/10 bg-white/10 px-5 text-base text-white placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-primary/40"
+                      autoComplete="email"
+                      aria-invalid={error ? true : undefined}
+                      aria-errormessage={error ? "waitlist-error" : undefined}
+                      disabled={busy}
+                    />
+                    <Button
+                      type="submit"
+                      size="lg"
+                      disabled={busy}
+                      aria-busy={busy}
+                      className="h-12 rounded-full px-6 shadow-[var(--shadow-elegant)]"
+                    >
+                      {busy ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                          <span className="sr-only">Joining…</span>
+                        </>
+                      ) : (
+                        <>
+                          Join Waitlist <ArrowRight className="ml-1 h-4 w-4" aria-hidden />
+                        </>
+                      )}
+                    </Button>
+                  </motion.form>
+
+                  <div
+                    id="waitlist-error"
+                    role="alert"
+                    aria-live="polite"
+                    className="mx-auto mt-3 min-h-[1.25rem] max-w-md text-sm text-red-300"
+                  >
+                    {error}
+                  </div>
+
+                  <motion.p variants={fadeUp} className="mt-2 text-xs text-slate-400">
+                    No spam. Unsubscribe anytime.
+                  </motion.p>
+                </>
+              )}
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>
-  );
-}
-
-function RainbowArcIcon() {
-  const arcs = [
-    { r: 9, c: "oklch(0.55 0.21 263)" },
-    { r: 7, c: "oklch(0.55 0.24 295)" },
-    { r: 5, c: "oklch(0.7 0.15 160)" },
-    { r: 3, c: "oklch(0.78 0.15 70)" },
-  ];
-  return (
-    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden role="presentation">
-      {arcs.map((a) => (
-        <path
-          key={a.r}
-          d={`M ${12 - a.r} 18 A ${a.r} ${a.r} 0 0 1 ${12 + a.r} 18`}
-          stroke={a.c}
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-      ))}
-    </svg>
   );
 }
 
@@ -291,7 +284,7 @@ function CtaBackdrop() {
           <path d="M 260 700 A 440 440 0 0 1 1140 700" stroke="url(#cta-arc-journal)" strokeWidth="28" fill="none" />
         </g>
       </svg>
-      {/* soft bottom fade so the copy stays readable */}
+      {/* soft bottom fade so the inner dark box stays crisp */}
       <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-background/95 via-background/75 to-transparent" />
     </div>
   );
