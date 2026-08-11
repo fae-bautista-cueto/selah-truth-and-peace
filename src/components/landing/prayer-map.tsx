@@ -324,7 +324,7 @@ function StatCard({
           style={{ background: `radial-gradient(circle, ${hex} 0%, transparent 70%)`, opacity: 0.65 }}
         />
         <span
-          className={`relative grid place-items-center rounded-xl ring-1 ${featured ? "h-10 w-10" : "h-8 w-8"}`}
+          className={`relative grid place-items-center rounded-xl ${featured ? "h-10 w-10" : "h-8 w-8"}`}
           style={{
             color: hex,
             backgroundColor: `color-mix(in oklab, ${hex} 16%, transparent)`,
