@@ -8,6 +8,25 @@ export function VerseBand() {
       aria-labelledby="verse-band-title"
       className="relative isolate overflow-hidden border-y border-border/60 py-20 md:py-28"
     >
+      {/* soft parchment tint so the section isn't flat white */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "linear-gradient(180deg, oklch(0.985 0.012 85 / 0.9) 0%, oklch(0.98 0.016 280 / 0.7) 100%)",
+        }}
+      />
+      {/* very light grain texture */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35]"
+        style={{
+          backgroundImage:
+            "radial-gradient(oklch(0.55 0.24 295 / 0.07) 1px, transparent 1px)",
+          backgroundSize: "18px 18px",
+        }}
+      />
       {/* animated soft wash */}
       <motion.div
         aria-hidden
@@ -21,6 +40,7 @@ export function VerseBand() {
       />
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-prayer/40 to-transparent" />
+
 
       <motion.div
         variants={stagger}
