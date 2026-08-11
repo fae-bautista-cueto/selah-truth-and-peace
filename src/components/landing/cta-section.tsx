@@ -96,23 +96,15 @@ export function CtaSection() {
             className="pointer-events-none absolute inset-x-0 top-0 h-1.5"
             style={{ backgroundImage: "var(--gradient-cta)" }}
           />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -inset-px -z-10 rounded-[2rem]"
-            style={{
-              background:
-                "radial-gradient(60% 60% at 50% 0%, oklch(0.62 0.19 268 / 0.38), transparent 70%), radial-gradient(50% 50% at 100% 100%, oklch(0.55 0.24 295 / 0.28), transparent 70%), radial-gradient(45% 45% at 0% 100%, oklch(0.78 0.15 70 / 0.18), transparent 70%)",
-            }}
-          />
-          <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl animate-glow-pulse" />
+          <CtaBackdrop />
 
           <motion.div
             variants={fadeUp}
-            className="mx-auto grid h-14 w-14 place-items-center rounded-full shadow-[var(--shadow-elegant)]"
-            style={{ backgroundImage: "var(--gradient-cta)" }}
+            className="relative mx-auto grid h-14 w-14 place-items-center rounded-full border border-primary/20 bg-background/80 shadow-[var(--shadow-soft)] backdrop-blur"
           >
-            <PrayerGlobeIcon />
+            <RainbowArcIcon />
           </motion.div>
+
           <motion.h2
             id="cta-title"
             variants={fadeUp}
