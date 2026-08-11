@@ -253,7 +253,7 @@ function CtaBackdrop() {
       />
       {/* rainbow covenant arc, echoing the Shared Prayers wall */}
       <svg
-        className="absolute left-1/2 top-0 w-[140%] -translate-x-1/2"
+        className="absolute left-1/2 top-0 w-[140%] -translate-x-1/2 opacity-70"
         viewBox="0 0 1400 700"
         preserveAspectRatio="xMidYMin slice"
         fill="none"
@@ -292,7 +292,7 @@ function CtaBackdrop() {
         </g>
       </svg>
       {/* soft bottom fade so the copy stays readable */}
-      <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-background/90 via-background/60 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-background/95 via-background/75 to-transparent" />
     </div>
   );
 }
