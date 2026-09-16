@@ -38,7 +38,7 @@ export function HeroMockup() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
-        className="glass relative rounded-2xl p-4 shadow-[var(--shadow-soft)]"
+        className="relative rounded-2xl border border-border/80 bg-card/85 p-4 shadow-[var(--shadow-soft)] backdrop-blur-xl"
       >
         <div className="flex items-center gap-3 rounded-xl bg-background/60 px-3 py-2.5 ring-1 ring-border">
           <Search className="h-4 w-4 text-muted-foreground" />
@@ -69,14 +69,17 @@ export function HeroMockup() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="glass relative mt-4 rounded-2xl p-5 shadow-[var(--shadow-soft)]"
+            className="relative mt-4 rounded-2xl border border-truth/20 bg-truth/10 p-5 shadow-[var(--shadow-soft)] backdrop-blur-xl"
           >
             <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-truth">
-              <BookOpen className="h-3.5 w-3.5" /> Verses
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-journal/20 text-journal">
+                <BookOpen className="h-3.5 w-3.5" />
+              </span>
+              Verses
             </div>
             <ul className="mt-3 space-y-2.5 text-sm">
               <li className="flex items-start gap-2">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-truth" />
+                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-journal" />
                 <span><span className="font-medium">Philippians 4:6–7</span> — peace that guards your heart</span>
               </li>
               <li className="flex items-start gap-2">
@@ -96,10 +99,13 @@ export function HeroMockup() {
             initial={{ opacity: 0, x: 32 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="glass relative ml-6 mt-4 rounded-2xl p-5 shadow-[var(--shadow-soft)]"
+            className="relative ml-6 mt-4 rounded-2xl border border-prayer/20 bg-prayer/10 p-5 shadow-[var(--shadow-soft)] backdrop-blur-xl"
           >
             <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-primary">
-              <Sparkles className="h-3.5 w-3.5" /> Context
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-prayer/20 text-prayer">
+                <Sparkles className="h-3.5 w-3.5" />
+              </span>
+              Context
             </div>
             <p className="mt-3 text-sm text-foreground/80">
               Paul writes from a Roman prison to the Philippian church — anxiety meets a rhythm of prayer and thanksgiving, and a peace beyond understanding stands guard.
@@ -116,7 +122,7 @@ export function HeroMockup() {
             initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ type: "spring", stiffness: 80, damping: 18 }}
-            className="glass relative ml-12 mt-4 flex items-center gap-3 rounded-2xl p-4 shadow-[var(--shadow-soft)]"
+            className="relative ml-12 mt-4 flex items-center gap-3 rounded-2xl border border-success/25 bg-success/10 p-4 shadow-[var(--shadow-soft)] backdrop-blur-xl"
           >
             <div className="relative grid h-10 w-10 place-items-center rounded-full bg-prayer/15">
               <HandHeart className="h-5 w-5 text-prayer" />

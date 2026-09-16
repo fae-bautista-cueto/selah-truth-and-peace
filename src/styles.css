@@ -37,6 +37,7 @@
   --color-success: var(--success);
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --font-hero: "Cormorant Garamond", Georgia, serif;
 }
 
 :root {
@@ -74,6 +75,7 @@
 
   --gradient-hero: radial-gradient(ellipse at 70% 30%, oklch(0.62 0.19 268 / 0.26), transparent 60%),
                    radial-gradient(ellipse at 20% 80%, oklch(0.78 0.15 70 / 0.18), transparent 55%);
+  --gradient-hero-photo: linear-gradient(110deg, oklch(0.975 0.025 80 / 0.82) 0%, oklch(0.95 0.04 70 / 0.7) 42%, oklch(0.88 0.075 305 / 0.58) 100%);
   --gradient-cta: linear-gradient(135deg, oklch(0.62 0.19 268), oklch(0.55 0.24 295));
   --gradient-prayer: linear-gradient(135deg, oklch(0.55 0.24 295), oklch(0.62 0.19 268));
   --gradient-truth: linear-gradient(135deg, oklch(0.55 0.21 263), oklch(0.62 0.19 268));

@@ -23,7 +23,7 @@ export function Hero() {
       className="relative isolate overflow-hidden pb-24 pt-32 md:pb-32 md:pt-40"
       aria-labelledby="hero-title"
     >
-      {/* background photo, slightly stronger now */}
+      {/* Warm photographic foundation */}
       <div
         className="pointer-events-none absolute inset-0 -z-20 opacity-[0.28]"
         style={{
@@ -32,18 +32,34 @@ export function Hero() {
           backgroundPosition: "center",
         }}
       />
-      {/* rainbow wash — Noah's covenant, kept soft so text reads */}
+      {/* Warm-to-violet wash keeps the photograph present without losing contrast */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-[15] opacity-[0.18] mix-blend-screen"
+        className="pointer-events-none absolute inset-0 -z-[15] bg-[var(--gradient-hero-photo)]"
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute -left-24 top-24 -z-[14] h-80 w-80 rounded-full bg-journal/15 blur-3xl"
+        animate={{ x: [0, 34, 0], y: [0, -18, 0], opacity: [0.45, 0.7, 0.45] }}
+        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute right-[12%] top-16 -z-[14] h-96 w-96 rounded-full bg-prayer/15 blur-3xl"
+        animate={{ x: [0, -26, 0], y: [0, 20, 0], opacity: [0.4, 0.65, 0.4] }}
+        transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-[13] opacity-[0.16] mix-blend-soft-light"
         style={{
-          background:
-            "linear-gradient(115deg, oklch(0.55 0.21 263 / 0.55) 0%, oklch(0.62 0.19 268 / 0.5) 22%, oklch(0.55 0.24 295 / 0.5) 42%, oklch(0.78 0.15 70 / 0.55) 62%, oklch(0.7 0.15 160 / 0.5) 82%, oklch(0.65 0.14 200 / 0.5) 100%)",
+          backgroundImage:
+            "radial-gradient(oklch(1 0 0 / 0.75) 0.7px, transparent 0.7px)",
+          backgroundSize: "7px 7px",
         }}
       />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[var(--gradient-hero)]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[480px] bg-gradient-to-b from-background via-background/80 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-background to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-52 bg-gradient-to-b from-background/80 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-background via-background/65 to-transparent" />
 
       {/* floating dots */}
       <FloatingParticles />
@@ -52,7 +68,8 @@ export function Hero() {
         <motion.div
           variants={stagger}
           initial="hidden"
-          animate="show"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.25 }}
           className="relative"
         >
           <motion.span
@@ -66,7 +83,7 @@ export function Hero() {
           <motion.h1
             id="hero-title"
             variants={fadeUp}
-            className="mt-6 text-balance font-display text-[42px] font-semibold leading-[1.05] tracking-tight md:text-6xl lg:text-[72px]"
+            className="mt-6 text-balance font-hero text-[42px] font-semibold leading-[1.02] md:text-6xl lg:text-[72px]"
           >
             Find biblical truth when you need it most.
           </motion.h1>
