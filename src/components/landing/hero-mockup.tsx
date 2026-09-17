@@ -38,7 +38,7 @@ export function HeroMockup() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
-        className="relative rounded-2xl border border-border/80 bg-card/85 p-4 shadow-[var(--shadow-soft)] backdrop-blur-xl"
+        className="relative rounded-2xl border border-border/80 bg-popover/95 p-4 shadow-[var(--shadow-soft)] backdrop-blur-xl"
       >
         <div className="flex items-center gap-3 rounded-xl bg-background/60 px-3 py-2.5 ring-1 ring-border">
           <Search className="h-4 w-4 text-muted-foreground" />
@@ -69,7 +69,7 @@ export function HeroMockup() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="relative mt-4 rounded-2xl border border-truth/20 bg-truth/10 p-5 shadow-[var(--shadow-soft)] backdrop-blur-xl"
+            className="relative mt-4 rounded-2xl border border-truth/20 bg-[var(--hero-card-truth)] p-5 shadow-[var(--shadow-soft)] backdrop-blur-xl"
           >
             <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-truth">
               <span className="grid h-7 w-7 place-items-center rounded-full bg-journal/20 text-journal">
@@ -99,7 +99,7 @@ export function HeroMockup() {
             initial={{ opacity: 0, x: 32 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="relative ml-6 mt-4 rounded-2xl border border-prayer/20 bg-prayer/10 p-5 shadow-[var(--shadow-soft)] backdrop-blur-xl"
+            className="relative ml-6 mt-4 rounded-2xl border border-prayer/20 bg-[var(--hero-card-prayer)] p-5 shadow-[var(--shadow-soft)] backdrop-blur-xl"
           >
             <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-primary">
               <span className="grid h-7 w-7 place-items-center rounded-full bg-prayer/20 text-prayer">
@@ -122,7 +122,7 @@ export function HeroMockup() {
             initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ type: "spring", stiffness: 80, damping: 18 }}
-            className="relative ml-12 mt-4 flex items-center gap-3 rounded-2xl border border-success/25 bg-success/10 p-4 shadow-[var(--shadow-soft)] backdrop-blur-xl"
+            className="relative ml-12 mt-4 flex items-center gap-3 rounded-2xl border border-success/25 bg-[var(--hero-card-success)] p-4 shadow-[var(--shadow-soft)] backdrop-blur-xl"
           >
             <div className="relative grid h-10 w-10 place-items-center rounded-full bg-prayer/15">
               <HandHeart className="h-5 w-5 text-prayer" />
