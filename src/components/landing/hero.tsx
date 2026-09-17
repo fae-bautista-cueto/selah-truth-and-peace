@@ -20,7 +20,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate overflow-hidden pb-24 pt-28 md:pb-32 md:pt-40"
+      className="relative isolate overflow-hidden pb-24 pt-32 md:pb-32 md:pt-40"
       aria-labelledby="hero-title"
     >
       {/* Warm photographic foundation */}
