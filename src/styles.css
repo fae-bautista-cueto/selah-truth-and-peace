@@ -76,6 +76,10 @@
   --gradient-hero: radial-gradient(ellipse at 70% 30%, oklch(0.62 0.19 268 / 0.26), transparent 60%),
                    radial-gradient(ellipse at 20% 80%, oklch(0.78 0.15 70 / 0.18), transparent 55%);
   --gradient-hero-photo: linear-gradient(110deg, oklch(0.975 0.025 80 / 0.82) 0%, oklch(0.95 0.04 70 / 0.7) 42%, oklch(0.88 0.075 305 / 0.58) 100%);
+  /* Hero preview cards: ~94% solid so the photo backdrop doesn't bleed through, tint kept subtle */
+  --hero-card-truth: color-mix(in oklab, var(--truth) 12%, color-mix(in oklab, var(--popover) 94%, transparent));
+  --hero-card-prayer: color-mix(in oklab, var(--prayer) 12%, color-mix(in oklab, var(--popover) 94%, transparent));
+  --hero-card-success: color-mix(in oklab, var(--success) 12%, color-mix(in oklab, var(--popover) 94%, transparent));
   --gradient-cta: linear-gradient(135deg, oklch(0.62 0.19 268), oklch(0.55 0.24 295));
   --gradient-prayer: linear-gradient(135deg, oklch(0.55 0.24 295), oklch(0.62 0.19 268));
   --gradient-truth: linear-gradient(135deg, oklch(0.55 0.21 263), oklch(0.62 0.19 268));

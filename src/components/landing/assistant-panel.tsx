@@ -73,7 +73,7 @@ export function AssistantFab() {
       <button
         onClick={() => setOpen((o) => !o)}
         style={{ backgroundImage: "var(--gradient-cta)" }}
-        className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_-6px_oklch(0.55_0.24_295/0.55)] ring-2 ring-background transition-transform hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
+        className="fixed bottom-5 right-3 z-50 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-[13px] font-semibold text-white shadow-[0_10px_30px_-6px_oklch(0.55_0.24_295/0.55)] ring-2 ring-background transition-transform hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 sm:bottom-6 sm:right-6 sm:px-5 sm:py-3.5 sm:text-sm"
         aria-label="Open Selah assistant"
       >
         {open ? <X className="h-[18px] w-[18px] drop-shadow" /> : <Sparkles className="h-[18px] w-[18px] drop-shadow" />}
