@@ -152,65 +152,6 @@ export const prayerStats = {
 
 
 
-export type Mood = "peaceful" | "anxious" | "grateful" | "hopeful" | "weary" | "joyful";
-
-export const moodMeta: Record<Mood, { emoji: string; label: string; tint: string }> = {
-  peaceful: { emoji: "🕊", label: "Peaceful", tint: "bg-truth/10 text-truth" },
-  anxious: { emoji: "😟", label: "Anxious", tint: "bg-prayer/10 text-prayer" },
-  grateful: { emoji: "🙏", label: "Grateful", tint: "bg-success/15 text-success" },
-  hopeful: { emoji: "✨", label: "Hopeful", tint: "bg-primary/10 text-primary" },
-  weary: { emoji: "😔", label: "Weary", tint: "bg-muted text-muted-foreground" },
-  joyful: { emoji: "🌿", label: "Joyful", tint: "bg-journal/15 text-journal" },
-};
-
-export type JournalKind = "verse" | "prayer" | "answered" | "reflection";
-
-export const journalTimeline: {
-  kind: JournalKind;
-  label: string;
-  text: string;
-  mood: Mood;
-  tags: string[];
-  body: string;
-  meta: string;
-}[] = [
-  {
-    kind: "verse",
-    label: "Saved verse",
-    text: "Psalm 23:4 — Even though I walk…",
-    mood: "peaceful",
-    tags: ["scripture", "courage"],
-    body: "Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me.",
-    meta: "Psalm 23:4 · ESV",
-  },
-  {
-    kind: "prayer",
-    label: "Prayer",
-    text: "For Mom's biopsy results this week.",
-    mood: "anxious",
-    tags: ["family", "health"],
-    body: "For Mom's biopsy results this week. Asking for peace, no matter the news.",
-    meta: "Today · 7:42pm",
-  },
-  {
-    kind: "answered",
-    label: "Answered",
-    text: "Job interview went better than I feared.",
-    mood: "grateful",
-    tags: ["work", "answered"],
-    body: "Job interview went better than I feared. They want to talk again Friday.",
-    meta: "Yesterday",
-  },
-  {
-    kind: "reflection",
-    label: "Reflection",
-    text: "I noticed gratitude before fear today.",
-    mood: "hopeful",
-    tags: ["growth", "gratitude"],
-    body: "I noticed gratitude before fear today. That's new. I want to remember this.",
-    meta: "This morning",
-  },
-];
 
 export const stats: {
   value: number;

@@ -7,7 +7,6 @@ import { TruthSearchDemo } from "@/components/landing/truth-search-demo";
 import { ContextLayer } from "@/components/landing/context-layer";
 import { PrayerMap } from "@/components/landing/prayer-map";
 import { OpenWall } from "@/components/landing/circles-section";
-import { JournalSection } from "@/components/landing/journal-section";
 import { SocialProof } from "@/components/landing/social-proof";
 import { CtaSection } from "@/components/landing/cta-section";
 import { Footer } from "@/components/landing/footer";
@@ -81,7 +80,6 @@ function Index() {
         <ContextLayer />
         <PrayerMap />
         <OpenWall />
-        <JournalSection />
         <SocialProof />
         <CtaSection />
       </main>
