@@ -7,7 +7,6 @@ const links = [
   { href: "/#truth", label: "Truth" },
   { href: "/#prayer-map", label: "Prayer Map" },
   { href: "/#wall", label: "Shared Prayers" },
-  { href: "/#journal", label: "Journal" },
 ];
 
 export function Navbar() {
