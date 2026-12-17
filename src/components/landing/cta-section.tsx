@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useServerFn } from "@tanstack/react-start";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, Loader2, Check, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Loader2, Check, Sparkles } from "lucide-react";
 import { z } from "zod";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -79,7 +79,7 @@ export function CtaSection() {
   return (
     <section
       id="waitlist"
-      className="relative py-24 md:py-32"
+      className="relative py-12 md:py-16"
       aria-labelledby="cta-title"
     >
       <div className="mx-auto max-w-4xl px-6 md:px-10">
@@ -154,13 +154,29 @@ export function CtaSection() {
                   <p className="text-sm text-slate-300">
                     We'll send a quiet note when Selah is ready. No spam, ever.
                   </p>
-                  <button
-                    type="button"
-                    onClick={reset}
-                    className="mt-1 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-slate-300 underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                  >
-                    <Sparkles className="h-3 w-3" aria-hidden /> Add another email
-                  </button>
+                  <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="sm"
+                      className="rounded-full border-white/20 bg-white/10 px-4 text-white hover:bg-white/15 hover:text-white"
+                    >
+                      <a
+                        href="https://selah-prayer-app.lovable.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Try the App <ArrowUpRight className="ml-1 h-3.5 w-3.5" aria-hidden />
+                      </a>
+                    </Button>
+                    <button
+                      type="button"
+                      onClick={reset}
+                      className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-slate-300 underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                    >
+                      <Sparkles className="h-3 w-3" aria-hidden /> Add another email
+                    </button>
+                  </div>
                 </motion.div>
               ) : (
                 <>
@@ -223,6 +239,27 @@ export function CtaSection() {
                   <motion.p variants={fadeUp} className="mt-2 text-xs text-slate-400">
                     No spam. Unsubscribe anytime.
                   </motion.p>
+
+                  <motion.div
+                    variants={fadeUp}
+                    className="mt-6 flex flex-col items-center justify-center gap-2 border-t border-white/10 pt-6 sm:flex-row sm:gap-3"
+                  >
+                    <span className="text-xs text-slate-300">Ready to test it now?</span>
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="sm"
+                      className="rounded-full border-white/20 bg-white/10 px-4 text-white hover:bg-white/15 hover:text-white"
+                    >
+                      <a
+                        href="https://selah-prayer-app.lovable.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Try the App <ArrowUpRight className="ml-1 h-3.5 w-3.5" aria-hidden />
+                      </a>
+                    </Button>
+                  </motion.div>
                 </>
               )}
             </div>

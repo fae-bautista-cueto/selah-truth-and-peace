@@ -38,7 +38,7 @@ export function PrayerMap() {
   const [categoryFilter, setCategoryFilter] = useState<PrayerCategory | null>(null);
 
   return (
-    <section id="prayer-map" className="relative py-20 md:py-24" aria-labelledby="map-title">
+    <section id="prayer-map" className="relative py-14 md:py-16" aria-labelledby="map-title">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <motion.div
           variants={stagger}
@@ -222,7 +222,7 @@ export function PrayerMap() {
         </motion.div>
 
         {/* Separator between the map and the personal-stats preview */}
-        <div className="mt-16 flex items-center gap-4" aria-hidden="true">
+        <div className="mt-12 flex items-center gap-4" aria-hidden="true">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent via-border to-border" />
           <span className="h-1.5 w-1.5 rounded-full bg-border" />
           <span className="h-px flex-1 bg-gradient-to-l from-transparent via-border to-border" />
@@ -234,7 +234,7 @@ export function PrayerMap() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="relative mt-10 overflow-hidden rounded-3xl border border-border bg-background/70 p-6 shadow-[var(--shadow-soft)] backdrop-blur md:p-10"
+          className="relative mt-8 overflow-hidden rounded-3xl border border-border bg-background/70 p-6 shadow-[var(--shadow-soft)] backdrop-blur md:p-10"
         >
           <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/5 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-truth/5 blur-3xl" />

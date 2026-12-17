@@ -45,7 +45,7 @@ function CountUp({ to, suffix, literal }: { to: number; suffix: string; literal?
 
 export function SocialProof() {
   return (
-    <section className="relative py-24 md:py-32" aria-labelledby="proof-title">
+    <section className="relative py-12 md:py-16" aria-labelledby="proof-title">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <h2 id="proof-title" className="sr-only">By the numbers</h2>
         <motion.div
@@ -53,7 +53,7 @@ export function SocialProof() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="mb-12 text-center md:mb-16"
+          className="mb-8 text-center md:mb-10"
         >
           <motion.p variants={fadeUp} className="font-display text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
             A quiet space for honest questions.

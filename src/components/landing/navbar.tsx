@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const links = [
@@ -49,9 +49,25 @@ export function Navbar() {
             </li>
           ))}
         </ul>
-        <Button asChild size="sm" className="rounded-full px-5">
-          <a href="/#waitlist">Join Waitlist</a>
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            asChild
+            size="sm"
+            variant="outline"
+            className="hidden rounded-full border-border bg-background/70 px-4 text-foreground backdrop-blur hover:bg-foreground/5 sm:inline-flex"
+          >
+            <a
+              href="https://selah-prayer-app.lovable.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Try the App <ArrowUpRight className="ml-1 h-3.5 w-3.5" aria-hidden />
+            </a>
+          </Button>
+          <Button asChild size="sm" className="rounded-full px-5">
+            <a href="/#waitlist">Join Waitlist</a>
+          </Button>
+        </div>
       </nav>
     </motion.header>
   );

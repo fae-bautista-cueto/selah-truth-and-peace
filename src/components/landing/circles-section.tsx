@@ -49,7 +49,7 @@ export function OpenWall() {
 
 
   return (
-    <section id="wall" className="relative overflow-hidden py-24 md:py-32" aria-labelledby="wall-title">
+    <section id="wall" className="relative overflow-hidden py-14 md:py-20" aria-labelledby="wall-title">
       {/* Rainbow / dawn-sky backdrop — Noah's covenant motif */}
       <RainbowBackdrop />
 

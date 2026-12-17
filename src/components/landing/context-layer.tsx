@@ -8,7 +8,7 @@ const icons = [PenLine, Users, Compass];
 export function ContextLayer() {
   return (
     <section
-      className="relative overflow-hidden border-y border-white/10 py-28 md:py-36"
+      className="relative overflow-hidden border-y border-white/10 py-16 md:py-20"
       style={{
         background:
           "linear-gradient(180deg, oklch(0.30 0.045 262) 0%, oklch(0.20 0.03 260) 26%, oklch(0.18 0.025 260) 74%, oklch(0.28 0.04 262) 100%)",

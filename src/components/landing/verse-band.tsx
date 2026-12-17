@@ -6,7 +6,7 @@ export function VerseBand() {
   return (
     <section
       aria-labelledby="verse-band-title"
-      className="relative isolate overflow-hidden border-y border-border/60 py-20 md:py-28"
+      className="relative isolate overflow-hidden border-y border-border/60 py-14 md:py-16"
     >
       {/* soft parchment tint so the section isn't flat white */}
       <div

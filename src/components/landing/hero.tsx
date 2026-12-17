@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Users } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate overflow-hidden pb-24 pt-32 md:pb-32 md:pt-40"
+      className="relative isolate overflow-hidden pb-14 pt-28 md:pb-20 md:pt-36"
       aria-labelledby="hero-title"
     >
       {/* Warm photographic foundation */}
@@ -101,8 +101,19 @@ export function Hero() {
                 Join Waitlist <ArrowRight className="ml-1 h-4 w-4" />
               </a>
             </Button>
-            <Button asChild size="lg" variant="ghost" className="rounded-full px-5 text-foreground hover:bg-foreground/5">
-              <a href="#truth">Explore Truth</a>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="rounded-full border-border bg-background/70 px-5 text-foreground backdrop-blur hover:bg-foreground/5"
+            >
+              <a
+                href="https://selah-prayer-app.lovable.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Try the App <ArrowUpRight className="ml-1 h-4 w-4" aria-hidden />
+              </a>
             </Button>
           </motion.div>
 

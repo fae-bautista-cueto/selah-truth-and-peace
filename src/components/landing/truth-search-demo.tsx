@@ -57,7 +57,7 @@ export function TruthSearchDemo() {
   }, [query]);
 
   return (
-    <section id="truth" className="relative py-24 md:py-32" aria-labelledby="truth-title">
+    <section id="truth" className="relative py-14 md:py-20" aria-labelledby="truth-title">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 md:px-10 lg:grid-cols-2 lg:items-center">
         <motion.div
           variants={stagger}
