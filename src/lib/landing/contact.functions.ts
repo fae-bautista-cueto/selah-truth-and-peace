@@ -9,12 +9,24 @@ const schema = z.object({
 });
 
 export const submitContact = createServerFn({ method: "POST" })
-  .inputValidator((data: unknown) => schema.parse(data))
+  .validator((data: unknown) => schema.parse(data))
   .handler(async ({ data }) => {
-    const { error } = await supabaseAdmin.from("contact_messages").insert(data);
-    if (error) {
-      console.error("contact insert failed:", error);
+    if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      return {
+        ok: false as const,
+        message: "Contact form isn't connected yet. Please try again soon.",
+      };
+    }
+
+    try {
+      const { error } = await supabaseAdmin.from("contact_messages").insert(data);
+      if (error) {
+        console.error("contact insert failed:", error);
+        return { ok: false as const, message: "Something went wrong. Try again?" };
+      }
+      return { ok: true as const };
+    } catch (err) {
+      console.error("contact insert failed:", err);
       return { ok: false as const, message: "Something went wrong. Try again?" };
     }
-    return { ok: true as const };
   });

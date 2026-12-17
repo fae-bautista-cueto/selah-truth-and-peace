@@ -91,7 +91,7 @@ export function PrayerActions({
           }`}
         >
           <motion.span
-            animate={prayed ? { scale: [1, 1.35, 1] } : { scale: 1 }}
+            animate={prayed ? { scale: [1, 1.35, 1] } : undefined}
             transition={{ duration: 0.45 }}
             className="inline-flex"
           >
@@ -101,7 +101,7 @@ export function PrayerActions({
           <motion.span
             key={count}
             initial={prayed ? { scale: 1.4 } : false}
-            animate={{ scale: 1 }}
+            animate={prayed ? { scale: 1 } : undefined}
             transition={{ type: "spring", stiffness: 320, damping: 14 }}
             className="inline-block tabular-nums"
           >

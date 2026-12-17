@@ -29,7 +29,7 @@ function loadMessages(): UIMessage[] {
 
 export function AssistantFab() {
   const [open, setOpen] = useState(false);
-  const [initial] = useState<UIMessage[]>(() => loadMessages());
+  const hydratedRef = useRef(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [input, setInput] = useState("");
@@ -37,13 +37,20 @@ export function AssistantFab() {
   const transport = useRef(new DefaultChatTransport({ api: "/api/chat" })).current;
   const { messages, sendMessage, status, setMessages } = useChat({
     id: "selah-assistant",
-    messages: initial,
     transport,
     onError: (err) => toast.error(err?.message ?? "The assistant couldn't respond."),
   });
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    const saved = loadMessages();
+    if (saved.length > 0) {
+      setMessages(saved);
+    }
+    hydratedRef.current = true;
+  }, [setMessages]);
+
+  useEffect(() => {
+    if (!hydratedRef.current || typeof window === "undefined") return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
     } catch {
