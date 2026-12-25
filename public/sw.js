@@ -1,10 +1,13 @@
-const CACHE_NAME = "selah-static-v2";
+const CACHE_NAME = "selah-static-v3";
+const LEGAL_ROUTES = new Set(["/privacy", "/terms"]);
 const CORE_ASSETS = [
   "/manifest.webmanifest",
   "/icon.svg",
   "/pwa-192x192.png",
   "/pwa-512x512.png",
   "/apple-touch-icon.png",
+  "/privacy",
+  "/terms",
 ];
 
 self.addEventListener("install", (event) => {
@@ -39,8 +42,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Never intercept API, server functions, or Vite dev/module scripts & stylesheets
-  // so client bundles can never get out of sync with SSR HTML.
+  // Never intercept or cache auth/API endpoints, server functions, or Vite dev/module scripts & stylesheets
   if (
     url.pathname.startsWith("/api/") ||
     url.pathname.startsWith("/_serverFn") ||
@@ -53,10 +55,26 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for HTML navigations, falling back to cache only when offline
+  // Network-first for HTML navigations, refreshing cached /privacy and /terms when online
+  // and falling back to cache when offline
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request).catch(() => caches.match(request).then((cached) => cached || caches.match("/"))),
+      fetch(request)
+        .then((response) => {
+          if (response.ok && LEGAL_ROUTES.has(url.pathname)) {
+            const copy = response.clone();
+            caches
+              .open(CACHE_NAME)
+              .then((cache) => cache.put(url.pathname, copy))
+              .catch(() => undefined);
+          }
+          return response;
+        })
+        .catch(() =>
+          caches
+            .match(request, { ignoreSearch: true })
+            .then((cached) => cached || caches.match(url.pathname) || caches.match("/")),
+        ),
     );
     return;
   }

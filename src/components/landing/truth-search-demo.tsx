@@ -59,7 +59,7 @@ export function TruthSearchDemo() {
             variants={fadeUp}
             className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-truth)] px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-soft)]"
           >
-            <Sparkles className="h-3 w-3" /> The Truth Layer
+            <Sparkles className="h-3 w-3" /> Truth Search
           </motion.span>
           <motion.h2
             id="truth-title"
@@ -69,7 +69,7 @@ export function TruthSearchDemo() {
             Truth before noise.
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            Find biblical truth for anxiety, fear, grief, anger, and more — with context that keeps truth grounded.
+            Find verbatim Scripture for anxiety, fear, grief, anger, and more — read the whole truth in context and keep Saved Bookmarks for offline return.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-8">

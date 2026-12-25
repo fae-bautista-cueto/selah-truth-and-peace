@@ -147,7 +147,7 @@ export const prayerStats = {
   requested: 47,
   answered: 18,
   prayingForMe: 134,
-  streak: 12,
+  savedVerses: 24,
 };
 
 

@@ -3,6 +3,10 @@ import { z } from "zod";
 
 const schema = z.object({
   email: z.string().trim().toLowerCase().email().max(255),
+  ageConfirmed: z.literal(true, {
+    message: "Please confirm you are at least 13 years old and agree to the Privacy Policy.",
+  }),
+  website: z.string().optional(),
 });
 
 function hasSupabaseAdminConfig() {
@@ -12,6 +16,14 @@ function hasSupabaseAdminConfig() {
 export const joinWaitlist = createServerFn({ method: "POST" })
   .validator((data: unknown) => schema.parse(data))
   .handler(async ({ data }) => {
+    // Reject bot submissions that fill the hidden honeypot field
+    if (data.website && data.website.trim().length > 0) {
+      return {
+        ok: false as const,
+        message: "We couldn't process your request. Please try again.",
+      };
+    }
+
     if (!hasSupabaseAdminConfig()) {
       return {
         ok: false as const,

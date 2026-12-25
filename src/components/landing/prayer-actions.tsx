@@ -90,7 +90,7 @@ export function PrayerActions({
     timers.current.push(
       window.setTimeout(() => {
         setConnect("matched");
-        flash("Both opted in — moved to your private connections");
+        flash("Both opted in — moved to your Connections");
       }, 3200),
     );
   }
@@ -306,7 +306,7 @@ export function PrayerActions({
                 </li>
                 <li className="flex items-start gap-1.5">
                   <Lock className="mt-0.5 h-3 w-3 shrink-0 text-journal" />
-                  If matched, it moves to private connections, away from the wall.
+                  If matched, it moves to Connections, away from the Prayer Board.
                 </li>
               </ul>
               <button
@@ -316,7 +316,7 @@ export function PrayerActions({
                 Send connection request
               </button>
               <p className="mt-2 text-center text-[10px] text-muted-foreground">
-                You stay anonymous on the wall either way.
+                You stay anonymous on the Prayer Board either way.
               </p>
               <EarlyAccessNudge onNavigate={() => setConnectOpen(false)} />
             </PopoverContent>
@@ -350,7 +350,7 @@ export function PrayerActions({
       {connect === "matched" && !confirm && (
         <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-journal/10 px-2.5 py-1 text-[11px] font-medium text-journal">
           <Lock className="h-3 w-3" />
-          Continues privately — nothing shows on the wall
+          Continues in Connections — nothing shows on the Prayer Board
         </p>
       )}
 

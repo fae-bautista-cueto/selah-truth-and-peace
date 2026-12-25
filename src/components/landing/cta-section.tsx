@@ -16,6 +16,8 @@ const emailSchema = z.string().trim().toLowerCase().email("Please enter a valid 
 
 export function CtaSection() {
   const [email, setEmail] = useState("");
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
   const join = useServerFn(joinWaitlist);
@@ -32,15 +34,31 @@ export function CtaSection() {
     if (state === "loading") return;
     setError(null);
 
+    if (honeypot.trim().length > 0) {
+      setError("We couldn't process your request. Please try again.");
+      return;
+    }
+
     const parsed = emailSchema.safeParse(email);
     if (!parsed.success) {
       setError(parsed.error.issues[0]?.message ?? "Please enter a valid email.");
       return;
     }
 
+    if (!ageConfirmed) {
+      setError("Please confirm you are at least 13 years old and agree to the Privacy Policy.");
+      return;
+    }
+
     setState("loading");
     try {
-      const res = await join({ data: { email: parsed.data } });
+      const res = await join({
+        data: {
+          email: parsed.data,
+          ageConfirmed: true,
+          website: honeypot,
+        },
+      });
       if (res.ok) {
         setState("done");
         try {
@@ -51,6 +69,8 @@ export function CtaSection() {
         queryClient.invalidateQueries({ queryKey: ["waitlist-count"] });
         toast.success("You're on the list. Look out for early access updates from Selah Guided Way.");
         setEmail("");
+        setAgeConfirmed(false);
+        setHoneypot("");
       } else {
 
         setState("idle");
@@ -71,6 +91,8 @@ export function CtaSection() {
     }
     setState("idle");
     setEmail("");
+    setAgeConfirmed(false);
+    setHoneypot("");
     setError(null);
   }
 
@@ -184,47 +206,95 @@ export function CtaSection() {
                     variants={fadeUp}
                     onSubmit={onSubmit}
                     noValidate
-                    className="mx-auto mt-10 flex max-w-md flex-col gap-3 sm:flex-row"
+                    className="relative mx-auto mt-10 flex max-w-md flex-col gap-3"
                     aria-describedby={error ? "waitlist-error" : undefined}
                   >
-                    <label htmlFor="waitlist-email" className="sr-only">
-                      Email address
-                    </label>
-                    <Input
-                      id="waitlist-email"
-                      type="email"
-                      required
-                      inputMode="email"
-                      placeholder="you@example.com"
-                      value={email}
-                      onChange={(e) => {
-                        setEmail(e.target.value);
-                        if (error) setError(null);
-                      }}
-                      className="h-12 rounded-full border-white/10 bg-white/10 px-5 text-base text-white placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-primary/40"
-                      autoComplete="email"
-                      aria-invalid={error ? true : undefined}
-                      aria-errormessage={error ? "waitlist-error" : undefined}
-                      disabled={busy}
-                    />
-                    <Button
-                      type="submit"
-                      size="lg"
-                      disabled={busy}
-                      aria-busy={busy}
-                      className="h-12 rounded-full px-6 shadow-[var(--shadow-elegant)]"
+                    {/* Hidden honeypot field — ignored by humans, rejected if filled by bots */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
                     >
-                      {busy ? (
-                        <>
-                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                          <span className="sr-only">Joining…</span>
-                        </>
-                      ) : (
-                        <>
-                          Join Early Access <ArrowRight className="ml-1 h-4 w-4" aria-hidden />
-                        </>
-                      )}
-                    </Button>
+                      <label htmlFor="waitlist-website">Website</label>
+                      <input
+                        id="waitlist-website"
+                        name="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-3 sm:flex-row">
+                      <label htmlFor="waitlist-email" className="sr-only">
+                        Email address
+                      </label>
+                      <Input
+                        id="waitlist-email"
+                        type="email"
+                        required
+                        inputMode="email"
+                        placeholder="you@example.com"
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (error) setError(null);
+                        }}
+                        className="h-12 rounded-full border-white/10 bg-white/10 px-5 text-base text-white placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-primary/40"
+                        autoComplete="email"
+                        aria-invalid={error && !email.trim() ? true : undefined}
+                        aria-errormessage={error ? "waitlist-error" : undefined}
+                        disabled={busy}
+                      />
+                      <Button
+                        type="submit"
+                        size="lg"
+                        disabled={busy}
+                        aria-busy={busy}
+                        className="h-12 rounded-full px-6 shadow-[var(--shadow-elegant)]"
+                      >
+                        {busy ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                            <span className="sr-only">Joining…</span>
+                          </>
+                        ) : (
+                          <>
+                            Join Early Access <ArrowRight className="ml-1 h-4 w-4" aria-hidden />
+                          </>
+                        )}
+                      </Button>
+                    </div>
+
+                    <label
+                      htmlFor="waitlist-age-confirm"
+                      className="mt-1 flex cursor-pointer items-start gap-2.5 px-1 text-left text-xs leading-relaxed text-slate-300"
+                    >
+                      <input
+                        id="waitlist-age-confirm"
+                        type="checkbox"
+                        required
+                        checked={ageConfirmed}
+                        onChange={(e) => {
+                          setAgeConfirmed(e.target.checked);
+                          if (error) setError(null);
+                        }}
+                        disabled={busy}
+                        aria-invalid={error && !ageConfirmed ? true : undefined}
+                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-white/30 bg-white/10 accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                      />
+                      <span>
+                        I confirm I am at least 13 years old and agree to the{" "}
+                        <a
+                          href="/privacy"
+                          className="text-white underline underline-offset-4 transition-colors hover:text-slate-200"
+                        >
+                          Privacy Policy
+                        </a>
+                        .
+                      </span>
+                    </label>
                   </motion.form>
 
                   <div

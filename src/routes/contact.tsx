@@ -3,9 +3,9 @@ import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
 import { ContactPage } from "@/components/contact/contact-page";
 
-const TITLE = "Contact Selah — We're here to listen.";
+const TITLE = "Contact Selah Guided Way — We're here to listen.";
 const DESCRIPTION =
-  "Reach out with questions, feedback, or prayer requests—or join the waitlist to be first when Selah opens.";
+  "Reach out with questions, feedback, or partnership notes—or join early access for Selah Guided Way.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/contact")({
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
     ],
-    links: [{ rel: "canonical", href: "https://selah-truth-and-peace.lovable.app/contact" }],
+    links: [{ rel: "canonical", href: "https://selah-guided-way.pages.dev/contact" }],
   }),
   component: ContactRoute,
 });

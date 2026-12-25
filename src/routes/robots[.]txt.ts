@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "@tanstack/react-start";
 
-const SITE_URL = "https://selah-truth-and-peace.lovable.app";
+// Replace with your production Cloudflare Pages custom domain (e.g. https://selahguidedway.com)
+const SITE_URL = "https://selah-guided-way.pages.dev";
 
 export const Route = createFileRoute("/robots.txt")({
   server: {

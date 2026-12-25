@@ -15,12 +15,21 @@ const schema = z.object({
   name: z.string().trim().min(1, "Please share your name.").max(120),
   email: z.string().trim().toLowerCase().email("Please enter a valid email.").max(255),
   message: z.string().trim().min(5, "Please write a bit more.").max(2000),
+  ageConfirmed: z.literal(true, {
+    message: "Please confirm you are at least 13 years old and agree to the Privacy Policy.",
+  }),
 });
 
-type Errors = Partial<Record<"name" | "email" | "message", string>>;
+type Errors = Partial<Record<"name" | "email" | "message" | "ageConfirmed", string>>;
 
 export function ContactPage() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    message: "",
+    ageConfirmed: false,
+    website: "",
+  });
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
   const send = useServerFn(submitContact);
@@ -35,7 +44,18 @@ export function ContactPage() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (state === "loading") return;
-    const parsed = schema.safeParse(form);
+
+    if (form.website.trim().length > 0) {
+      toast.error("We couldn't process your request. Please try again.");
+      return;
+    }
+
+    const parsed = schema.safeParse({
+      name: form.name,
+      email: form.email,
+      message: form.message,
+      ageConfirmed: form.ageConfirmed,
+    });
     if (!parsed.success) {
       const next: Errors = {};
       for (const issue of parsed.error.issues) {
@@ -47,7 +67,12 @@ export function ContactPage() {
     }
     setState("loading");
     try {
-      const res = await send({ data: parsed.data });
+      const res = await send({
+        data: {
+          ...parsed.data,
+          website: form.website,
+        },
+      });
       if (res.ok) {
         setState("done");
         toast.success("Thanks — we'll be in touch.");
@@ -96,7 +121,8 @@ export function ContactPage() {
               <Button
                 variant="ghost"
                 onClick={() => {
-                  setForm({ name: "", email: "", message: "" });
+                  setForm({ name: "", email: "", message: "", ageConfirmed: false, website: "" });
+                  setErrors({});
                   setState("idle");
                 }}
                 className="mt-2 rounded-full"
@@ -116,7 +142,23 @@ export function ContactPage() {
                 We read every message — usually reply within a few days.
               </p>
 
-              <form onSubmit={onSubmit} noValidate className="mt-6 space-y-4">
+              <form onSubmit={onSubmit} noValidate className="relative mt-6 space-y-4">
+                {/* Hidden honeypot field — ignored by humans, rejected if filled by bots */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+                >
+                  <label htmlFor="contact-website">Website</label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.website}
+                    onChange={(e) => setForm((f) => ({ ...f, website: e.target.value }))}
+                  />
+                </div>
                 <div>
                   <label htmlFor="contact-name" className="mb-1.5 block text-xs font-medium text-foreground/80">
                     Your name
@@ -182,6 +224,44 @@ export function ContactPage() {
                   )}
                 </div>
 
+                <div>
+                  <label
+                    htmlFor="contact-age-confirm"
+                    className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-foreground/80"
+                  >
+                    <input
+                      id="contact-age-confirm"
+                      type="checkbox"
+                      required
+                      checked={form.ageConfirmed}
+                      onChange={(e) => {
+                        setForm((f) => ({ ...f, ageConfirmed: e.target.checked }));
+                        if (errors.ageConfirmed) {
+                          setErrors((er) => ({ ...er, ageConfirmed: undefined }));
+                        }
+                      }}
+                      aria-invalid={errors.ageConfirmed ? true : undefined}
+                      aria-errormessage={errors.ageConfirmed ? "contact-age-err" : undefined}
+                      className="mt-0.5 h-4 w-4 shrink-0 rounded border-border accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                    />
+                    <span>
+                      I confirm I am at least 13 years old and agree to the{" "}
+                      <a
+                        href="/privacy"
+                        className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                      >
+                        Privacy Policy
+                      </a>
+                      .
+                    </span>
+                  </label>
+                  {errors.ageConfirmed && (
+                    <p id="contact-age-err" className="mt-1.5 text-xs text-destructive">
+                      {errors.ageConfirmed}
+                    </p>
+                  )}
+                </div>
+
                 <Button
                   type="submit"
                   size="lg"
@@ -220,7 +300,7 @@ export function ContactPage() {
               Want early access first?
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-foreground/75">
-              Selah launches in late 2026 on iOS, Android, and the web. Join the waitlist and you'll be first to know.
+              Selah Guided Way is currently in early access on iOS, Android, and the web. Join the waitlist and be one of the first in.
             </p>
             <Button asChild size="sm" className="mt-4 rounded-full">
               <a href="/#waitlist">

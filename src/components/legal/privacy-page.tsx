@@ -1,13 +1,16 @@
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import {
   Database,
-  Workflow,
   EyeOff,
   ShieldCheck,
   UserCheck,
   Lock,
   Sparkles,
   Ban,
+  Building2,
+  HardDrive,
+  Globe,
   type LucideIcon,
 } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
@@ -17,50 +20,184 @@ const trustItems: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: Sparkles,
     title: "Minimal data",
-    body: "We collect the least we need to make Selah work.",
+    body: "We collect only what's needed to run Selah Guided Way — and never record keystrokes.",
   },
   {
     icon: EyeOff,
-    title: "Anonymous prayer",
-    body: "Share prayer requests without revealing who you are.",
+    title: "Anonymous Prayer Board",
+    body: "Browse and share prayer requests without revealing who you are.",
   },
   {
     icon: Ban,
-    title: "No selling",
-    body: "Your personal data is never sold or rented to third parties.",
+    title: "Zero ad trackers",
+    body: "No third-party ad trackers, no session replay, and fonts are self-hosted locally.",
   },
 ];
 
-const sections: { icon: LucideIcon; title: string; body: string }[] = [
+const sections: { icon: LucideIcon; title: string; body: ReactNode }[] = [
+  {
+    icon: Building2,
+    title: "Data Controller & Contact",
+    body: (
+      <>
+        Selah Guided Way is an independent personal project operated by{" "}
+        <strong className="font-medium text-foreground">Fae Mariam Bautista Cueto</strong> (acting
+        as Data Controller / Personal Information Controller for Selah Guided Way). For privacy
+        questions, data requests, or deletion inquiries, reach out directly through our{" "}
+        <a
+          href="/contact"
+          className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+        >
+          contact page
+        </a>{" "}
+        or by email at{" "}
+        <a
+          href="mailto:privacy@selahguidedway.com"
+          className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+        >
+          privacy@selahguidedway.com
+        </a>
+        .
+      </>
+    ),
+  },
   {
     icon: Database,
-    title: "Information we collect",
-    body:
-      "Only what's needed: your email when you join the waitlist or sign in, the prayers and reflections you choose to share, and basic technical information your browser sends (like device type) to keep the service reliable.",
+    title: "Information we collect & legal basis",
+    body: (
+      <div className="space-y-3">
+        <p>
+          We collect only the minimum information needed to run Selah Guided Way: your{" "}
+          <strong className="font-medium text-foreground">email address</strong> when you join early
+          access, sign in, or contact us;{" "}
+          <strong className="font-medium text-foreground">
+            prayers you choose to post on the Prayer Board
+          </strong>{" "}
+          and Saved Bookmarks you keep; and{" "}
+          <strong className="font-medium text-foreground">
+            basic technical and IP logs from our hosting provider
+          </strong>{" "}
+          for security and reliability.
+        </p>
+        <p>
+          Under GDPR, we process this data based on your{" "}
+          <strong className="font-medium text-foreground">consent</strong> (early-access waitlist
+          and optional submissions),{" "}
+          <strong className="font-medium text-foreground">performance of the service</strong>{" "}
+          (providing the Prayer Board, Saved Bookmarks, and account features you request), and our{" "}
+          <strong className="font-medium text-foreground">legitimate interest</strong> in preventing
+          spam, abuse, and security incidents.
+        </p>
+        <p>
+          We do not record or transmit keystrokes as you type — text is sent only when you
+          explicitly submit a form or message. We do not use third-party advertising or analytics
+          trackers, and all fonts are self-hosted locally so no external font requests leave our
+          domain.
+        </p>
+      </div>
+    ),
   },
   {
-    icon: Workflow,
-    title: "How we use your data",
-    body:
-      "To run the platform, deliver scripture and prayer support, improve the experience, and protect Selah from abuse. We don't use your data to build advertising profiles.",
+    icon: HardDrive,
+    title: "Offline PWA device storage",
+    body: (
+      <div className="space-y-3">
+        <p>
+          Because Selah Guided Way is an installable Progressive Web App (PWA), it stores app shell
+          files, legal pages, and offline state — such as Saved Bookmarks and install-banner
+          dismissal preferences — directly on your device using{" "}
+          <strong className="font-medium text-foreground">
+            Cache Storage, localStorage, and/or IndexedDB
+          </strong>{" "}
+          so core features continue working offline.
+        </p>
+        <p>
+          This storage is strictly necessary for the offline functionality you use and is never used
+          for cross-site tracking or advertising; accordingly, strictly necessary offline storage
+          does not require a cookie consent banner.
+        </p>
+      </div>
+    ),
   },
   {
-    icon: EyeOff,
-    title: "Prayer anonymity",
-    body:
-      "Prayer requests can be submitted anonymously. When you share one, your identity is not attached to the content other believers see.",
+    icon: Globe,
+    title: "Third-party processors & international transfers",
+    body: (
+      <div className="space-y-3">
+        <p>
+          To keep Selah Guided Way fast, secure, and available, we rely on trusted infrastructure
+          and API providers acting as processors:
+        </p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            <strong className="font-medium text-foreground">Cloudflare Pages</strong> — web hosting,
+            edge delivery, and DDoS/security protection.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">Firebase</strong> — user authentication
+            and cloud database for synced account data.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">External Bible &amp; AI APIs</strong> —
+            scripture lookup and Truth Search / early-access guide responses when you explicitly
+            submit a query.
+          </li>
+        </ul>
+        <p>
+          Because these providers operate globally, your data may be processed outside the
+          Philippines and outside Finland / the European Economic Area (EEA), subject to those
+          providers&rsquo; applicable data-protection safeguards. We never sell or rent your
+          personal data.
+        </p>
+      </div>
+    ),
   },
   {
     icon: ShieldCheck,
-    title: "Data security",
-    body:
-      "Your data is stored on encrypted, access-controlled infrastructure. We use industry-standard safeguards and review them as Selah grows.",
+    title: "Prayer Board anonymity & data security",
+    body: "Requests posted to the Prayer Board and shown on the Prayer Map are anonymized so your identity is not exposed publicly. Connections are strictly mutual opt-in with no unsolicited direct messages. All stored data is protected on encrypted, access-controlled infrastructure.",
   },
   {
     icon: UserCheck,
-    title: "Your rights",
-    body:
-      "You can request a copy of your data, ask us to correct it, or delete your account at any time. Reach out and a real person will help.",
+    title: "Retention & Your Rights (Philippines & Finland / EU)",
+    body: (
+      <div className="space-y-3">
+        <p>
+          Account, early-access waitlist, and contact data is kept only as long as needed to run
+          Selah Guided Way or until you request deletion. Selah Guided Way is not directed at
+          children under 13.
+        </p>
+        <p>
+          Under the{" "}
+          <strong className="font-medium text-foreground">
+            Philippine Data Privacy Act of 2012 (RA 10173)
+          </strong>{" "}
+          and the{" "}
+          <strong className="font-medium text-foreground">
+            EU GDPR / Finnish Data Protection Act (Tietosuojalaki)
+          </strong>
+          , you have the right to access, correct, export, or request erasure of your personal data,
+          and to withdraw consent at any time via{" "}
+          <a
+            href="/contact"
+            className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+          >
+            /contact
+          </a>
+          .
+        </p>
+        <p>
+          If you believe your privacy rights have not been respected, you also have the right to
+          lodge a complaint with the{" "}
+          <strong className="font-medium text-foreground">National Privacy Commission (NPC)</strong>{" "}
+          in the Philippines or{" "}
+          <strong className="font-medium text-foreground">
+            Finland&rsquo;s Office of the Data Protection Ombudsman (Tietosuojavaltuutetun toimisto)
+          </strong>
+          .
+        </p>
+      </div>
+    ),
   },
 ];
 
@@ -70,7 +207,7 @@ export function PrivacyPage() {
       <LegalHero
         label="Privacy"
         title="Your data is treated with care."
-        subtitle="Selah is built to protect your privacy—not exploit it."
+        subtitle="Selah Guided Way is built to protect your privacy—not exploit it."
       />
 
       {/* Trust strip */}
@@ -119,9 +256,9 @@ export function PrivacyPage() {
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary/15 to-prayer/15 text-primary">
                   <s.icon className="h-5 w-5" />
                 </span>
-                <div>
+                <div className="min-w-0 flex-1">
                   <h2 className="font-display text-xl font-semibold">{s.title}</h2>
-                  <p className="mt-2 text-base leading-relaxed text-foreground/85">{s.body}</p>
+                  <div className="mt-2 text-base leading-relaxed text-foreground/85">{s.body}</div>
                 </div>
               </div>
             </motion.article>

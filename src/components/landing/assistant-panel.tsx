@@ -9,10 +9,11 @@ import { toast } from "sonner";
 const STORAGE_KEY = "selah-assistant-messages-v1";
 
 const SUGGESTIONS = [
-  "When does Selah launch?",
-  "What's a Prayer Circle?",
+  "How does Truth Search work?",
   "How does the Prayer Map work?",
-  "Is my journal private?",
+  "What is the Prayer Board?",
+  "How do Connections work?",
+  "Does it work offline?",
 ];
 
 function loadMessages(): UIMessage[] {
@@ -190,7 +191,7 @@ export function AssistantFab() {
                 <div>
                   <div className="text-sm font-semibold">Ask Selah</div>
                   <div className="text-[10px] opacity-90">
-                    Your early-access guide — ask about Selah Guided Way or its features.
+                    Truth Search · Bible · Prayer Map · Prayer Board · Connections
                   </div>
                 </div>
               </div>
@@ -208,7 +209,7 @@ export function AssistantFab() {
               {messages.length === 0 && (
                 <div className="space-y-3">
                   <p className="text-sm text-foreground/75">
-                    Hi — I'm Selah Guided Way's early-access guide. Ask me anything about the app or the features being built. I'll keep it short and honest.
+                    Hi — I'm the Selah Guided Way early-access guide. Ask me anything about Truth Search, the Prayer Map, the Prayer Board, Connections, or offline support. I'll keep it short and honest.
                   </p>
                   <div className="space-y-1.5">
                     {SUGGESTIONS.map((s) => (

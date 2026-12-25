@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useMotionValue, animate } from "framer-motion";
-import { MapPin, HandHeart, CheckCircle2, Users, Flame, Sparkles, ArrowRight, X } from "lucide-react";
+import { MapPin, HandHeart, CheckCircle2, Users, Bookmark, Sparkles, ArrowRight, X } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import {
   prayerMarkers,
@@ -78,7 +78,7 @@ export function PrayerMap() {
             variants={fadeUp}
             className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-prayer)] px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-soft)]"
           >
-            <MapPin className="h-3 w-3" /> The Prayer Map
+            <MapPin className="h-3 w-3" /> Prayer Map
           </motion.span>
           <motion.h2
             id="map-title"
@@ -347,11 +347,10 @@ export function PrayerMap() {
               featured
             />
             <StatCard
-              icon={<Flame className="h-5 w-5" />}
+              icon={<Bookmark className="h-5 w-5" />}
               hex="oklch(0.78 0.15 70)"
-              label="Day streak"
-              value={prayerStats.streak}
-              suffix=" days"
+              label="Saved verses"
+              value={prayerStats.savedVerses}
               featured
             />
             <StatCard

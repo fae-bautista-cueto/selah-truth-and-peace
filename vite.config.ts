@@ -40,6 +40,7 @@ export default defineConfig({
         "clsx",
         "tailwind-merge",
         "class-variance-authority",
+        "@radix-ui/react-dialog",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
         "@radix-ui/react-accordion",

@@ -3,9 +3,9 @@ import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
 import { PrivacyPage } from "@/components/legal/privacy-page";
 
-const TITLE = "Privacy — Selah · Your data, treated with care.";
+const TITLE = "Privacy — Selah Guided Way · Your data, treated with care.";
 const DESCRIPTION =
-  "Selah is built to protect your privacy—not exploit it. Minimal data, anonymous prayer options, and no selling of personal information.";
+  "Selah Guided Way is built to protect your privacy—not exploit it. Minimal data, anonymous Prayer Board options, and no selling of personal information.";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/privacy")({
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
     ],
-    links: [{ rel: "canonical", href: "https://selah-truth-and-peace.lovable.app/privacy" }],
+    links: [{ rel: "canonical", href: "https://selah-guided-way.pages.dev/privacy" }],
   }),
   component: PrivacyRoute,
 });

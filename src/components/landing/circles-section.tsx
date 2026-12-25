@@ -66,7 +66,7 @@ export function OpenWall() {
             className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-medium uppercase tracking-wider text-foreground/80 shadow-[var(--shadow-soft)] backdrop-blur"
           >
             <RainbowDot />
-            The Open Wall
+            Prayer Board
           </motion.span>
           <motion.h2
             id="wall-title"
@@ -229,17 +229,17 @@ export function OpenWall() {
                 <Handshake className="h-3.5 w-3.5" />
               </span>
               <div>
-                <p className="text-xs font-semibold text-foreground">Open to connecting</p>
+                <p className="text-xs font-semibold text-foreground">Connections</p>
                 <p className="text-[11px] leading-snug text-muted-foreground">
-                  Only if the poster turns it on. Both sides opt in.
+                  Mutual opt-in only — only if the poster turns it on.
                 </p>
               </div>
             </div>
           </div>
           <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] text-muted-foreground">
             <Lock className="h-3 w-3" />
-            The wall stays public and anonymous — no direct messaging, ever. Connections happen off the
-            wall, and only when both people say yes.
+            The Prayer Board stays public and anonymous — no unsolicited DMs, ever. Connections
+            happen off the board, and only when both people opt in.
           </p>
 
         </motion.div>
@@ -248,7 +248,7 @@ export function OpenWall() {
         <div className="mt-6 flex items-center justify-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-medium text-primary">
             <Sparkles className="h-3 w-3" aria-hidden />
-            Interactive preview — sample prayers showing how the wall works
+            Interactive preview — sample prayers showing how the Prayer Board works
           </span>
         </div>
 
@@ -287,7 +287,7 @@ export function OpenWall() {
         >
           <p className="text-sm text-muted-foreground">
             <Eye className="mr-1.5 inline h-3.5 w-3.5 -translate-y-0.5" />
-            Anyone can see the wall. Only you decide what to share.
+            Anyone can browse the Prayer Board. Only you decide what to share.
           </p>
           <a
             href="#waitlist"

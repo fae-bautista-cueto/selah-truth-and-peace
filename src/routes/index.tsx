@@ -12,12 +12,12 @@ import { CtaSection } from "@/components/landing/cta-section";
 import { Footer } from "@/components/landing/footer";
 import { AssistantFab } from "@/components/landing/assistant-panel";
 
-const SITE_URL = "https://selah-truth-and-peace.lovable.app";
-const TITLE = "Selah Guided Way — Biblical truth and prayer support";
+// Replace with your production Cloudflare Pages custom domain (e.g. https://selahguidedway.com)
+const SITE_URL = "https://selah-guided-way.pages.dev";
+const TITLE = "Selah Guided Way — A quiet guided way for honest faith.";
 const DESCRIPTION =
-  "Search your struggle, understand scripture in context, and receive prayer support from believers around the world. Join early access for Selah Guided Way — be one of the first in.";
-const OG_IMAGE =
-  "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/070f06a5-a4e9-4903-b037-43bc1f8fe004/id-preview-dda1833e--2a3db6c7-1439-4d20-86d2-9f1ae240fe87.lovable.app-1778396157977.png";
+  "Search your struggle with Truth Search, read the whole truth in context, keep Saved Bookmarks, and join anonymous prayer on the Prayer Map and Prayer Board. Join early access for Selah Guided Way — be one of the first in.";
+const OG_IMAGE = `${SITE_URL}/pwa-512x512.png`;
 
 const JSON_LD = JSON.stringify([
   {

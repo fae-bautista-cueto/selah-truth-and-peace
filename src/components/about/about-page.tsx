@@ -73,7 +73,7 @@ export function AboutPage() {
             className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground backdrop-blur"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            About Selah
+            About Selah Guided Way
           </motion.span>
           <motion.h1
             id="about-hero-title"
@@ -86,7 +86,7 @@ export function AboutPage() {
             variants={fadeUp}
             className="mx-auto mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground"
           >
-            Selah was built for moments when faith feels fragile—and truth matters most.
+            Selah Guided Way was built for moments when faith feels fragile—and truth matters most.
           </motion.p>
         </motion.div>
       </section>
@@ -112,7 +112,7 @@ export function AboutPage() {
             variants={fadeUp}
             className="font-display text-2xl text-foreground md:text-3xl"
           >
-            Selah didn't start as a product.
+            Selah Guided Way didn't start as a product.
           </motion.p>
           <motion.p variants={fadeUp} className="font-display text-2xl text-foreground md:text-3xl">
             It started in prayer.
@@ -224,7 +224,7 @@ export function AboutPage() {
             variants={fadeUp}
             className="font-display text-3xl font-semibold md:text-4xl"
           >
-            So we built Selah.
+            So we built Selah Guided Way.
           </motion.h2>
           <motion.p
             variants={fadeUp}
@@ -266,7 +266,7 @@ export function AboutPage() {
             variants={fadeUp}
             className="font-display text-3xl font-semibold md:text-4xl"
           >
-            What Selah is.
+            What Selah Guided Way is.
           </motion.h2>
           <motion.p
             variants={fadeUp}
@@ -302,6 +302,17 @@ export function AboutPage() {
             </motion.div>
           ))}
         </motion.div>
+
+        <motion.p
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground"
+        >
+          Selah Guided Way is a free, independent personal project — with no ads, no selling data,
+          and no hidden agendas.
+        </motion.p>
       </section>
 
       {/* Why "Selah" — tinted section */}

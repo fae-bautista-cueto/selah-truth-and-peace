@@ -5,6 +5,9 @@ import {
   FileText,
   AlertCircle,
   RefreshCw,
+  HardDriveDownload,
+  UserCheck,
+  ShieldBan,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -23,39 +26,60 @@ const sections: {
   body: string;
 }[] = [
   {
-    value: "use",
+    value: "as-is",
     icon: Compass,
-    title: "Use of the platform",
+    title: 'Free personal project ("as is")',
     body:
-      "Selah is offered as a quiet space for biblical truth, prayer, and reflection. You agree to use it for its intended purpose and to follow applicable laws while you're here.",
+      'Selah Guided Way is a free, independent personal project offered as a quiet space for Truth Search, Bible context, Saved Bookmarks, and community prayer. It is provided "as is" and "as available," without warranties of any kind—including uptime, uninterrupted access, accuracy, or fitness for a particular purpose.',
+  },
+  {
+    value: "offline-data",
+    icon: HardDriveDownload,
+    title: "Offline data loss disclaimer",
+    body:
+      "Selah Guided Way uses local device storage so Saved Bookmarks and core views can work offline. Clearing browser data, uninstalling the PWA, switching devices, or automatic browser storage eviction (especially on iOS Safari after periods of inactivity) can permanently wipe locally stored offline data. Please keep your own backup of anything important to you.",
+  },
+  {
+    value: "age",
+    icon: UserCheck,
+    title: "Age minimum",
+    body:
+      "Selah Guided Way is not directed at children under 13 years of age. By joining early access, submitting forms, or creating an account, you confirm that you are at least 13 years old. Users under 18 should use Selah Guided Way with the permission of a parent or legal guardian, especially when participating in community features like the Prayer Board and mutual Connections.",
+  },
+  {
+    value: "acceptable-use",
+    icon: ShieldBan,
+    title: "Acceptable use & termination",
+    body:
+      "You agree to use Selah Guided Way lawfully and in good faith. We reserve the right to rate-limit, block, suspend, or terminate abusive traffic, spam, automated scraping, or accounts that exploit or attempt to exhaust our free backend and API quotas.",
   },
   {
     value: "conduct",
     icon: HeartHandshake,
     title: "Respectful conduct",
     body:
-      "Selah is a community shaped by care. Harassment, hateful behavior, doctrinal abuse, or weaponizing scripture against others is not welcome. Treat every person here as someone God loves.",
+      "Selah Guided Way is a community shaped by care. Harassment, hateful behavior, doctrinal abuse, or weaponizing Scripture against others is not welcome. Treat every person here as someone God loves.",
   },
   {
     value: "content",
     icon: FileText,
     title: "Content responsibility",
     body:
-      "You're responsible for what you share—prayers, reflections, and messages. We may remove content that violates these terms or puts the community at risk.",
+      "You're responsible for what you share—Prayer Board requests, encouragements, and mutual Connections. We may remove content that violates these terms or puts the community at risk.",
   },
   {
     value: "limits",
     icon: AlertCircle,
     title: "Platform limitations",
     body:
-      "Selah supports your faith journey but does not replace pastoral care, professional counseling, or emergency services. If you're in crisis, please reach out to a qualified person or local emergency line.",
+      "Selah Guided Way supports your faith journey but is not a substitute for pastoral care, professional counseling, medical advice, or emergency services. If you're in crisis, please reach out to a qualified professional or local emergency line.",
   },
   {
     value: "updates",
     icon: RefreshCw,
     title: "Updates to these terms",
     body:
-      "We may update these terms as Selah grows. When something material changes, we'll let you know. Continued use after an update means you accept the revised terms.",
+      "We may update these terms as Selah Guided Way grows. When something material changes, we'll update this page and let users know where appropriate. Continued use after an update means you accept the revised terms.",
   },
 ];
 
@@ -65,7 +89,7 @@ export function TermsPage() {
       <LegalHero
         label="Terms"
         title="Clear guidelines for a safe space."
-        subtitle="A short, plain-English agreement so we can build Selah together in peace."
+        subtitle="A short, plain-English agreement so we can build Selah Guided Way together in peace."
       />
 
       <section className="mx-auto max-w-3xl px-6 py-8">
@@ -110,7 +134,7 @@ export function TermsPage() {
           viewport={viewportOnce}
           className="border-l-2 border-primary/60 pl-6 font-display text-2xl leading-snug text-foreground md:text-3xl"
         >
-          Selah exists to support—not harm.
+          Selah Guided Way exists to support—not harm.
         </motion.blockquote>
       </section>
     </main>

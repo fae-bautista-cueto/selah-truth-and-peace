@@ -1,13 +1,13 @@
 {
   "id": "/",
-  "name": "Selah — Biblical truth and prayer support",
-  "short_name": "Selah",
-  "description": "Search your struggle, understand scripture in context, and receive prayer support from believers around the world.",
+  "name": "Selah Guided Way",
+  "short_name": "Selah Guided Way",
+  "description": "A quiet guided way for Truth Search, saved Scripture bookmarks, mutual connections, and simple community prayer.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#0f0a1f",
-  "background_color": "#0f0a1f",
+  "theme_color": "#FAF8F4",
+  "background_color": "#FAF8F4",
   "icons": [
     {
       "src": "/pwa-192x192.png",
@@ -26,6 +26,36 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Find Truth",
+      "short_name": "Truth Search",
+      "description": "Search what you're struggling with and read Scripture in context.",
+      "url": "/#truth",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Read Bible",
+      "short_name": "Bible",
+      "description": "Explore 66 books of the Bible and read the whole truth in context.",
+      "url": "/#truth",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Prayer Map",
+      "short_name": "Prayer Map",
+      "description": "See anonymized prayers from believers around the world.",
+      "url": "/#prayer-map",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Prayer Board",
+      "short_name": "Prayer Board",
+      "description": "Browse and pray anonymously with no account needed.",
+      "url": "/#wall",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

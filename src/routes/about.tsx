@@ -3,9 +3,9 @@ import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
 import { AboutPage } from "@/components/about/about-page";
 
-const TITLE = "About Selah – Biblical Truth & Prayer Support Platform";
+const TITLE = "About Selah Guided Way — A quiet guided way for honest faith.";
 const DESCRIPTION =
-  "Selah helps people find biblical truth in context, understand scripture correctly, and receive prayer support during life's hardest moments.";
+  "Selah Guided Way helps people search their struggle with Truth Search, read the whole truth in context, and receive anonymous prayer support.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/about")({
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
     ],
-    links: [{ rel: "canonical", href: "https://selah-truth-and-peace.lovable.app/about" }],
+    links: [{ rel: "canonical", href: "https://selah-guided-way.pages.dev/about" }],
   }),
   component: AboutRoute,
 });

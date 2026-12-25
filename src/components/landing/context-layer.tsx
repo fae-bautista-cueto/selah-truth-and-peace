@@ -41,17 +41,17 @@ export function ContextLayer() {
           className="max-w-2xl"
         >
           <motion.span variants={fadeUp} className="text-xs font-medium uppercase tracking-wider text-primary-foreground/70">
-            The Context Layer
+            Bible · Read the whole truth
           </motion.span>
           <motion.h2
             id="context-title"
             variants={fadeUp}
             className="mt-3 font-display text-3xl font-semibold leading-tight md:text-[42px]"
           >
-            Scripture with context.
+            Read the whole truth.
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-5 text-lg leading-relaxed text-white/70">
-            Verses out of context can wound. Selah anchors truth in the people, place, and purpose it was first given to.
+            Verses out of context can wound. Selah Guided Way anchors the Bible in the people, place, and purpose it was first given to — alongside Saved Bookmarks you can return to anytime.
           </motion.p>
         </motion.div>
 
