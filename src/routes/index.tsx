@@ -13,9 +13,9 @@ import { Footer } from "@/components/landing/footer";
 import { AssistantFab } from "@/components/landing/assistant-panel";
 
 const SITE_URL = "https://selah-truth-and-peace.lovable.app";
-const TITLE = "Selah — Biblical truth and prayer support";
+const TITLE = "Selah Guided Way — Biblical truth and prayer support";
 const DESCRIPTION =
-  "Search your struggle, understand scripture in context, and receive prayer support from believers around the world. Join the waitlist for Selah, launching late 2026.";
+  "Search your struggle, understand scripture in context, and receive prayer support from believers around the world. Join early access for Selah Guided Way — be one of the first in.";
 const OG_IMAGE =
   "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/070f06a5-a4e9-4903-b037-43bc1f8fe004/id-preview-dda1833e--2a3db6c7-1439-4d20-86d2-9f1ae240fe87.lovable.app-1778396157977.png";
 
@@ -23,7 +23,7 @@ const JSON_LD = JSON.stringify([
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Selah",
+    name: "Selah Guided Way",
     url: SITE_URL,
     logo: `${SITE_URL}/favicon.ico`,
     description: DESCRIPTION,
@@ -32,7 +32,7 @@ const JSON_LD = JSON.stringify([
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Selah",
+    name: "Selah Guided Way",
     url: SITE_URL,
     potentialAction: {
       "@type": "SearchAction",

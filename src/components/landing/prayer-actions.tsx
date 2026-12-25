@@ -10,9 +10,32 @@ import {
   Lock,
   Bell,
   BellOff,
+  ArrowRight,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+
+function EarlyAccessNudge({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <p className="mt-2.5 border-t border-border/70 pt-2 text-[11px] leading-snug text-muted-foreground">
+      Want to save this or pray with real people?{" "}
+      <a
+        href="#waitlist"
+        onClick={(e) => {
+          onNavigate?.();
+          const target = document.getElementById("waitlist");
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }}
+        className="inline-flex items-center gap-0.5 font-medium text-primary hover:underline underline-offset-4"
+      >
+        Join early access <ArrowRight className="h-3 w-3" aria-hidden />
+      </a>
+    </p>
+  );
+}
 
 const ENCOURAGEMENTS = [
   "Praying for you today. 🙏",
@@ -180,6 +203,7 @@ export function PrayerActions({
                 </button>
               ))}
             </div>
+            <EarlyAccessNudge onNavigate={() => setEncourageOpen(false)} />
           </PopoverContent>
         </Popover>
 
@@ -235,6 +259,7 @@ export function PrayerActions({
               )}
               Daily reminder {remind ? "on" : "off"}
             </button>
+            <EarlyAccessNudge onNavigate={() => setCommitOpen(false)} />
           </PopoverContent>
         </Popover>
 
@@ -293,6 +318,7 @@ export function PrayerActions({
               <p className="mt-2 text-center text-[10px] text-muted-foreground">
                 You stay anonymous on the wall either way.
               </p>
+              <EarlyAccessNudge onNavigate={() => setConnectOpen(false)} />
             </PopoverContent>
           </Popover>
         )}
@@ -326,6 +352,10 @@ export function PrayerActions({
           <Lock className="h-3 w-3" />
           Continues privately — nothing shows on the wall
         </p>
+      )}
+
+      {(prayed || Boolean(encouraged) || Boolean(days) || connect !== "idle") && (
+        <EarlyAccessNudge />
       )}
     </div>
   );

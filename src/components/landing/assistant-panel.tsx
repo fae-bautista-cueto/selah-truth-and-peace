@@ -29,7 +29,11 @@ function loadMessages(): UIMessage[] {
 
 export function AssistantFab() {
   const [open, setOpen] = useState(false);
+  const [inputFocused, setInputFocused] = useState(false);
+  const [inCtaSection, setInCtaSection] = useState(false);
+  const [inWallSection, setInWallSection] = useState(false);
   const hydratedRef = useRef(false);
+  const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [input, setInput] = useState("");
@@ -58,6 +62,68 @@ export function AssistantFab() {
     }
   }, [messages]);
 
+  // Hide the FAB when the user focuses any page input (e.g., Truth Search or early-access email)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const isPageInput = (target: EventTarget | null) => {
+      if (!(target instanceof HTMLElement)) return false;
+      if (panelRef.current?.contains(target)) return false;
+      const tag = target.tagName;
+      return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
+    };
+
+    const handleFocusIn = (e: FocusEvent) => {
+      if (isPageInput(e.target)) {
+        setInputFocused(true);
+      }
+    };
+
+    const handleFocusOut = () => {
+      window.setTimeout(() => {
+        setInputFocused(isPageInput(document.activeElement));
+      }, 0);
+    };
+
+    document.addEventListener("focusin", handleFocusIn);
+    document.addEventListener("focusout", handleFocusOut);
+    return () => {
+      document.removeEventListener("focusin", handleFocusIn);
+      document.removeEventListener("focusout", handleFocusOut);
+    };
+  }, []);
+
+  // Hide the FAB when scrolling into the final CTA section (#waitlist) and compact it over #wall
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") return;
+
+    const waitlistEl = document.getElementById("waitlist");
+    const wallEl = document.getElementById("wall");
+    const observers: IntersectionObserver[] = [];
+
+    if (waitlistEl) {
+      const ctaObserver = new IntersectionObserver(
+        ([entry]) => setInCtaSection(entry.isIntersecting),
+        { threshold: 0.15 },
+      );
+      ctaObserver.observe(waitlistEl);
+      observers.push(ctaObserver);
+    }
+
+    if (wallEl) {
+      const wallObserver = new IntersectionObserver(
+        ([entry]) => setInWallSection(entry.isIntersecting),
+        { threshold: 0.08 },
+      );
+      wallObserver.observe(wallEl);
+      observers.push(wallObserver);
+    }
+
+    return () => {
+      observers.forEach((obs) => obs.disconnect());
+    };
+  }, []);
+
   useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 150);
   }, [open, messages.length]);
@@ -67,6 +133,8 @@ export function AssistantFab() {
   }, [messages, status]);
 
   const busy = status === "submitted" || status === "streaming";
+  const hideFab = !open && (inputFocused || inCtaSection);
+  const compactOnMobile = !open && inWallSection;
 
   async function send(text: string) {
     const t = text.trim();
@@ -78,30 +146,52 @@ export function AssistantFab() {
   return (
     <>
       <button
+        type="button"
         onClick={() => setOpen((o) => !o)}
         style={{ backgroundImage: "var(--gradient-cta)" }}
-        className="fixed bottom-5 right-3 z-50 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-[13px] font-semibold text-white shadow-[0_10px_30px_-6px_oklch(0.55_0.24_295/0.55)] ring-2 ring-background transition-transform hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 sm:bottom-6 sm:right-6 sm:px-5 sm:py-3.5 sm:text-sm"
-        aria-label="Open Selah assistant"
+        tabIndex={hideFab ? -1 : 0}
+        aria-hidden={hideFab || undefined}
+        className={`fixed bottom-[calc(0.875rem+env(safe-area-inset-bottom))] right-3 z-40 inline-flex items-center justify-center gap-2 rounded-full bg-primary text-[13px] font-semibold text-white shadow-[0_10px_30px_-6px_oklch(0.55_0.24_295/0.55)] ring-2 ring-background transition-all duration-300 hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 sm:bottom-6 sm:right-6 sm:h-auto sm:w-auto sm:px-5 sm:py-3.5 sm:text-sm ${
+          compactOnMobile
+            ? "h-11 w-11 px-0 opacity-85 hover:opacity-100"
+            : "h-11 w-11 px-0 sm:w-auto"
+        } ${
+          open ? "w-auto px-4 py-2.5" : ""
+        } ${
+          hideFab
+            ? "pointer-events-none translate-y-3 scale-90 opacity-0"
+            : "pointer-events-auto translate-y-0 scale-100 opacity-100"
+        }`}
+        aria-label={open ? "Close Selah assistant" : "Open Selah assistant"}
       >
-        {open ? <X className="h-[18px] w-[18px] drop-shadow" /> : <Sparkles className="h-[18px] w-[18px] drop-shadow" />}
-        <span className="drop-shadow-sm">{open ? "Close" : "Ask Selah"}</span>
+        {open ? (
+          <X className="h-[18px] w-[18px] shrink-0 drop-shadow" />
+        ) : (
+          <Sparkles className="h-[18px] w-[18px] shrink-0 drop-shadow" />
+        )}
+        <span className={open ? "drop-shadow-sm" : "hidden drop-shadow-sm sm:inline"}>
+          {open ? "Close" : "Ask Selah"}
+        </span>
       </button>
 
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={panelRef}
             initial={{ opacity: 0, y: 20, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-24 right-4 z-50 flex h-[560px] w-[calc(100%-2rem)] max-w-[400px] flex-col overflow-hidden rounded-3xl border border-border bg-background shadow-[var(--shadow-elegant)]"
+            className="fixed bottom-20 right-3 z-50 flex h-[min(560px,calc(100dvh-7rem))] w-[calc(100%-1.5rem)] max-w-[400px] flex-col overflow-hidden rounded-3xl border border-border bg-background shadow-[var(--shadow-elegant)] sm:bottom-24 sm:right-6"
           >
             <div className="flex items-center justify-between border-b border-border bg-[var(--gradient-cta)] px-4 py-3">
               <div className="flex items-center gap-2 text-primary-foreground">
                 <MessageCircle className="h-4 w-4" />
                 <div>
                   <div className="text-sm font-semibold">Ask Selah</div>
-                  <div className="text-[10px] opacity-90">Your waitlist guide — ask about Selah, the launch, or features.</div>
+                  <div className="text-[10px] opacity-90">
+                    Your early-access guide — ask about Selah Guided Way or its features.
+                  </div>
                 </div>
               </div>
               <button
@@ -118,7 +208,7 @@ export function AssistantFab() {
               {messages.length === 0 && (
                 <div className="space-y-3">
                   <p className="text-sm text-foreground/75">
-                    Hi — I'm Selah's waitlist guide. Ask me anything about the app, the launch, or the features being built. I'll keep it short and honest.
+                    Hi — I'm Selah Guided Way's early-access guide. Ask me anything about the app or the features being built. I'll keep it short and honest.
                   </p>
                   <div className="space-y-1.5">
                     {SUGGESTIONS.map((s) => (

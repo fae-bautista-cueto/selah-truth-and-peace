@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { PenLine, Users, Compass } from "lucide-react";
+import { PenLine, Users, Compass, ArrowUp } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import { contextCards } from "@/lib/landing/mock-data";
 
@@ -8,7 +8,8 @@ const icons = [PenLine, Users, Compass];
 export function ContextLayer() {
   return (
     <section
-      className="relative overflow-hidden border-y border-white/10 py-16 md:py-20"
+      id="context"
+      className="relative scroll-mt-20 overflow-hidden border-y border-white/10 py-16 md:py-20"
       style={{
         background:
           "linear-gradient(180deg, oklch(0.30 0.045 262) 0%, oklch(0.20 0.03 260) 26%, oklch(0.18 0.025 260) 74%, oklch(0.28 0.04 262) 100%)",
@@ -79,6 +80,29 @@ export function ContextLayer() {
               </motion.div>
             );
           })}
+        </motion.div>
+
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-white/65"
+        >
+          <span>Want to search your own struggle?</span>
+          <a
+            href="#truth"
+            onClick={(e) => {
+              const target = document.getElementById("truth");
+              if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }}
+            className="inline-flex items-center gap-1 font-medium text-white underline-offset-4 transition-colors hover:text-primary-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+          >
+            Try Truth Search <ArrowUp className="h-3.5 w-3.5" aria-hidden />
+          </a>
         </motion.div>
       </div>
     </section>

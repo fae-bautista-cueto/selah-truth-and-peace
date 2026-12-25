@@ -49,7 +49,7 @@ export function OpenWall() {
 
 
   return (
-    <section id="wall" className="relative overflow-hidden py-14 md:py-20" aria-labelledby="wall-title">
+    <section id="wall" className="relative scroll-mt-20 overflow-hidden py-14 md:py-20" aria-labelledby="wall-title">
       {/* Rainbow / dawn-sky backdrop — Noah's covenant motif */}
       <RainbowBackdrop />
 
@@ -73,11 +73,11 @@ export function OpenWall() {
             variants={fadeUp}
             className="mt-4 font-display text-3xl font-semibold leading-tight md:text-[42px]"
           >
-            Nothing hidden. Nothing gated.
+            No account needed to witness and pray.
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            See what people are actually praying about — and pray with them. No account needed to
-            witness. No agendas hiding in the background.
+            See what people are carrying — and pray with them in one tap. Honest, anonymous, and
+            free of agendas hiding in the background.
           </motion.p>
           <motion.p
             variants={fadeUp}
@@ -123,7 +123,7 @@ export function OpenWall() {
           </motion.p>
         </motion.div>
 
-        {/* Live ticker */}
+        {/* Preview ticker */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -132,11 +132,11 @@ export function OpenWall() {
           className="mx-auto mt-10 flex max-w-2xl items-center justify-center gap-2 rounded-full border border-border bg-background/70 px-4 py-2 text-xs text-muted-foreground shadow-[var(--shadow-soft)] backdrop-blur"
         >
           <span className="relative flex h-2 w-2 shrink-0">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success/60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary/50" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
           </span>
-          <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-success">
-            Live
+          <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-primary">
+            Preview
           </span>
           <span className="relative block h-4 flex-1 overflow-hidden text-center">
             <AnimatePresence mode="wait">
@@ -244,10 +244,18 @@ export function OpenWall() {
 
         </motion.div>
 
+        {/* Sample preview caption */}
+        <div className="mt-6 flex items-center justify-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-medium text-primary">
+            <Sparkles className="h-3 w-3" aria-hidden />
+            Interactive preview — sample prayers showing how the wall works
+          </span>
+        </div>
+
         {/* Wall grid */}
         <motion.div
           layout
-          className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
 
           <AnimatePresence mode="popLayout">
@@ -283,9 +291,16 @@ export function OpenWall() {
           </p>
           <a
             href="#waitlist"
+            onClick={(e) => {
+              const target = document.getElementById("waitlist");
+              if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }}
             className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background shadow-[var(--shadow-elegant)] transition-transform hover:scale-[1.02]"
           >
-            Add yours when we launch <ArrowRight className="h-3.5 w-3.5" />
+            Join early access to add yours <ArrowRight className="h-3.5 w-3.5" />
           </a>
         </motion.div>
       </div>

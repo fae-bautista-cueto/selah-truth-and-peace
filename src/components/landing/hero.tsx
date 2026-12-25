@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Users } from "lucide-react";
+import { ArrowRight, Users } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
@@ -77,7 +77,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-xs font-medium uppercase tracking-wider text-muted-foreground backdrop-blur"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            Biblical truth for real struggles
+            Selah Guided Way · Biblical truth for real struggles
           </motion.span>
 
           <motion.h1
@@ -97,22 +97,36 @@ export function Hero() {
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-3">
             <Button asChild size="lg" className="rounded-full px-6 shadow-[var(--shadow-elegant)]">
-              <a href="#waitlist">
-                Join Waitlist <ArrowRight className="ml-1 h-4 w-4" />
+              <a
+                href="#truth"
+                onClick={(e) => {
+                  const target = document.getElementById("truth");
+                  if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }
+                }}
+              >
+                Try Truth Search <ArrowRight className="ml-1 h-4 w-4" aria-hidden />
               </a>
             </Button>
             <Button
               asChild
               size="lg"
-              variant="outline"
-              className="rounded-full border-border bg-background/70 px-5 text-foreground backdrop-blur hover:bg-foreground/5"
+              variant="ghost"
+              className="rounded-full px-5 text-foreground/80 hover:bg-foreground/5 hover:text-foreground"
             >
               <a
-                href="https://selah-prayer-app.lovable.app/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#waitlist"
+                onClick={(e) => {
+                  const target = document.getElementById("waitlist");
+                  if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }
+                }}
               >
-                Try the App <ArrowUpRight className="ml-1 h-4 w-4" aria-hidden />
+                Join Early Access
               </a>
             </Button>
           </motion.div>
@@ -138,10 +152,10 @@ export function Hero() {
               {count > 0 ? (
                 <>
                   <span className="font-medium text-foreground">{count.toLocaleString()}</span>{" "}
-                  {count === 1 ? "believer" : "believers"} on the waitlist
+                  {count === 1 ? "believer" : "believers"} in early access
                 </>
               ) : (
-                <>Be one of the first believers on the waitlist</>
+                <>Join early access — be one of the first in</>
               )}
             </span>
           </motion.div>

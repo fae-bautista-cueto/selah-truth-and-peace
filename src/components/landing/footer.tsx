@@ -15,7 +15,7 @@ export function Footer() {
           <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-primary to-prayer text-primary-foreground">
             <Sparkles className="h-3 w-3" />
           </span>
-          Selah
+          Selah Guided Way
         </div>
         <ul className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
           {links.map((l) => (
@@ -27,7 +27,7 @@ export function Footer() {
           ))}
         </ul>
         <p className="text-xs text-muted-foreground">
-          Built for truth, prayer, and community.
+          Built for biblical truth, prayer, and community.
         </p>
       </div>
     </footer>

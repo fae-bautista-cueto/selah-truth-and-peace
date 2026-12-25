@@ -4,11 +4,13 @@ import { BookOpen, Sparkles, Search, Users, ArrowRight, BookMarked, ChevronDown 
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import { struggles, truthEntries, type Struggle } from "@/lib/landing/mock-data";
 
-const PLACEHOLDERS = [
-  "I'm anxious about the future…",
-  "I'm grieving someone I lost…",
-  "I feel afraid of what's next…",
-];
+const STRUGGLE_PROMPTS: Record<Struggle, string> = {
+  anxiety: "I'm anxious about the future…",
+  fear: "I feel afraid of what's next…",
+  grief: "I'm grieving someone I lost…",
+  anger: "I'm carrying anger I can't shake…",
+  lust: "I'm fighting a temptation I feel stuck in…",
+};
 
 const OT_BOOKS = [
   "Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges", "Ruth",
@@ -32,21 +34,9 @@ const MORE_THEMES = [
 export function TruthSearchDemo() {
   const [active, setActive] = useState<Struggle>("anxiety");
   const [query, setQuery] = useState("");
-  const [placeholder, setPlaceholder] = useState(PLACEHOLDERS[0]);
-  const [hasInteracted, setHasInteracted] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const entry = truthEntries[active];
-
-  // Cycle placeholder until user types
-  useEffect(() => {
-    if (hasInteracted) return;
-    let i = 0;
-    const id = setInterval(() => {
-      i = (i + 1) % PLACEHOLDERS.length;
-      setPlaceholder(PLACEHOLDERS[i]);
-    }, 2600);
-    return () => clearInterval(id);
-  }, [hasInteracted]);
+  const placeholder = STRUGGLE_PROMPTS[active];
 
   // Match query to struggle keywords
   useEffect(() => {
@@ -57,7 +47,7 @@ export function TruthSearchDemo() {
   }, [query]);
 
   return (
-    <section id="truth" className="relative py-14 md:py-20" aria-labelledby="truth-title">
+    <section id="truth" className="relative scroll-mt-20 py-14 md:py-20" aria-labelledby="truth-title">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 md:px-10 lg:grid-cols-2 lg:items-center">
         <motion.div
           variants={stagger}
@@ -91,8 +81,7 @@ export function TruthSearchDemo() {
                 ref={inputRef}
                 type="text"
                 value={query}
-                onChange={(e) => { setQuery(e.target.value); setHasInteracted(true); }}
-                onFocus={() => setHasInteracted(true)}
+                onChange={(e) => setQuery(e.target.value)}
                 placeholder={placeholder}
                 className="h-12 w-full rounded-full border-2 border-border bg-background pl-11 pr-20 text-sm shadow-[var(--shadow-soft)] transition-all focus:border-truth/50 focus:outline-none focus:ring-4 focus:ring-truth/15"
               />
@@ -108,7 +97,10 @@ export function TruthSearchDemo() {
               return (
                 <button
                   key={s.key}
-                  onClick={() => { setActive(s.key); setHasInteracted(true); }}
+                  onClick={() => {
+                    setActive(s.key);
+                    setQuery("");
+                  }}
                   className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-all ${
                     isActive
                       ? "border-transparent bg-gradient-to-r from-truth to-primary text-primary-foreground shadow-[var(--shadow-soft)]"

@@ -49,7 +49,7 @@ export function CtaSection() {
           /* ignore */
         }
         queryClient.invalidateQueries({ queryKey: ["waitlist-count"] });
-        toast.success("You're on the list. Look out for updates from Selah.");
+        toast.success("You're on the list. Look out for early access updates from Selah Guided Way.");
         setEmail("");
       } else {
 
@@ -79,7 +79,7 @@ export function CtaSection() {
   return (
     <section
       id="waitlist"
-      className="relative py-12 md:py-16"
+      className="relative scroll-mt-20 py-12 md:py-16"
       aria-labelledby="cta-title"
     >
       <div className="mx-auto max-w-4xl px-6 md:px-10">
@@ -136,8 +136,8 @@ export function CtaSection() {
                 variants={fadeUp}
                 className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-slate-200/80"
               >
-                Selah is being built right now. Join the waitlist to help shape it and
-                get early access when we launch in late 2026.
+                Selah Guided Way is opening in stages. Join early access to help shape it and
+                be one of the first in.
               </motion.p>
 
               {state === "done" ? (
@@ -152,7 +152,7 @@ export function CtaSection() {
                   </span>
                   <p className="font-display text-xl font-semibold">You're on the list.</p>
                   <p className="text-sm text-slate-300">
-                    We'll send a quiet note when Selah is ready. No spam, ever.
+                    We'll send a quiet note as soon as Selah Guided Way opens your early access spot. No spam, ever.
                   </p>
                   <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
                     <Button
@@ -221,7 +221,7 @@ export function CtaSection() {
                         </>
                       ) : (
                         <>
-                          Join Waitlist <ArrowRight className="ml-1 h-4 w-4" aria-hidden />
+                          Join Early Access <ArrowRight className="ml-1 h-4 w-4" aria-hidden />
                         </>
                       )}
                     </Button>

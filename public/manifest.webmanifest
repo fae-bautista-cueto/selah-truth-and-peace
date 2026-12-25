@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "Selah — Biblical truth and prayer support",
+  "short_name": "Selah",
+  "description": "Search your struggle, understand scripture in context, and receive prayer support from believers around the world.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0f0a1f",
+  "background_color": "#0f0a1f",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

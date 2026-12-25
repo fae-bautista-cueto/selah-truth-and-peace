@@ -87,6 +87,13 @@ export function VerseBand() {
           </span>
           <a
             href="#truth"
+            onClick={(e) => {
+              const target = document.getElementById("truth");
+              if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }}
             className="inline-flex items-center gap-1.5 rounded-full border border-truth/30 bg-truth/10 px-4 py-1.5 text-sm font-medium text-truth transition-colors hover:bg-truth/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-truth/40"
           >
             See it in context <ArrowRight className="h-3.5 w-3.5" />

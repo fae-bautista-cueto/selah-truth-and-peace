@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const links = [
@@ -8,6 +8,14 @@ const links = [
   { href: "/#prayer-map", label: "Prayer Map" },
   { href: "/#wall", label: "Shared Prayers" },
 ];
+
+function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
+  const target = document.getElementById(id);
+  if (target) {
+    e.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -30,12 +38,15 @@ export function Navbar() {
           : "border-b border-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10">
-        <a href="/#top" className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight">
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-primary to-prayer text-primary-foreground">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-6 md:px-10">
+        <a
+          href="/#top"
+          className="flex shrink-0 items-center gap-2 font-display text-base font-semibold tracking-tight sm:text-lg"
+        >
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-prayer text-primary-foreground">
             <Sparkles className="h-3.5 w-3.5" />
           </span>
-          Selah
+          <span>Selah Guided Way</span>
         </a>
         <ul className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
@@ -49,23 +60,21 @@ export function Navbar() {
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <Button
             asChild
             size="sm"
-            variant="outline"
-            className="hidden rounded-full border-border bg-background/70 px-4 text-foreground backdrop-blur hover:bg-foreground/5 sm:inline-flex"
+            variant="ghost"
+            className="hidden rounded-full px-3.5 text-foreground/75 hover:bg-foreground/5 hover:text-foreground sm:inline-flex"
           >
-            <a
-              href="https://selah-prayer-app.lovable.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Try the App <ArrowUpRight className="ml-1 h-3.5 w-3.5" aria-hidden />
+            <a href="/#waitlist" onClick={(e) => scrollToSection(e, "waitlist")}>
+              Join Early Access
             </a>
           </Button>
-          <Button asChild size="sm" className="rounded-full px-5">
-            <a href="/#waitlist">Join Waitlist</a>
+          <Button asChild size="sm" className="rounded-full px-4 shadow-[var(--shadow-soft)] sm:px-5">
+            <a href="/#truth" onClick={(e) => scrollToSection(e, "truth")}>
+              Try Truth Search <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
+            </a>
           </Button>
         </div>
       </nav>

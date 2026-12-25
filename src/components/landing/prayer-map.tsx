@@ -1,14 +1,34 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, animate } from "framer-motion";
-import { MapPin, HandHeart, CheckCircle2, Users, Flame, Sparkles } from "lucide-react";
+import { motion, AnimatePresence, useMotionValue, animate } from "framer-motion";
+import { MapPin, HandHeart, CheckCircle2, Users, Flame, Sparkles, ArrowRight, X } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import {
   prayerMarkers,
   prayerStats,
+  samplePrayers,
   categoryTone,
   type PrayerCategory,
 } from "@/lib/landing/mock-data";
 import { WorldMap, WORLD_MAP_DIMENSIONS } from "./world-map";
+
+const REGION_SAMPLE_PRAYERS: Record<string, string> = {
+  us: "Praying for peace before a hospital visit tomorrow. I keep imagining the worst.",
+  br: "My son hasn't spoken to me in months. Asking for softening on both sides.",
+  uk: "Walking through a season of grief and doubt. Pray I'd be honest with God instead of hiding.",
+  ng: "Starting over after a tough season financially. Praying for steady provision for our family.",
+  in: "Waiting on test results for my dad this week. Asking for strength and calm while we wait.",
+  ph: "Trying to hold onto faith when prayers feel unanswered. Grateful for anyone standing with me.",
+  kr: "Recovering from burnout and health struggles. Asking for steady healing one day at a time.",
+  au: "Two job offers, one big move. I don't want to make this decision out of fear.",
+  mx: "Praying for unity and patience in our home during a stressful month.",
+  ca: "First year after losing my grandmother. Asking for quiet comfort tonight.",
+  za: "Praying for my sister's recovery after surgery — grateful for every small sign of progress.",
+  ke: "Trusting God for tuition and rent this term. Asking for peace and open doors.",
+  de: "Rebuilding my faith after years away. Praying for honest community around me.",
+  es: "At a crossroads with work and calling. Asking for clarity for the next right step.",
+  eg: "My mind won't slow down at night. Praying for real rest and trust.",
+  id: "Praying for my mom's health and energy as she starts a new treatment.",
+};
 
 const CATEGORIES: PrayerCategory[] = [
   "Anxiety",
@@ -37,8 +57,15 @@ export function PrayerMap() {
   const [hover, setHover] = useState<string | null>(null);
   const [categoryFilter, setCategoryFilter] = useState<PrayerCategory | null>(null);
 
+  const selectedMarker = active ? prayerMarkers.find((m) => m.id === active) ?? null : null;
+  const selectedPrayerBody = selectedMarker
+    ? REGION_SAMPLE_PRAYERS[selectedMarker.id] ??
+      samplePrayers.find((p) => p.category === selectedMarker.category)?.body ??
+      "Asking for peace, wisdom, and strength for the week ahead."
+    : null;
+
   return (
-    <section id="prayer-map" className="relative py-14 md:py-16" aria-labelledby="map-title">
+    <section id="prayer-map" className="relative scroll-mt-20 py-14 md:py-16" aria-labelledby="map-title">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <motion.div
           variants={stagger}
@@ -219,6 +246,65 @@ export function PrayerMap() {
               );
             })}
           </div>
+
+          {/* Sample prayer preview for tapped dot/region */}
+          <AnimatePresence mode="wait">
+            {selectedMarker && selectedPrayerBody ? (
+              <motion.div
+                key={selectedMarker.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.25 }}
+                className="mx-auto mt-5 max-w-xl rounded-2xl border border-border bg-background/85 p-4 text-left shadow-[var(--shadow-soft)] backdrop-blur"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
+                      Sample prayer preview
+                    </span>
+                    <span className="text-xs font-medium text-foreground">
+                      {selectedMarker.country}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      · {selectedMarker.category} · {selectedMarker.count} praying
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActive(null)}
+                    aria-label="Close prayer preview"
+                    className="rounded-full p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden />
+                  </button>
+                </div>
+                <p className="mt-2.5 text-sm leading-relaxed text-foreground/85">
+                  &ldquo;{selectedPrayerBody}&rdquo;
+                </p>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+                  <span>Preview of what the live global prayer community looks like.</span>
+                  <a
+                    href="#waitlist"
+                    onClick={(e) => {
+                      const target = document.getElementById("waitlist");
+                      if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 font-medium text-primary hover:underline underline-offset-4"
+                  >
+                    Join early access <ArrowRight className="h-3 w-3" aria-hidden />
+                  </a>
+                </div>
+              </motion.div>
+            ) : (
+              <p key="map-hint" className="mt-3 text-center text-xs text-muted-foreground">
+                Tap any glowing dot on the map to preview a sample prayer from that region.
+              </p>
+            )}
+          </AnimatePresence>
         </motion.div>
 
         {/* Separator between the map and the personal-stats preview */}
@@ -280,6 +366,22 @@ export function PrayerMap() {
               label="Prayers answered"
               value={prayerStats.answered}
             />
+          </div>
+
+          <div className="relative mt-6 flex justify-center border-t border-border/70 pt-5 text-center">
+            <a
+              href="#waitlist"
+              onClick={(e) => {
+                const target = document.getElementById("waitlist");
+                if (target) {
+                  e.preventDefault();
+                  target.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+              }}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary/80 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            >
+              Join to unlock your own dashboard <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </a>
           </div>
         </motion.div>
       </div>
