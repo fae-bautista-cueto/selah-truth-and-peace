@@ -70,6 +70,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const SW_CLEANUP_SCRIPT = import.meta.env.DEV
+  ? `(function(){try{if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(function(regs){var hadSw=regs.length>0;return Promise.all(regs.map(function(r){return r.unregister();})).then(function(){if('caches'in window){return caches.keys().then(function(keys){return Promise.all(keys.filter(function(k){return k.indexOf('selah-static')===0;}).map(function(k){return caches.delete(k);}));});}}).then(function(){if(hadSw&&!sessionStorage.getItem('selah_sw_cleared_v2')){sessionStorage.setItem('selah_sw_cleared_v2','1');location.reload();}});});}}catch(e){}})();`
+  : `(function(){try{if('caches'in window){caches.delete('selah-static-v1');}}catch(e){}})();`;
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -79,8 +83,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      { name: "apple-mobile-web-app-title", content: "Selah" },
-      { name: "application-name", content: "Selah" },
+      { name: "apple-mobile-web-app-title", content: "Selah Guided Way" },
+      { name: "application-name", content: "Selah Guided Way" },
       { name: "robots", content: "index, follow" },
       { name: "twitter:site", content: "@selahapp" },
     ],
@@ -116,6 +120,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
     ],
+    scripts: [{ children: SW_CLEANUP_SCRIPT }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
