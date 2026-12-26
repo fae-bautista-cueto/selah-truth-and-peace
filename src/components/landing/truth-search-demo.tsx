@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { BookOpen, Sparkles, Search, Users, ArrowRight, BookMarked, ChevronDown } from "lucide-react";
+import { BookOpen, Sparkles, Search, Users, ArrowRight, BookMarked, ChevronDown, Globe } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import { struggles, truthEntries, type Struggle } from "@/lib/landing/mock-data";
 
@@ -36,6 +36,8 @@ export function TruthSearchDemo() {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const entry = truthEntries[active];
+  const bookNote = entry.book.replace(/\s*—\s*/g, ", ");
+  const audienceNote = entry.audience.replace(/\s*—\s*/g, ", ");
   const placeholder = STRUGGLE_PROMPTS[active];
 
   // Match query to struggle keywords
@@ -69,7 +71,7 @@ export function TruthSearchDemo() {
             Truth before noise.
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            Find verbatim Scripture for anxiety, fear, grief, anger, and more — read the whole truth in context and keep Saved Bookmarks for offline return.
+            Find verbatim Scripture for anxiety, fear, grief, anger, and more. Read the whole truth in context and keep Saved Bookmarks for offline return.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-8">
@@ -163,15 +165,23 @@ export function TruthSearchDemo() {
                   icon={<BookOpen className="h-3.5 w-3.5" />}
                   tone="truth"
                   label="About the book"
-                  body={entry.book}
+                  body={bookNote}
                 />
                 <ContextCard
                   icon={<Users className="h-3.5 w-3.5" />}
                   tone="primary"
                   label="Written to"
-                  body={entry.audience}
+                  body={audienceNote}
                 />
               </div>
+
+              <p className="flex items-start gap-2 rounded-xl border border-border/60 bg-background/70 px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground backdrop-blur">
+                <Globe className="mt-0.5 h-3.5 w-3.5 shrink-0 text-truth" aria-hidden />
+                <span>
+                  UI available in English, Suomi (Finnish), and Tagalog (Filipino), separate from
+                  multiple verified Bible translations with offline caching.
+                </span>
+              </p>
             </motion.div>
           </AnimatePresence>
         </div>

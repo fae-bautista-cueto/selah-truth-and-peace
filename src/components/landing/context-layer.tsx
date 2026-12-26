@@ -1,9 +1,23 @@
 import { motion } from "framer-motion";
 import { PenLine, Users, Compass, ArrowUp } from "lucide-react";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
-import { contextCards } from "@/lib/landing/mock-data";
 
 const icons = [PenLine, Users, Compass];
+
+const CONTEXT_CARDS = [
+  {
+    title: "Who wrote it",
+    body: "Author, audience, and the moment in their life that shaped these words.",
+  },
+  {
+    title: "Who it was written to",
+    body: "The original community, their fears, their culture, and what they needed to hear.",
+  },
+  {
+    title: "What it means",
+    body: "The verse in its setting, before applied to yours. Truth held in context.",
+  },
+];
 
 export function ContextLayer() {
   return (
@@ -51,7 +65,7 @@ export function ContextLayer() {
             Read the whole truth.
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-5 text-lg leading-relaxed text-white/70">
-            Verses out of context can wound. Selah Guided Way anchors the Bible in the people, place, and purpose it was first given to — alongside Saved Bookmarks you can return to anytime.
+            Verses out of context can wound. Selah Guided Way anchors the Bible in the people, place, and purpose it was first given to, alongside Saved Bookmarks you can return to anytime.
           </motion.p>
         </motion.div>
 
@@ -62,7 +76,7 @@ export function ContextLayer() {
           viewport={viewportOnce}
           className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3"
         >
-          {contextCards.map((card, i) => {
+          {CONTEXT_CARDS.map((card, i) => {
             const Icon = icons[i];
             return (
               <motion.div
