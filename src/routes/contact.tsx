@@ -3,9 +3,9 @@ import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
 import { ContactPage } from "@/components/contact/contact-page";
 
-const TITLE = "Contact Selah Guided Way — We're here to listen.";
+const TITLE = "Contact Selah Guided Way | We're here to listen";
 const DESCRIPTION =
-  "Reach out with questions, feedback, or partnership notes—or join early access for Selah Guided Way.";
+  "Reach out with questions, feedback, or partnership notes, or join early access for Selah Guided Way.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({

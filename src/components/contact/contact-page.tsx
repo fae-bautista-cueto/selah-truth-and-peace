@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowRight, Check, HandHeart, Loader2, MessageCircle, Send } from "lucide-react";
+import { ArrowRight, Check, Copy, HandHeart, Loader2, Mail, MessageCircle, Send } from "lucide-react";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import { LegalHero } from "@/components/legal/legal-hero";
 import { submitContact } from "@/lib/landing/contact.functions";
+
+const DIRECT_EMAIL = "cuetofaemariam@gmail.com";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Please share your name.").max(120),
@@ -31,6 +33,8 @@ export function ContactPage() {
     website: "",
   });
   const [errors, setErrors] = useState<Errors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
   const send = useServerFn(submitContact);
 
@@ -38,12 +42,25 @@ export function ContactPage() {
     return (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       setForm((f) => ({ ...f, [k]: e.target.value }));
       if (errors[k]) setErrors((er) => ({ ...er, [k]: undefined }));
+      if (submitError) setSubmitError(null);
     };
+  }
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(DIRECT_EMAIL);
+      setCopied(true);
+      toast.success("Email copied to clipboard.");
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error(`Couldn't copy automatically. You can reach us at ${DIRECT_EMAIL}.`);
+    }
   }
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (state === "loading") return;
+    setSubmitError(null);
 
     if (form.website.trim().length > 0) {
       toast.error("We couldn't process your request. Please try again.");
@@ -75,14 +92,19 @@ export function ContactPage() {
       });
       if (res.ok) {
         setState("done");
-        toast.success("Thanks — we'll be in touch.");
+        setSubmitError(null);
+        toast.success("Thanks, we'll be in touch.");
       } else {
         setState("idle");
-        toast.error(res.message ?? "Couldn't send right now.");
+        const msg = res.message ?? "Couldn't send right now.";
+        setSubmitError(msg);
+        toast.error(msg);
       }
     } catch (err) {
       setState("idle");
-      toast.error(err instanceof Error ? err.message : "Couldn't send right now.");
+      const msg = err instanceof Error ? err.message : "Couldn't send right now.";
+      setSubmitError(msg);
+      toast.error(msg);
     }
   }
 
@@ -91,7 +113,7 @@ export function ContactPage() {
       <LegalHero
         label="Contact"
         title="We're here to listen."
-        subtitle="Selah is in its quiet beginning. Send a note — questions, feedback, or just a hello — and we'll read every word."
+        subtitle="Selah Guided Way is in its quiet beginning. Send a note with questions, feedback, or just a hello, and we'll read every word."
       />
 
       <section className="mx-auto grid max-w-5xl gap-8 px-6 py-12 md:grid-cols-[1.1fr_1fr]">
@@ -123,6 +145,7 @@ export function ContactPage() {
                 onClick={() => {
                   setForm({ name: "", email: "", message: "", ageConfirmed: false, website: "" });
                   setErrors({});
+                  setSubmitError(null);
                   setState("idle");
                 }}
                 className="mt-2 rounded-full"
@@ -139,7 +162,7 @@ export function ContactPage() {
                 Send us a note.
               </h2>
               <p className="mt-2 text-sm text-foreground/70">
-                We read every message — usually reply within a few days.
+                We read every message and usually reply within a few days.
               </p>
 
               <form onSubmit={onSubmit} noValidate className="relative mt-6 space-y-4">
@@ -279,6 +302,26 @@ export function ContactPage() {
                     </>
                   )}
                 </Button>
+
+                {submitError && (
+                  <div
+                    role="alert"
+                    aria-live="polite"
+                    className="rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-xs leading-relaxed text-foreground/85"
+                  >
+                    <p className="font-medium text-foreground">{submitError}</p>
+                    <p className="mt-1 text-foreground/75">
+                      Don&rsquo;t want to wait? Email us directly at{" "}
+                      <a
+                        href={`mailto:${DIRECT_EMAIL}`}
+                        className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                      >
+                        {DIRECT_EMAIL}
+                      </a>
+                      .
+                    </p>
+                  </div>
+                )}
               </form>
             </>
           )}
@@ -294,19 +337,70 @@ export function ContactPage() {
         >
           <motion.div variants={fadeUp} className="glass rounded-2xl p-6">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary">
+              <Mail className="h-4 w-4" aria-hidden />
+            </span>
+            <h3 className="mt-4 font-display text-lg font-semibold">
+              Email us directly
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-foreground/75">
+              Prefer your own inbox? Send questions, feedback, or partnership notes straight to us.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <a
+                href={`mailto:${DIRECT_EMAIL}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+              >
+                <Mail className="h-3.5 w-3.5 text-primary" aria-hidden />
+                {DIRECT_EMAIL}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-3 py-2 text-xs font-medium text-foreground/75 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-success" aria-hidden />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" aria-hidden />
+                    Copy
+                  </>
+                )}
+              </button>
+            </div>
+          </motion.div>
+
+          <motion.div variants={fadeUp} className="glass rounded-2xl p-6">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary">
               <MessageCircle className="h-4 w-4" aria-hidden />
             </span>
             <h3 className="mt-4 font-display text-lg font-semibold">
               Want early access first?
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-foreground/75">
-              Selah Guided Way is currently in early access on iOS, Android, and the web. Join the waitlist and be one of the first in.
+              Selah Guided Way is currently in early access on iOS, Android, and the web. Join early access and be one of the first in.
             </p>
-            <Button asChild size="sm" className="mt-4 rounded-full">
-              <a href="/#waitlist">
-                Join the waitlist <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
-              </a>
-            </Button>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <Button asChild size="sm" className="rounded-full">
+                <a href="/#waitlist">
+                  Join Early Access <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
+                </a>
+              </Button>
+              <Button
+                asChild
+                size="sm"
+                variant="ghost"
+                className="rounded-full text-foreground/80 hover:bg-foreground/5 hover:text-foreground"
+              >
+                <a href="/#truth">
+                  Try Truth Search <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
+                </a>
+              </Button>
+            </div>
           </motion.div>
 
           <motion.figure variants={fadeUp} className="glass rounded-2xl p-6">
@@ -314,7 +408,7 @@ export function ContactPage() {
               "Someone prayed for me here when I needed it most."
             </blockquote>
             <figcaption className="mt-3 text-xs uppercase tracking-[0.18em] text-foreground/60">
-              — early Selah supporter
+              Early Selah Guided Way supporter
             </figcaption>
           </motion.figure>
         </motion.aside>
