@@ -11,14 +11,16 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-const links = [
+const links: { href: string; id?: string; label: string }[] = [
   { href: "/#truth", id: "truth", label: "Truth Search" },
-  { href: "/#context", id: "context", label: "Bible" },
   { href: "/#prayer-map", id: "prayer-map", label: "Prayer Map" },
   { href: "/#wall", id: "wall", label: "Prayer Board" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
-function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
+function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, id?: string) {
+  if (!id) return;
   const target = document.getElementById(id);
   if (target) {
     e.preventDefault();
@@ -37,9 +39,10 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  function handleMobileNav(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
-    const target = document.getElementById(id);
+  function handleMobileNav(e: React.MouseEvent<HTMLAnchorElement>, id?: string) {
     setMobileOpen(false);
+    if (!id) return;
+    const target = document.getElementById(id);
     if (target) {
       e.preventDefault();
       window.setTimeout(() => {
@@ -74,13 +77,13 @@ export function Navbar() {
           <span>Selah Guided Way</span>
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-4 md:flex lg:gap-7">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
                 onClick={(e) => scrollToSection(e, l.id)}
-                className="rounded-md text-sm text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="whitespace-nowrap rounded-md text-sm text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 {l.label}
               </a>
@@ -93,7 +96,7 @@ export function Navbar() {
             asChild
             size="sm"
             variant="ghost"
-            className="hidden rounded-full px-3.5 text-foreground/75 hover:bg-foreground/5 hover:text-foreground md:inline-flex"
+            className="hidden rounded-full px-3 text-foreground/75 hover:bg-foreground/5 hover:text-foreground md:inline-flex"
           >
             <a href="/#waitlist" onClick={(e) => scrollToSection(e, "waitlist")}>
               Join Early Access
@@ -148,7 +151,7 @@ export function Navbar() {
                   ))}
                 </ul>
 
-                <div className="mt-6 space-y-2.5 border-t border-border pt-6">
+                <div className="mt-6 space-y-2 border-t border-border pt-6">
                   <Button
                     asChild
                     size="lg"
@@ -161,8 +164,8 @@ export function Navbar() {
                   <Button
                     asChild
                     size="lg"
-                    variant="outline"
-                    className="w-full rounded-full"
+                    variant="ghost"
+                    className="w-full rounded-full text-foreground/80 hover:bg-foreground/5 hover:text-foreground"
                   >
                     <a href="/#waitlist" onClick={(e) => handleMobileNav(e, "waitlist")}>
                       Join Early Access
@@ -172,17 +175,11 @@ export function Navbar() {
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
-                <a href="/about" onClick={() => setMobileOpen(false)} className="hover:text-foreground">
-                  About
-                </a>
                 <a href="/privacy" onClick={() => setMobileOpen(false)} className="hover:text-foreground">
                   Privacy
                 </a>
                 <a href="/terms" onClick={() => setMobileOpen(false)} className="hover:text-foreground">
                   Terms
-                </a>
-                <a href="/contact" onClick={() => setMobileOpen(false)} className="hover:text-foreground">
-                  Contact
                 </a>
               </div>
             </SheetContent>
