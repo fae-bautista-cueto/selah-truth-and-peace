@@ -1,0 +1,9 @@
+# Cloudflare Pages / Workers Static Assets security headers.
+# Note: SSR routes and API handlers also set these headers in src/server.ts
+# (via src/lib/security-headers.ts). Keep both in sync if external origins are added.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'
+  X-Frame-Options: DENY
+
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
