@@ -11,7 +11,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border py-12">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 md:flex-row md:px-10">
-        <div className="flex items-center gap-2 font-display text-base font-semibold">
+        <div className="flex items-center gap-2 font-sans text-base font-semibold">
           <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-primary to-prayer text-primary-foreground">
             <Sparkles className="h-3 w-3" />
           </span>

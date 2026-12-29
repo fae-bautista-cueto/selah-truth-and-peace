@@ -69,7 +69,7 @@ export function Navbar() {
         <a
           href="/#top"
           onClick={(e) => scrollToSection(e, "top")}
-          className="flex shrink-0 items-center gap-2 font-display text-base font-semibold tracking-tight sm:text-lg"
+          className="flex shrink-0 items-center gap-2 font-sans text-base font-semibold tracking-tight sm:text-lg"
         >
           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-prayer text-primary-foreground">
             <Sparkles className="h-3.5 w-3.5" aria-hidden />
@@ -105,10 +105,14 @@ export function Navbar() {
           <Button
             asChild
             size="sm"
-            className="hidden rounded-full px-4 shadow-[var(--shadow-soft)] sm:inline-flex sm:px-5"
+            className="group hidden rounded-full px-4 shadow-[var(--shadow-soft)] transition-all duration-300 ease-out hover:-translate-y-0.5 sm:inline-flex sm:px-5"
           >
             <a href="/#truth" onClick={(e) => scrollToSection(e, "truth")}>
-              Try Truth Search <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
+              Try Truth Search{" "}
+              <ArrowRight
+                className="ml-1 h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-[3px]"
+                aria-hidden
+              />
             </a>
           </Button>
 
@@ -126,7 +130,7 @@ export function Navbar() {
             <SheetContent side="right" className="flex w-[84vw] max-w-xs flex-col justify-between p-6">
               <div>
                 <SheetHeader className="text-left">
-                  <SheetTitle className="flex items-center gap-2 font-display text-base font-semibold">
+                  <SheetTitle className="flex items-center gap-2 font-sans text-base font-semibold">
                     <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-prayer text-primary-foreground">
                       <Sparkles className="h-3.5 w-3.5" aria-hidden />
                     </span>

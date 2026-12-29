@@ -94,14 +94,14 @@ export type PrayerCategory =
   | "Health";
 
 export const categoryTone: Record<PrayerCategory, { hex: string; token: string; label: string }> = {
-  Anxiety: { hex: "oklch(0.62 0.19 268)", token: "primary", label: "Anxiety" },
-  Family: { hex: "oklch(0.78 0.15 70)", token: "journal", label: "Family" },
-  Faith: { hex: "oklch(0.55 0.21 263)", token: "truth", label: "Faith" },
-  Healing: { hex: "oklch(0.7 0.15 160)", token: "success", label: "Healing" },
-  Provision: { hex: "oklch(0.55 0.24 295)", token: "prayer", label: "Provision" },
-  Direction: { hex: "oklch(0.65 0.14 200)", token: "muted", label: "Direction" },
-  Grief: { hex: "oklch(0.55 0.18 320)", token: "muted", label: "Grief" },
-  Health: { hex: "oklch(0.7 0.15 160)", token: "success", label: "Health" },
+  Anxiety: { hex: "#4F6BF6", token: "truth", label: "Anxiety" },
+  Family: { hex: "#D98A4E", token: "journal", label: "Family" },
+  Faith: { hex: "#4F6BF6", token: "primary", label: "Faith" },
+  Healing: { hex: "#3E9A74", token: "success", label: "Healing" },
+  Provision: { hex: "#7C6FF0", token: "prayer", label: "Provision" },
+  Direction: { hex: "#4B8FA6", token: "muted", label: "Direction" },
+  Grief: { hex: "#9A74B8", token: "muted", label: "Grief" },
+  Health: { hex: "#3E9A74", token: "success", label: "Health" },
 };
 
 export const prayerMarkers: { id: string; coordinates: [number, number]; count: number; country: string; category: PrayerCategory }[] = [

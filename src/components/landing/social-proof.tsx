@@ -5,9 +5,9 @@ import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
 import { stats } from "@/lib/landing/mock-data";
 
 const ACCENTS = [
-  { hex: "oklch(0.55 0.21 263)", icon: BookOpen },
-  { hex: "oklch(0.78 0.15 70)", icon: Search },
-  { hex: "oklch(0.7 0.15 160)", icon: ShieldCheck },
+  { hex: "#4F6BF6", tint: "#DCEAFE", icon: BookOpen },
+  { hex: "#D98A4E", tint: "#FBEAD6", icon: Search },
+  { hex: "#3E9A74", tint: "#DFF2E8", icon: ShieldCheck },
 ];
 
 
@@ -45,7 +45,7 @@ function CountUp({ to, suffix, literal }: { to: number; suffix: string; literal?
 
 export function SocialProof() {
   return (
-    <section className="relative py-12 md:py-16" aria-labelledby="proof-title">
+    <section className="relative py-14 md:py-20" aria-labelledby="proof-title">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <h2 id="proof-title" className="sr-only">By the numbers</h2>
         <motion.div
@@ -55,7 +55,7 @@ export function SocialProof() {
           viewport={viewportOnce}
           className="mb-8 text-center md:mb-10"
         >
-          <motion.p variants={fadeUp} className="font-display text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+          <motion.p variants={fadeUp} className="font-serif text-2xl font-medium tracking-[-0.015em] text-foreground md:text-[34px]">
             A quiet space for honest questions.
           </motion.p>
         </motion.div>
@@ -73,30 +73,23 @@ export function SocialProof() {
               <motion.div
                 key={s.label}
                 variants={fadeUp}
-                className="glass relative overflow-hidden rounded-3xl p-8 shadow-[var(--shadow-soft)]"
+                className="glass relative overflow-hidden rounded-3xl p-8 shadow-[var(--shadow-soft)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[var(--shadow-elegant)]"
                 style={{
-                  borderColor: `color-mix(in oklab, ${accent.hex} 28%, transparent)`,
-                  backgroundImage: `linear-gradient(160deg, color-mix(in oklab, ${accent.hex} 9%, transparent), transparent 60%)`,
+                  backgroundImage: `linear-gradient(155deg, color-mix(in srgb, ${accent.tint} 48%, transparent), transparent 62%)`,
                 }}
               >
                 <span className="relative inline-grid place-items-center">
                   <span
-                    aria-hidden
-                    className="absolute h-14 w-14 rounded-full blur-md"
-                    style={{ background: `radial-gradient(circle, ${accent.hex} 0%, transparent 70%)`, opacity: 0.5 }}
-                  />
-                  <span
                     className="relative grid h-11 w-11 place-items-center rounded-2xl"
                     style={{
                       color: accent.hex,
-                      backgroundColor: `color-mix(in oklab, ${accent.hex} 15%, transparent)`,
-                      boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${accent.hex} 35%, transparent)`,
+                      backgroundColor: accent.tint,
                     }}
                   >
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
                 </span>
-                <div className="mt-5 font-display text-5xl font-semibold tracking-tight md:text-6xl">
+                <div className="mt-5 font-sans text-5xl font-semibold tabular-nums tracking-tight text-foreground md:text-6xl">
                   {"text" in s && (s as { text?: string }).text ? (
                     (s as { text?: string }).text
                   ) : (
@@ -107,7 +100,7 @@ export function SocialProof() {
                 <div
                   aria-hidden
                   className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full blur-2xl"
-                  style={{ background: `radial-gradient(circle, ${accent.hex} 0%, transparent 70%)`, opacity: 0.18 }}
+                  style={{ background: `radial-gradient(circle, ${accent.tint} 0%, transparent 70%)`, opacity: 0.75 }}
                 />
               </motion.div>
             );

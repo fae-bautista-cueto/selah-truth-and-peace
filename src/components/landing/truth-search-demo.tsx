@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { BookOpen, Sparkles, Search, Users, ArrowRight, BookMarked, ChevronDown, Globe } from "lucide-react";
-import { fadeUp, stagger, viewportOnce } from "@/lib/landing/animations";
+import { fadeUp, SELAH_EASE, stagger, useSafeReducedMotion, viewportOnce } from "@/lib/landing/animations";
 import { struggles, truthEntries, type Struggle } from "@/lib/landing/mock-data";
 
 const STRUGGLE_PROMPTS: Record<Struggle, string> = {
@@ -32,6 +32,14 @@ const MORE_THEMES = [
 ];
 
 export function TruthSearchDemo() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useSafeReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const washY = useTransform(scrollYProgress, [0, 1], [prefersReducedMotion ? 0 : -24, prefersReducedMotion ? 0 : 28]);
+
   const [active, setActive] = useState<Struggle>("anxiety");
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -49,7 +57,21 @@ export function TruthSearchDemo() {
   }, [query]);
 
   return (
-    <section id="truth" className="relative scroll-mt-20 py-14 md:py-20" aria-labelledby="truth-title">
+    <section ref={sectionRef} id="truth" className="relative isolate scroll-mt-20 overflow-hidden py-16 md:py-24" aria-labelledby="truth-title">
+      {/* Subtle pastel ambient wash drifting softly with scroll */}
+      <motion.div
+        aria-hidden="true"
+        style={{ y: washY }}
+        className="pointer-events-none absolute -inset-x-8 -inset-y-12 -z-10"
+      >
+        <div
+          className="h-full w-full"
+          style={{
+            background:
+              "radial-gradient(48% 50% at 76% 42%, rgba(220, 234, 254, 0.30), transparent 72%), radial-gradient(44% 46% at 22% 66%, rgba(235, 229, 252, 0.24), transparent 72%), radial-gradient(40% 42% at 62% 82%, rgba(223, 242, 232, 0.20), transparent 72%)",
+          }}
+        />
+      </motion.div>
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 md:px-10 lg:grid-cols-2 lg:items-center">
         <motion.div
           variants={stagger}
@@ -59,18 +81,18 @@ export function TruthSearchDemo() {
         >
           <motion.span
             variants={fadeUp}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-truth)] px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-soft)]"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-truth)] px-3 py-1 font-sans text-xs font-medium uppercase tracking-[0.1em] text-primary-foreground shadow-[var(--shadow-soft)]"
           >
             <Sparkles className="h-3 w-3" /> Truth Search
           </motion.span>
           <motion.h2
             id="truth-title"
             variants={fadeUp}
-            className="mt-4 text-balance font-display text-3xl font-semibold leading-tight md:text-[42px]"
+            className="mt-4 text-balance font-serif text-3xl font-medium leading-[1.14] tracking-[-0.015em] text-foreground md:text-[42px]"
           >
             Truth before noise.
           </motion.h2>
-          <motion.p variants={fadeUp} className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
+          <motion.p variants={fadeUp} className="mt-5 max-w-lg font-sans text-lg leading-relaxed text-muted-foreground">
             Find verbatim Scripture for anxiety, fear, grief, anger, and more. Read the whole truth in context and keep Saved Bookmarks for offline return.
           </motion.p>
 
@@ -118,14 +140,14 @@ export function TruthSearchDemo() {
 
           {/* Quick-jump explorer */}
           <motion.div variants={fadeUp} className="mt-8 space-y-3">
-            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <div className="flex items-center gap-2 font-sans text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
               <BookMarked className="h-3.5 w-3.5 text-truth" />
               Explore by book
             </div>
             <BookRow label="Old Testament" books={OT_BOOKS} variant="ot" />
             <BookRow label="New Testament" books={NT_BOOKS} variant="nt" />
             <div className="pt-1">
-              <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <div className="mb-2 font-sans text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
                 More themes
               </div>
               <PillRow items={MORE_THEMES} initial={6} variant="theme" />
@@ -141,7 +163,7 @@ export function TruthSearchDemo() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.55, ease: SELAH_EASE }}
               className="space-y-4"
             >
               <Layer icon={<BookOpen className="h-3.5 w-3.5" />} tone="truth" label="Verse">
@@ -150,12 +172,13 @@ export function TruthSearchDemo() {
                   <a
                     href="#"
                     onClick={(e) => e.preventDefault()}
-                    className="inline-flex items-center gap-1 text-[11px] font-medium text-truth/80 hover:text-truth"
+                    className="group inline-flex items-center gap-1 text-[11px] font-medium text-truth/80 transition-all duration-300 ease-out hover:text-truth"
                   >
-                    Read full passage <ArrowRight className="h-3 w-3" />
+                    Read full passage{" "}
+                    <ArrowRight className="h-3 w-3 transition-transform duration-300 ease-out group-hover:translate-x-[3px]" />
                   </a>
                 </div>
-                <p className="mt-3 text-pretty font-display text-lg leading-relaxed text-foreground">
+                <p className="mt-3 text-pretty font-serif text-lg font-normal leading-relaxed tracking-[-0.005em] text-foreground md:text-[19px]">
                   "{entry.verse}"
                 </p>
               </Layer>
@@ -202,7 +225,7 @@ function BookRow({
   const dot = variant === "ot" ? "bg-journal" : "bg-truth";
   return (
     <div>
-      <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground/80">
+      <div className="mb-1.5 flex items-center gap-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.1em] text-muted-foreground/80">
         <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
         {label}
       </div>
@@ -295,7 +318,7 @@ function Layer({
     <div
       className={`group relative overflow-hidden rounded-2xl border border-border/70 border-l-[3px] p-6 shadow-[var(--shadow-soft)] backdrop-blur transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-elegant)] ${toneClass} ${tintBg}`}
     >
-      <div className={`flex items-center gap-2 text-xs font-medium uppercase tracking-wider ${toneClass}`}>
+      <div className={`flex items-center gap-2 font-sans text-xs font-medium uppercase tracking-[0.1em] ${toneClass}`}>
         {icon}
         {label}
       </div>
@@ -333,7 +356,7 @@ function ContextCard({
         <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-md ${toneClass}`}>
           {icon}
         </span>
-        <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-wider text-foreground/70">
+        <span className="whitespace-nowrap font-sans text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground/70">
           {label}
         </span>
       </div>

@@ -76,18 +76,18 @@ export function PrayerMap() {
         >
           <motion.span
             variants={fadeUp}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-prayer)] px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-soft)]"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-prayer)] px-3 py-1 font-sans text-xs font-medium uppercase tracking-[0.1em] text-primary-foreground shadow-[var(--shadow-soft)]"
           >
             <MapPin className="h-3 w-3" /> Prayer Map
           </motion.span>
           <motion.h2
             id="map-title"
             variants={fadeUp}
-            className="mt-4 font-display text-3xl font-semibold leading-tight md:text-[42px]"
+            className="mt-4 font-serif text-3xl font-medium leading-[1.14] tracking-[-0.015em] text-foreground md:text-[42px]"
           >
             Prayer around the world.
           </motion.h2>
-          <motion.p variants={fadeUp} className="mt-5 text-lg leading-relaxed text-muted-foreground">
+          <motion.p variants={fadeUp} className="mt-5 font-sans text-lg leading-relaxed text-muted-foreground">
             See what people across the globe are carrying — and praying for.
           </motion.p>
         </motion.div>
@@ -106,7 +106,7 @@ export function PrayerMap() {
               className="pointer-events-none absolute inset-0 opacity-50"
               style={{
                 background:
-                  "radial-gradient(50% 50% at 30% 30%, oklch(0.55 0.24 295 / 0.14), transparent 70%), radial-gradient(40% 40% at 80% 70%, oklch(0.62 0.19 268 / 0.14), transparent 70%)",
+                  "radial-gradient(50% 50% at 30% 30%, rgba(235, 229, 252, 0.35), transparent 70%), radial-gradient(42% 42% at 80% 70%, rgba(220, 234, 254, 0.35), transparent 70%)",
               }}
             />
 
@@ -293,9 +293,13 @@ export function PrayerMap() {
                         target.scrollIntoView({ behavior: "smooth", block: "start" });
                       }
                     }}
-                    className="inline-flex items-center gap-1 font-medium text-primary hover:underline underline-offset-4"
+                    className="group inline-flex items-center gap-1 font-medium text-primary transition-all duration-300 ease-out hover:underline underline-offset-4"
                   >
-                    Join early access <ArrowRight className="h-3 w-3" aria-hidden />
+                    Join early access{" "}
+                    <ArrowRight
+                      className="h-3 w-3 transition-transform duration-300 ease-out group-hover:translate-x-[3px]"
+                      aria-hidden
+                    />
                   </a>
                 </div>
               </motion.div>
@@ -326,14 +330,14 @@ export function PrayerMap() {
           <div className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-truth/5 blur-3xl" />
 
           <motion.div variants={fadeUp} className="relative mb-8 flex flex-col items-center text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.1em] text-primary">
               <Sparkles className="h-2.5 w-2.5" />
               Preview
             </span>
-            <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-foreground md:text-4xl">
+            <h3 className="mt-3 font-serif text-2xl font-medium tracking-[-0.015em] text-foreground md:text-4xl">
               Your faith journey, in numbers
             </h3>
-            <p className="mt-3 max-w-md text-sm text-muted-foreground md:text-base">
+            <p className="mt-3 max-w-md font-sans text-sm text-muted-foreground md:text-base">
               Sample data — a glimpse of what your own dashboard will look like once you're in.
             </p>
           </motion.div>
@@ -341,27 +345,27 @@ export function PrayerMap() {
 
             <StatCard
               icon={<Users className="h-5 w-5" />}
-              hex="oklch(0.55 0.21 263)"
+              hex="#4F6BF6"
               label="People praying for me"
               value={prayerStats.prayingForMe}
               featured
             />
             <StatCard
               icon={<Bookmark className="h-5 w-5" />}
-              hex="oklch(0.78 0.15 70)"
+              hex="#D98A4E"
               label="Saved verses"
               value={prayerStats.savedVerses}
               featured
             />
             <StatCard
               icon={<HandHeart className="h-4 w-4" />}
-              hex="oklch(0.55 0.24 295)"
+              hex="#7C6FF0"
               label="Prayers requested"
               value={prayerStats.requested}
             />
             <StatCard
               icon={<CheckCircle2 className="h-4 w-4" />}
-              hex="oklch(0.7 0.15 160)"
+              hex="#3E9A74"
               label="Prayers answered"
               value={prayerStats.answered}
             />
@@ -377,9 +381,13 @@ export function PrayerMap() {
                   target.scrollIntoView({ behavior: "smooth", block: "start" });
                 }
               }}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary/80 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-all duration-300 ease-out hover:text-primary/80 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
             >
-              Join to unlock your own dashboard <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              Join to unlock your own dashboard{" "}
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-[3px]"
+                aria-hidden
+              />
             </a>
           </div>
         </motion.div>
@@ -436,7 +444,7 @@ function StatCard({
         </span>
       </span>
       <div
-        className={`relative mt-3 font-display font-semibold tracking-tight ${
+        className={`relative mt-3 font-sans font-semibold tabular-nums tracking-tight ${
           featured
             ? "text-3xl text-foreground md:mt-4 md:text-4xl"
             : "text-xl text-foreground/70 md:text-2xl"
