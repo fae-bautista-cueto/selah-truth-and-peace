@@ -25,6 +25,9 @@ interface CelestialNode {
   accentWash: string;
   accentSoft: string;
   accentBorder: string;
+  washClass: string;
+  verseWashClass: string;
+  hoverGlow: string;
   icon: typeof PenLine;
   /** Primary multi-segment constellation path from central star to this node (viewBox 1080x760) */
   branchPath: string;
@@ -51,7 +54,11 @@ const CELESTIAL_NODES: CelestialNode[] = [
     accentText: "#A85D25",
     accentWash: "#FBEAD6",
     accentSoft: "rgba(217, 138, 78, 0.22)",
-    accentBorder: "rgba(217, 138, 78, 0.45)",
+    accentBorder: "rgba(217, 138, 78, 0.32)",
+    washClass: "bg-gradient-to-br from-[#FBEAD6]/75 via-white/50 to-transparent",
+    verseWashClass: "bg-gradient-to-br from-[#FBEAD6]/45 via-white/80 to-white/45",
+    hoverGlow:
+      "radial-gradient(85% 75% at 14% 12%, rgba(251, 234, 214, 0.55), rgba(255, 255, 255, 0.30) 55%, transparent 85%)",
     icon: PenLine,
     branchPath: "M 540 365 L 352 248 L 238 222 L 194 146",
     subBranchPath: "M 238 222 L 136 296",
@@ -75,7 +82,11 @@ const CELESTIAL_NODES: CelestialNode[] = [
     accentText: "#3952CE",
     accentWash: "#DCEAFE",
     accentSoft: "rgba(79, 107, 246, 0.18)",
-    accentBorder: "rgba(79, 107, 246, 0.40)",
+    accentBorder: "rgba(79, 107, 246, 0.28)",
+    washClass: "bg-gradient-to-br from-[#DCEAFE]/70 via-[#EBE5FC]/40 to-transparent",
+    verseWashClass: "bg-gradient-to-br from-[#DCEAFE]/42 via-white/80 to-white/45",
+    hoverGlow:
+      "radial-gradient(85% 75% at 14% 12%, rgba(220, 234, 254, 0.52), rgba(235, 229, 252, 0.30) 55%, transparent 85%)",
     icon: Users,
     branchPath: "M 540 365 L 728 258 L 844 236 L 888 176",
     subBranchPath: "M 844 236 L 946 318",
@@ -99,7 +110,11 @@ const CELESTIAL_NODES: CelestialNode[] = [
     accentText: "#5B4ED1",
     accentWash: "#EBE5FC",
     accentSoft: "rgba(124, 111, 240, 0.18)",
-    accentBorder: "rgba(124, 111, 240, 0.42)",
+    accentBorder: "rgba(124, 111, 240, 0.30)",
+    washClass: "bg-gradient-to-br from-[#EBE5FC]/70 via-white/50 to-transparent",
+    verseWashClass: "bg-gradient-to-br from-[#EBE5FC]/42 via-white/80 to-white/45",
+    hoverGlow:
+      "radial-gradient(85% 75% at 14% 12%, rgba(235, 229, 252, 0.54), rgba(255, 255, 255, 0.30) 55%, transparent 85%)",
     icon: Compass,
     branchPath: "M 540 365 L 540 524 L 516 572 L 558 614",
     subBranchPath: "M 516 572 L 352 586 M 558 614 L 748 576",
@@ -833,7 +848,14 @@ function CentralVerseCard({
         }}
       />
 
-      <div className="relative overflow-hidden rounded-2xl border border-[#1F1C18]/10 bg-white/90 p-6 shadow-sm backdrop-blur-md sm:p-8">
+      <div
+        className={`relative overflow-hidden rounded-2xl border border-[#1F1C18]/[0.05] p-6 shadow-[0_8px_30px_rgb(31,28,24,0.04)] backdrop-blur-md transition-all duration-300 ease-out sm:p-8 ${activeNode.verseWashClass}`}
+      >
+        {/* Soft bottom dissolve into warm parchment */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F2EDE4]/55 via-[#F2EDE4]/15 to-transparent"
+        />
         {/* Subtle open-book center spine crease */}
         <div
           aria-hidden="true"
@@ -845,12 +867,12 @@ function CentralVerseCard({
           className="pointer-events-none absolute inset-x-12 top-0 h-px transition-all duration-300 ease-out"
           style={{
             background: `linear-gradient(90deg, transparent, ${activeNode.accentHex}, transparent)`,
-            opacity: 0.55,
+            opacity: 0.5,
           }}
         />
 
         {/* Top scripture reference row */}
-        <div className="relative flex flex-wrap items-center justify-between gap-2 font-sans text-xs text-[#645E55]">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 font-sans text-xs text-[#645E55]">
           <div className="flex items-center gap-2">
             <BookOpen
               className="h-3.5 w-3.5 transition-colors duration-300 ease-out"
@@ -875,7 +897,7 @@ function CentralVerseCard({
         </div>
 
         {/* Scripture passage */}
-        <blockquote className="relative mt-5 font-serif text-xl font-normal leading-[1.44] tracking-[-0.01em] text-[#1F1C18] sm:text-2xl md:text-[26px]">
+        <blockquote className="relative z-10 mt-5 font-serif text-xl font-normal leading-[1.44] tracking-[-0.01em] text-[#1F1C18] sm:text-2xl md:text-[26px]">
           &ldquo;Do not be anxious about anything, but in every situation, by prayer and petition,
           with thanksgiving, present your requests to God. And the peace of God, which transcends
           all understanding, will guard your hearts and your minds in Christ Jesus.&rdquo;
@@ -886,7 +908,7 @@ function CentralVerseCard({
           id={`${idPrefix}context-anchor-panel`}
           role="tabpanel"
           aria-labelledby={`${idPrefix}context-tab-${activeNode.id}`}
-          className="relative mt-6 rounded-xl border bg-[#FAF8F3]/95 p-4 transition-colors duration-300 ease-out sm:p-5"
+          className="relative z-10 mt-6 rounded-xl border bg-white/55 p-4 backdrop-blur-sm transition-colors duration-300 ease-out sm:p-5"
           style={{ borderColor: activeNode.accentBorder }}
         >
           <AnimatePresence mode="wait">
@@ -947,22 +969,30 @@ function StarNodeCard({
       onClick={onActivate}
       onMouseEnter={onActivate}
       onFocus={onActivate}
-      className="group relative w-full cursor-pointer rounded-2xl border p-4 text-left backdrop-blur-md transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F6BF6]/45 sm:p-5"
-      style={{
-        backgroundColor: isActive ? "rgba(255, 255, 255, 0.94)" : "rgba(255, 255, 255, 0.78)",
-        borderColor: isActive ? node.accentBorder : "rgba(31, 28, 24, 0.09)",
-        boxShadow: isActive
-          ? "0 12px 30px -16px rgba(31, 28, 24, 0.16)"
-          : "0 1px 2px rgba(31, 28, 24, 0.04)",
-      }}
+      className={`group relative w-full cursor-pointer overflow-hidden rounded-2xl border border-[#1F1C18]/[0.05] p-5 text-left shadow-[0_8px_30px_rgb(31,28,24,0.03)] backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#1F1C18]/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F6BF6]/45 sm:p-6 ${node.washClass}`}
+      style={isActive ? { borderColor: node.accentBorder } : undefined}
     >
-      <div className={`flex items-start gap-3 ${centered ? "sm:items-center" : ""}`}>
+      {/* Subtle brightening light wash on hover or active */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ease-out ${
+          isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+        }`}
+        style={{ background: node.hoverGlow }}
+      />
+      {/* Soft bottom dissolve into warm parchment */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#F2EDE4]/65 via-[#F2EDE4]/18 to-transparent"
+      />
+
+      <div className={`relative z-10 flex items-start gap-3 ${centered ? "sm:items-center" : ""}`}>
         {/* Icon chip */}
         <span
           className="relative mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl border transition-all duration-300 ease-out"
           style={{
-            backgroundColor: isActive ? node.accentWash : "#FAF8F3",
-            borderColor: isActive ? node.accentBorder : "rgba(31, 28, 24, 0.08)",
+            backgroundColor: isActive ? node.accentWash : "rgba(255, 255, 255, 0.65)",
+            borderColor: isActive ? node.accentBorder : "rgba(31, 28, 24, 0.06)",
             color: isActive ? node.accentText : "#645E55",
           }}
         >
