@@ -328,20 +328,37 @@ export function ContextLayer() {
     <section
       ref={sectionRef}
       id="context"
-      className="relative isolate scroll-mt-20 overflow-hidden border-y border-[#1F1C18]/[0.08] bg-[#F2EDE4] py-20 text-[#1F1C18] md:py-28"
+      className="relative isolate scroll-mt-20 overflow-hidden border-y border-[#1F1C18]/[0.08] bg-[#F7F4EE] py-20 text-[#1F1C18] md:py-28"
       aria-labelledby="context-title"
     >
-      {/* Very subtle faint radial light glow behind the constellation center */}
+      {/* Luminous warm celestial pastel halo radiating behind the verse card & constellation lines */}
       <motion.div
         aria-hidden="true"
         style={{ y: chartY }}
-        className="pointer-events-none absolute -inset-x-6 -inset-y-10 -z-10"
+        className="pointer-events-none absolute -inset-x-8 -inset-y-12 -z-10"
       >
+        {/* Warm Sunrise Amber (~50% opacity) in center-left behind "Who wrote it" node */}
         <div
-          className="h-full w-full"
+          className="pointer-events-none absolute left-[6%] top-[20%] h-[460px] w-[480px] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(46% 42% at 50% 52%, rgba(255, 253, 248, 0.72), transparent 72%), radial-gradient(38% 36% at 24% 34%, rgba(251, 234, 214, 0.34), transparent 74%), radial-gradient(38% 36% at 76% 36%, rgba(220, 234, 254, 0.28), transparent 74%), radial-gradient(36% 34% at 52% 76%, rgba(235, 229, 252, 0.26), transparent 74%)",
+              "radial-gradient(60% 58% at 50% 50%, rgba(251, 234, 214, 0.62) 0%, rgba(251, 234, 214, 0.34) 48%, transparent 78%)",
+          }}
+        />
+        {/* Soft Sky (~50% opacity) toward top-right behind "Who it was written to" node */}
+        <div
+          className="pointer-events-none absolute right-[6%] top-[16%] h-[460px] w-[480px] rounded-full blur-3xl"
+          style={{
+            background:
+              "radial-gradient(60% 58% at 50% 50%, rgba(220, 234, 254, 0.62) 0%, rgba(220, 234, 254, 0.32) 48%, transparent 78%)",
+          }}
+        />
+        {/* Faint Lavender (~45% opacity) blooming softly under the central verse card */}
+        <div
+          className="pointer-events-none absolute left-1/2 top-[58%] h-[440px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
+          style={{
+            background:
+              "radial-gradient(60% 56% at 50% 50%, rgba(235, 229, 252, 0.56) 0%, rgba(235, 229, 252, 0.28) 50%, transparent 78%)",
           }}
         />
       </motion.div>
@@ -391,7 +408,7 @@ export function ContextLayer() {
               <radialGradient id="parchment-star-center-glow" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.88" />
                 <stop offset="42%" stopColor={activeNode.accentHex} stopOpacity="0.16" />
-                <stop offset="100%" stopColor="#F2EDE4" stopOpacity="0" />
+                <stop offset="100%" stopColor="#F7F4EE" stopOpacity="0" />
               </radialGradient>
             </defs>
 
@@ -763,7 +780,7 @@ export function ContextLayer() {
                         />
                       )}
                       <span
-                        className="relative h-2.5 w-2.5 rounded-full border border-[#F2EDE4] transition-all duration-300"
+                        className="relative h-2.5 w-2.5 rounded-full border border-[#F7F4EE] transition-all duration-300"
                         style={{
                           backgroundColor: isActive ? node.accentHex : "rgba(31, 28, 24, 0.32)",
                         }}
@@ -848,13 +865,11 @@ function CentralVerseCard({
         }}
       />
 
-      <div
-        className={`relative overflow-hidden rounded-2xl border border-[#1F1C18]/[0.05] p-6 shadow-[0_8px_30px_rgb(31,28,24,0.04)] backdrop-blur-md transition-all duration-300 ease-out sm:p-8 ${activeNode.verseWashClass}`}
-      >
-        {/* Soft bottom dissolve into warm parchment */}
+      <div className="relative overflow-hidden rounded-2xl border border-[#1F1C18]/[0.06] bg-white/85 p-6 shadow-[0_8px_30px_rgb(31,28,24,0.04)] backdrop-blur-md transition-all duration-300 ease-out sm:p-8">
+        {/* Soft ambient pastel tint sheen responding gently to active node */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F2EDE4]/55 via-[#F2EDE4]/15 to-transparent"
+          className={`pointer-events-none absolute inset-0 opacity-45 transition-all duration-300 ease-out ${activeNode.verseWashClass}`}
         />
         {/* Subtle open-book center spine crease */}
         <div
@@ -969,21 +984,22 @@ function StarNodeCard({
       onClick={onActivate}
       onMouseEnter={onActivate}
       onFocus={onActivate}
-      className={`group relative w-full cursor-pointer overflow-hidden rounded-2xl border border-[#1F1C18]/[0.05] p-5 text-left shadow-[0_8px_30px_rgb(31,28,24,0.03)] backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#1F1C18]/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F6BF6]/45 sm:p-6 ${node.washClass}`}
+      className="group relative w-full cursor-pointer overflow-hidden rounded-2xl border border-[#1F1C18]/[0.06] bg-white/85 p-5 text-left shadow-[0_8px_30px_rgb(31,28,24,0.04)] backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#1F1C18]/[0.11] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F6BF6]/45 sm:p-6"
       style={isActive ? { borderColor: node.accentBorder } : undefined}
     >
-      {/* Subtle brightening light wash on hover or active */}
+      {/* Subtle pastel light wash tint on hover or active */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ease-out ${
+          isActive ? "opacity-75" : "opacity-35 group-hover:opacity-75"
+        } ${node.washClass}`}
+      />
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ease-out ${
           isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
         }`}
         style={{ background: node.hoverGlow }}
-      />
-      {/* Soft bottom dissolve into warm parchment */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#F2EDE4]/65 via-[#F2EDE4]/18 to-transparent"
       />
 
       <div className={`relative z-10 flex items-start gap-3 ${centered ? "sm:items-center" : ""}`}>

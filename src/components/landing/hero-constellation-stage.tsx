@@ -6,8 +6,7 @@ import { SELAH_EASE, useSafeReducedMotion } from "@/lib/landing/animations";
 interface ConstellationNode {
   id: string;
   label: string;
-  sublabel: string;
-  note: string;
+  caption: string;
   /** Percentage coordinates within the 4:3 stage (viewBox 800x600) */
   x: number;
   y: number;
@@ -22,8 +21,7 @@ const CONSTELLATION_NODES: ConstellationNode[] = [
   {
     id: "paul",
     label: "PAUL IN PRISON",
-    sublabel: "Rome · ~AD 61",
-    note: "Written while chained to Roman guards — joy and peace anchored in real constraint.",
+    caption: "Written by Paul in Rome",
     x: 168,
     y: 132,
     color: "#F5D08A",
@@ -33,8 +31,7 @@ const CONSTELLATION_NODES: ConstellationNode[] = [
   {
     id: "philippi",
     label: "PHILIPPI",
-    sublabel: "Macedonia",
-    note: "A young Roman-colony church anxious for Paul and standing firm under local pressure.",
+    caption: "Sent to the church in Philippi",
     x: 122,
     y: 256,
     color: "#FBEAD6",
@@ -44,8 +41,7 @@ const CONSTELLATION_NODES: ConstellationNode[] = [
   {
     id: "context",
     label: "HISTORICAL CONTEXT",
-    sublabel: "People & Place",
-    note: "Every passage read inside the real letter, moment, and covenant it was given to.",
+    caption: "Verbatim Scripture in full context",
     x: 402,
     y: 86,
     color: "#FAF8F4",
@@ -55,19 +51,17 @@ const CONSTELLATION_NODES: ConstellationNode[] = [
   {
     id: "community",
     label: "ORIGINAL COMMUNITY",
-    sublabel: "First Readers",
-    note: "Hearing what the earliest believers needed before applying the words to today.",
+    caption: "Read as its first readers heard it",
     x: 632,
     y: 144,
-    color: "#A5B4FC",
+    color: "#DCEAFE",
     labelAlign: "right",
     driftDelay: "1.7s",
   },
   {
     id: "whole-truth",
     label: "THE WHOLE TRUTH",
-    sublabel: "Philippians 4:6–7",
-    note: "Verbatim Scripture kept intact — never clipped into hollow advice or noise.",
+    caption: "Verbatim Scripture in full context",
     x: 658,
     y: 266,
     color: "#F5D08A",
@@ -147,13 +141,13 @@ export function HeroConstellationStage() {
           className="h-full w-full object-cover object-center will-change-transform"
         />
 
-        {/* Editorial midnight-to-warm-light gradient scrim: crisp contrast in upper sky, luminous Bible below */}
+        {/* Editorial midnight-to-warm-light gradient scrim keeping the open Bible as the clear star */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(11, 16, 29, 0.86) 0%, rgba(15, 23, 42, 0.62) 42%, rgba(15, 23, 42, 0.14) 68%, rgba(11, 16, 29, 0.34) 100%)",
+              "linear-gradient(180deg, rgba(11, 16, 29, 0.72) 0%, rgba(15, 23, 42, 0.44) 40%, rgba(15, 23, 42, 0.1) 66%, rgba(11, 16, 29, 0.3) 100%)",
           }}
         />
 
@@ -206,7 +200,7 @@ export function HeroConstellationStage() {
               strokeWidth="0.9"
             />
 
-            {/* Secondary constellation lattice threads between nodes */}
+            {/* Secondary constellation lattice threads between nodes (ultra-thin 1px) */}
             {CONSTELLATION_LINKS.map(([aIdx, bIdx]) => {
               const a = CONSTELLATION_NODES[aIdx];
               const b = CONSTELLATION_NODES[bIdx];
@@ -218,15 +212,15 @@ export function HeroConstellationStage() {
                   y1={a.y}
                   x2={b.x}
                   y2={b.y}
-                  stroke={touchesActive ? "rgba(250, 248, 244, 0.42)" : "rgba(250, 248, 244, 0.16)"}
-                  strokeWidth={touchesActive ? 1.15 : 0.8}
-                  strokeDasharray="2 5"
-                  style={{ transition: "stroke 300ms ease, stroke-width 300ms ease" }}
+                  stroke={touchesActive ? "rgba(250, 248, 244, 0.46)" : "rgba(250, 248, 244, 0.22)"}
+                  strokeWidth={1}
+                  strokeDasharray="2 6"
+                  style={{ transition: "stroke 300ms ease" }}
                 />
               );
             })}
 
-            {/* Luminous primary filaments rising from the open Bible pages to each node */}
+            {/* Ultra-thin 1px white/amber filaments rising from the open Bible pages (40%–55% opacity) */}
             {CONSTELLATION_NODES.map((node) => {
               const isActive = node.id === activeId;
               const ctrlX = (ORIGIN.x + node.x) / 2;
@@ -238,17 +232,18 @@ export function HeroConstellationStage() {
                     <path
                       d={path}
                       stroke={node.color}
-                      strokeOpacity={0.28}
-                      strokeWidth={4.5}
+                      strokeOpacity={0.18}
+                      strokeWidth={3}
                       strokeLinecap="round"
                     />
                   )}
                   <path
                     d={path}
-                    stroke={isActive ? node.color : "rgba(250, 248, 244, 0.26)"}
-                    strokeWidth={isActive ? 1.55 : 0.9}
+                    stroke={isActive ? node.color : "#FAF8F4"}
+                    strokeOpacity={isActive ? 0.55 : 0.4}
+                    strokeWidth={1}
                     strokeLinecap="round"
-                    style={{ transition: "stroke 300ms ease, stroke-width 300ms ease" }}
+                    style={{ transition: "stroke 300ms ease, stroke-opacity 300ms ease" }}
                   />
                 </g>
               );
@@ -260,28 +255,28 @@ export function HeroConstellationStage() {
                 key={idx}
                 cx={s.x}
                 cy={s.y}
-                r={s.r}
+                r={s.r * 0.85}
                 fill="#FAF8F4"
-                opacity={s.o}
+                opacity={s.o * 0.65}
               />
             ))}
 
             {/* Glowing origin point nestled at the center spine of the open Bible */}
-            <circle cx={ORIGIN.x} cy={ORIGIN.y} r={22} fill="url(#hero-spine-glow)" />
-            <circle cx={ORIGIN.x} cy={ORIGIN.y} r={3.2} fill="#FAF8F4" />
+            <circle cx={ORIGIN.x} cy={ORIGIN.y} r={20} fill="url(#hero-spine-glow)" />
+            <circle cx={ORIGIN.x} cy={ORIGIN.y} r={2.8} fill="#FAF8F4" />
           </svg>
 
-          {/* Interactive pulsing starlight nodes & floating illuminated micro-labels */}
+          {/* Interactive starlight nodes & light, borderless tracked-out uppercase micro-labels */}
           {CONSTELLATION_NODES.map((node) => {
             const isActive = node.id === activeId;
             const leftPct = (node.x / 800) * 100;
             const topPct = (node.y / 600) * 100;
             const labelPosClass =
               node.labelAlign === "left"
-                ? "left-3.5 top-1/2 -translate-y-1/2 text-left"
+                ? "left-3 top-1/2 -translate-y-1/2 text-left"
                 : node.labelAlign === "right"
-                  ? "right-3.5 top-1/2 -translate-y-1/2 text-right"
-                  : "bottom-3.5 left-1/2 -translate-x-1/2 text-center";
+                  ? "right-3 top-1/2 -translate-y-1/2 text-right"
+                  : "bottom-3 left-1/2 -translate-x-1/2 text-center";
 
             return (
               <button
@@ -291,7 +286,7 @@ export function HeroConstellationStage() {
                 onMouseEnter={() => setActiveId(node.id)}
                 onFocus={() => setActiveId(node.id)}
                 aria-pressed={isActive}
-                aria-label={`${node.label}: ${node.note}`}
+                aria-label={`${node.label}: ${node.caption}`}
                 style={{ left: `${leftPct}%`, top: `${topPct}%` }}
                 className="group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer p-3 focus-visible:outline-none"
               >
@@ -304,32 +299,28 @@ export function HeroConstellationStage() {
                   {/* Soft pulsing starlight halo */}
                   <span
                     aria-hidden="true"
-                    className={`absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-300 ${
-                      isActive ? "opacity-55 animate-selah-pulse" : "opacity-25"
+                    className={`absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-300 ${
+                      isActive ? "opacity-50 animate-selah-pulse" : "opacity-20"
                     }`}
                     style={{ backgroundColor: node.color }}
                   />
-                  {/* Starlight core point */}
+                  {/* Tiny glowing dot */}
                   <span
                     aria-hidden="true"
                     className="relative block rounded-full transition-transform duration-300 group-hover:scale-125 group-focus-visible:ring-2 group-focus-visible:ring-[#F5D08A]"
                     style={{
-                      width: isActive ? 9 : 6,
-                      height: isActive ? 9 : 6,
+                      width: isActive ? 6 : 4.5,
+                      height: isActive ? 6 : 4.5,
                       backgroundColor: node.color,
-                      boxShadow: `0 0 ${isActive ? 16 : 9}px ${node.color}`,
+                      boxShadow: `0 0 ${isActive ? 12 : 7}px ${node.color}`,
                     }}
                   />
 
-                  {/* Illuminated small-caps micro-label */}
+                  {/* Borderless tracked-out uppercase micro-label (no heavy pill background) */}
                   <span
-                    className={`pointer-events-none absolute whitespace-nowrap font-sans text-[9px] font-semibold uppercase tracking-[0.11em] transition-all duration-300 sm:text-[10px] ${labelPosClass}`}
-                    style={{
-                      color: isActive ? "#FAF8F4" : "rgba(248, 247, 244, 0.72)",
-                      textShadow: isActive
-                        ? `0 0 14px ${node.color}, 0 1px 6px rgba(11, 16, 29, 0.9)`
-                        : "0 1px 6px rgba(11, 16, 29, 0.85)",
-                    }}
+                    className={`pointer-events-none absolute whitespace-nowrap font-sans text-[10px] font-normal uppercase tracking-[0.14em] text-white/90 drop-shadow-sm transition-opacity duration-300 sm:text-[11px] ${labelPosClass} ${
+                      isActive ? "opacity-100" : "opacity-75 group-hover:opacity-95"
+                    }`}
                   >
                     {node.label}
                   </span>
@@ -339,33 +330,26 @@ export function HeroConstellationStage() {
           })}
         </motion.div>
 
-        {/* Quiet glassmorphic caption bar displaying the active constellation insight */}
+        {/* Clean, concise single-line caption that never truncates */}
         <div className="pointer-events-none absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4">
-          <div className="rounded-xl border border-white/14 bg-[#0B101D]/72 px-4 py-2.5 text-[#F8F7F4] shadow-lg backdrop-blur-md">
+          <div className="rounded-xl border border-white/12 bg-[#0B101D]/58 px-4 py-2.5 text-center backdrop-blur-md">
             <AnimatePresence mode="wait">
-              <motion.div
+              <motion.p
                 key={activeNode.id}
-                initial={{ opacity: 0, y: 5 }}
+                initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
+                exit={{ opacity: 0, y: -3 }}
                 transition={{ duration: 0.22, ease: SELAH_EASE }}
-                className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 font-sans text-[11px] leading-snug text-white/90 sm:text-xs"
               >
-                <div className="flex items-center gap-2 font-sans text-[10px] font-semibold uppercase tracking-[0.1em]">
-                  <span
-                    className="h-1.5 w-1.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: activeNode.color }}
-                  />
-                  <span style={{ color: activeNode.color }}>{activeNode.label}</span>
-                  <span className="text-slate-400" aria-hidden="true">
-                    ·
-                  </span>
-                  <span className="text-slate-300/90">{activeNode.sublabel}</span>
-                </div>
-                <p className="line-clamp-1 text-xs text-slate-200/90 sm:text-right">
-                  {activeNode.note}
-                </p>
-              </motion.div>
+                <span className="font-medium uppercase tracking-[0.12em] text-[#F5D08A]">
+                  Philippians 4:6–7
+                </span>
+                <span className="text-white/45" aria-hidden="true">
+                  ·
+                </span>
+                <span className="font-normal text-white/90">{activeNode.caption}</span>
+              </motion.p>
             </AnimatePresence>
           </div>
         </div>

@@ -57,18 +57,32 @@ export function TruthSearchDemo() {
   }, [query]);
 
   return (
-    <section ref={sectionRef} id="truth" className="relative isolate scroll-mt-20 overflow-hidden py-16 md:py-24" aria-labelledby="truth-title">
-      {/* Subtle pastel ambient wash drifting softly with scroll */}
+    <section
+      ref={sectionRef}
+      id="truth"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-[#FAF8F3] py-16 md:py-24"
+      aria-labelledby="truth-title"
+    >
+      {/* Sunlit ambient gradient mesh glows drifting softly with scroll */}
       <motion.div
         aria-hidden="true"
         style={{ y: washY }}
         className="pointer-events-none absolute -inset-x-8 -inset-y-12 -z-10"
       >
+        {/* Soft Sky-to-Lavender glow (~45% opacity) behind the right-side verse card */}
         <div
-          className="h-full w-full"
+          className="pointer-events-none absolute right-[2%] top-[10%] h-[480px] w-[540px] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(48% 50% at 76% 42%, rgba(220, 234, 254, 0.30), transparent 72%), radial-gradient(44% 46% at 22% 66%, rgba(235, 229, 252, 0.24), transparent 72%), radial-gradient(40% 42% at 62% 82%, rgba(223, 242, 232, 0.20), transparent 72%)",
+              "radial-gradient(60% 58% at 45% 45%, rgba(220, 234, 254, 0.52) 0%, rgba(235, 229, 252, 0.45) 52%, transparent 80%)",
+          }}
+        />
+        {/* Faint Warm Peach/Amber glow (~35% opacity) warming the bottom-left theme & book pills */}
+        <div
+          className="pointer-events-none absolute -left-[4%] bottom-[6%] h-[420px] w-[460px] rounded-full blur-3xl"
+          style={{
+            background:
+              "radial-gradient(58% 58% at 46% 52%, rgba(251, 234, 214, 0.42) 0%, rgba(251, 234, 214, 0.22) 55%, transparent 82%)",
           }}
         />
       </motion.div>
@@ -198,7 +212,7 @@ export function TruthSearchDemo() {
                 />
               </div>
 
-              <p className="flex items-start gap-2 rounded-xl border border-border/60 bg-background/70 px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground backdrop-blur">
+              <p className="flex items-start gap-2 rounded-xl border border-[#1F1C18]/[0.06] bg-white/75 px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground shadow-[0_8px_30px_rgb(31,28,24,0.03)] backdrop-blur-md">
                 <Globe className="mt-0.5 h-3.5 w-3.5 shrink-0 text-truth" aria-hidden />
                 <span>
                   UI available in English, Suomi (Finnish), and Tagalog (Filipino), separate from
@@ -310,13 +324,13 @@ function Layer({
       : "text-primary border-l-primary";
   const tintBg =
     tone === "truth"
-      ? "bg-gradient-to-br from-truth/[0.06] to-background/95"
+      ? "bg-white/80"
       : tone === "prayer"
-      ? "bg-gradient-to-br from-prayer/[0.06] to-background/95"
-      : "bg-gradient-to-br from-primary/[0.06] to-background/95";
+      ? "bg-white/80"
+      : "bg-white/80";
   return (
     <div
-      className={`group relative overflow-hidden rounded-2xl border border-border/70 border-l-[3px] p-6 shadow-[var(--shadow-soft)] backdrop-blur transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-elegant)] ${toneClass} ${tintBg}`}
+      className={`group relative overflow-hidden rounded-2xl border border-[#1F1C18]/[0.06] border-l-[3px] p-6 shadow-[0_8px_30px_rgb(31,28,24,0.04)] backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_38px_rgb(31,28,24,0.07)] ${toneClass} ${tintBg}`}
     >
       <div className={`flex items-center gap-2 font-sans text-xs font-medium uppercase tracking-[0.1em] ${toneClass}`}>
         {icon}
@@ -350,7 +364,7 @@ function ContextCard({
   }[tone];
   return (
     <div
-      className={`relative flex h-full flex-col rounded-2xl border border-border/70 bg-background/95 p-5 shadow-[var(--shadow-soft)] backdrop-blur transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-elegant)] before:absolute before:inset-x-0 before:top-0 before:h-0.5 ${accent}`}
+      className={`relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#1F1C18]/[0.06] bg-white/80 p-5 shadow-[0_8px_30px_rgb(31,28,24,0.04)] backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_38px_rgb(31,28,24,0.07)] before:absolute before:inset-x-0 before:top-0 before:h-0.5 ${accent}`}
     >
       <div className="flex items-center gap-2">
         <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-md ${toneClass}`}>
