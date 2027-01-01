@@ -116,7 +116,7 @@ export function ContactPage() {
         subtitle="Selah Guided Way is in its quiet beginning. Send a note with questions, feedback, or just a hello, and we'll read every word."
       />
 
-      <section className="mx-auto grid max-w-5xl gap-8 px-6 py-12 md:grid-cols-[1.1fr_1fr]">
+      <section className="mx-auto grid max-w-5xl items-start gap-8 px-6 py-12 md:grid-cols-[1.1fr_1fr]">
         {/* Form card */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -402,15 +402,6 @@ export function ContactPage() {
               </Button>
             </div>
           </motion.div>
-
-          <motion.figure variants={fadeUp} className="glass rounded-2xl p-6">
-            <blockquote className="font-display text-lg italic leading-relaxed text-foreground/90">
-              "Someone prayed for me here when I needed it most."
-            </blockquote>
-            <figcaption className="mt-3 text-xs uppercase tracking-[0.18em] text-foreground/60">
-              Early Selah Guided Way supporter
-            </figcaption>
-          </motion.figure>
         </motion.aside>
       </section>
     </main>

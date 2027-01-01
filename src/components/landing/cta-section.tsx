@@ -215,7 +215,7 @@ export function CtaSection() {
                       rel="noopener noreferrer"
                       className="group inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full border border-[#1F1C18]/20 bg-white px-5 py-2.5 font-sans text-sm font-medium text-[#1F1C18] transition-all duration-300 ease-out hover:border-[#1F1C18]/45 hover:bg-[#FAF8F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F6BF6]/40"
                     >
-                      Open the Live App{" "}
+                      Open the Beta App{" "}
                       <ArrowUpRight
                         className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         aria-hidden="true"
@@ -358,7 +358,7 @@ export function CtaSection() {
                   rel="noopener noreferrer"
                   className="group inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full border border-[#1F1C18]/20 bg-white/75 px-5 py-2.5 font-sans text-sm font-medium text-[#1F1C18] shadow-[var(--shadow-soft)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#1F1C18]/45 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F6BF6]/40"
                 >
-                  Open the Live App{" "}
+                  Open the Beta App{" "}
                   <ArrowUpRight
                     className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     aria-hidden="true"

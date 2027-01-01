@@ -12,9 +12,9 @@ import {
 } from "@/components/ui/sheet";
 
 const links: { href: string; id?: string; label: string }[] = [
-  { href: "/#truth", id: "truth", label: "Truth Search" },
-  { href: "/#prayer-map", id: "prayer-map", label: "Prayer Map" },
-  { href: "/#wall", id: "wall", label: "Prayer Board" },
+  { href: "/#truth", id: "truth", label: "Truth" },
+  { href: "/#prayer-map", id: "prayer-map", label: "Map" },
+  { href: "/#wall", id: "wall", label: "Board" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
