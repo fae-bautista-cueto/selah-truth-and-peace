@@ -52,10 +52,10 @@ const sections: { icon: LucideIcon; title: string; body: ReactNode }[] = [
         </a>{" "}
         or by email at{" "}
         <a
-          href="mailto:privacy@selahguidedway.com"
+          href="mailto:cuetofaemariam@gmail.com"
           className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
         >
-          privacy@selahguidedway.com
+          cuetofaemariam@gmail.com
         </a>
         .
       </>

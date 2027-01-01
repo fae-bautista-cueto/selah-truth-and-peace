@@ -57,9 +57,9 @@ const ROADMAP_STAGES: RoadmapStage[] = [
     id: "later",
     phase: "LATER",
     phaseDetail: "Looking Ahead",
-    title: "Multi-Language & Small Groups",
+    title: "Multi-Language & Official Launch",
     description:
-      "Verified UI and translations in English, Suomi, and Tagalog, plus quiet sharing tools for local churches and small groups.",
+      "Full public release with verified UI and translations in English, Suomi, and Tagalog.",
     statusLabel: "In planning",
     accentHex: "#D98A4E",
     pillBg: "rgba(251, 234, 214, 0.78)",
